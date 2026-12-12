@@ -3,7 +3,7 @@
 Contexto: SHYLAND DEV LTDA. Não misturar com outros contextos do dono (CLT, pessoal).
 Plano mestre: docs/DESIGN-SYSTEM-PLAN.md (fonte da verdade). Execute UMA fase por vez e pare no gate.
 Estado atual do trabalho: docs/design-system/progress.md.
-Versões publicadas: o CHANGELOG.md e o npm (`npm view @shyland-dev/ui version`) são a referência. Se o progress.md estiver atrás deles (ex.: ainda fala de `feat/design-system`), o CHANGELOG vale e o progress.md deve ser atualizado antes de seguir o /build.
+Versões publicadas: o CHANGELOG.md e o npm (`npm view @shyland-dev/ui version`) são a referência. Se o progress.md estiver atrás deles, o CHANGELOG vale e o progress.md deve ser atualizado antes de seguir o /build. O plano mestre está concluído (estado `concluido`): trabalho novo é por PR pontual ou por fase nova com plano aprovado pelo dono.
 
 ## Comando /build
 
@@ -86,6 +86,6 @@ Regras do /build:
 ## Verificações antes de concluir qualquer fase
 
 - npm run check:ds, testes, npm run build, npm run build:showcase e npm run check:pkg. Se algo não pôde rodar, dizer qual e por quê.
-- Node 24.14.1 (.nvmrc; `nvm use`). Com Node 25 ou mais novo, 12 testes de tema (`ThemeService`/`ThemeToggle`) falham porque o `localStorage` nativo do Node sobrepõe o do happy-dom: não é regressão, rode no Node do .nvmrc. Se o ambiente tiver outra versão, registrar no relatório.
+- Node 24.14.1 (.nvmrc; `nvm use`). Os testes também passam no Node 25+: o `localStorage` nativo do Node (undefined sem `--localstorage-file`) encobria o do happy-dom, e o `test-setup.ts` de ui e utils instala o Storage do happy-dom nesse caso. Se o ambiente tiver outra versão, registrar no relatório.
 - Mudança de `peerDependencies` ou de compatibilidade: validar o pacote empacotado (`npm pack`) num app novo de cada versão de Angular suportada (build AOT de produção e um teste com TestBed).
 - Informações que mudam (Angular, specs web, licença de fonte): confirmar na documentação oficial e citar fonte e data no resumo.

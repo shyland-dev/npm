@@ -4,62 +4,36 @@ Arquivo de estado lido pelo comando `/build` (ver CLAUDE.md). Atualizado a cada 
 
 ## Estado atual
 
-- Fase: **F5 Onda 3 + hardening**, sessão **F5-S4** (hardening e fechamento; F5-S3 inteira concluída)
-- Estado: `aguardando-gate` (F5-S4 executada em 2026-10-21; relatório em "F5-S4: relatório do gate"; **o `/build` aprova o gate e a mensagem de commit**; tag, push na prod e publish continuam só sob pedido explícito)
-- Branch: `feat/design-system`
-- F4 (Onda 2) concluída em 2026-10-21. Plano em "F5-S1: plano da sessão" abaixo. **Decisão do dono (2026-10-21, "ok"):** recomendação aceita. Lote 1 = Tabs, Accordion, Breadcrumb, Pagination (F5-S1); lote 2 = Avatar, EmptyState, List, Table (F5-S2); lote 3 = Combobox, Slider, FileDropzone, Stepper, AppShell só sob demanda (F5-S3). O `/build` executou o lote 1 (relatório do gate abaixo).
-- **Handoff para uma thread por sessão:** seção "Handoff por sessão (threads separadas)" abaixo.
+- **Plano mestre concluído (F0 a F5).** A 1.0.0 saiu em 2026-10-21 (PR #1, `feat/design-system`).
+- Desde então o trabalho é por PR pontual de `feature/<descricao>` para `prod`. O merge na `prod` publica no npm (ver `CLAUDE.md`, "Git e GitHub").
+- Estado do `/build`: `concluido`. Não há fase nem sessão aberta. Um `/build` sem pedido novo só mostra este estado e pergunta o próximo passo. Uma fase nova precisa de plano aprovado pelo dono.
+- Versões publicadas (referência: `CHANGELOG.md` e `npm view`):
 
-## Handoff por sessão (threads separadas)
+| Pacote               | Versão | Data       | O que trouxe                  |
+| -------------------- | ------ | ---------- | ----------------------------- |
+| `@shyland-dev/ui`    | 1.4.0  | 2026-12-12 | Peers aceitam Angular 21 e 22 |
+| `@shyland-dev/utils` | 0.1.1  | 2026-12-12 | Peers aceitam Angular 21 e 22 |
 
-Pedido do dono (2026-10-21): thread longa; depois da F4-S6, cada sessão restante roda numa thread própria do Claude. Só a F5 falta (4 sessões). O repositório está pronto: tudo commitado e com push em `feat/design-system`; o estado fica só aqui.
+- O workspace ainda compila com Angular 21 (modo parcial). Passar a compilar com 22 exige peer `^22`, portanto major.
 
-### Como abrir cada thread (todas)
+## Pós-1.0 (PRs para `prod`)
 
-1. Primeira mensagem da thread: `/build status` (mostra sessão e próximo passo); depois `/build` conforme o estado.
-2. O container da thread abre numa branch `claude/project-thread-*` sem os docs do DS. Antes de tudo (bash):
+| PR      | Versão                           | Resumo                                                                                                                                                                         |
+| ------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| #2      | —                                | CI: pula o publish quando a versão já existe                                                                                                                                   |
+| #3, #4  | ui 1.1.0                         | Catálogo de ícones fora do bundle inicial; AppShell sem coluna lateral vazia                                                                                                   |
+| #5      | ui 1.1.1                         | `provideShyIcons` mantém o catálogo lazy                                                                                                                                       |
+| #6, #7  | ui 1.2.0                         | AppShell compacta por `orientation`                                                                                                                                            |
+| #8      | utils 0.0.7                      | Republicação                                                                                                                                                                   |
+| #9, #10 | utils 0.1.0 (#9), ui 1.3.0 (#10) | Swipe, safe areas, undo/promise, Drawer arrastável, Dialog como folha, haptics, área de toque de 44 px, `delayedFlag`; logger e helpers no utils; `check:pkg` (publint e attw) |
+| #11     | ui 1.3.1                         | Dialog modal centralizado mesmo com reset global                                                                                                                               |
+| #12     | ui 1.4.0, utils 0.1.1            | Angular 22 nas `peerDependencies`; `CLAUDE.md` com o fluxo de PR                                                                                                               |
+| #13     | —                                | Testes passam no Node 25+ (Storage do happy-dom no `test-setup.ts` de ui e utils); este arquivo atualizado                                                                     |
 
-```bash
-git fetch origin feat/design-system && git checkout -B feat/design-system origin/feat/design-system && npm ci
-```
+## Pendências conhecidas
 
-3. Leitura obrigatória: `CLAUDE.md`, este arquivo, `docs/design-system/sessions/README.md` e o arquivo da fase (`sessions/F5-onda-3-hardening.md`, só a sessão atual), plano seções 11, 12 e 17, `decisions.md` e `tokens.md`.
-4. Gate (bash): `npm run check:ds && npm test && npm run build && npm run build:showcase`. Estado em 2026-10-21: 228 testes passando; Node 22 no container (o projeto pede 24.14.1: registrar no relatório).
-5. Commit em pt-BR (Conventional Commits) e push só em `feat/design-system`, sem bump/tag/publish. Depois do push, copiar `docs/design-system/*.md` para `/mnt/project-files/design-system/` (espelho do projeto).
-
-### Peças prontas para reaproveitar (F3/F4)
-
-| Peça                                      | Onde                                                                                                           |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `ControlBase` (CVA, `invalid`, FormField) | `components/toggle/control-base.ts` (Checkbox, Switch, Radio, Select)                                          |
-| `OverlayService` / `ShyOverlayRef`        | `overlay/` (`passive`, `modalOpen`, `anchor`, `matchWidth`; painel ancorado em modal vira filho do `<dialog>`) |
-| `OverlayTrigger` (gatilho + painel)       | `overlay/overlay-trigger.ts` (Popover, Menu)                                                                   |
-| `Typeahead`, `animateOut`, `ru()`         | `utils/` (`typeahead.ts` e `animate-out.ts` internos)                                                          |
-| Padrões de teste                          | `*.spec.ts` (vitest; `vi.useFakeTimers`; `await settle(fixture)` para `ngModel`)                               |
-
-### Armadilhas conhecidas
-
-- `prettier --write` só nos arquivos tocados; nunca em `docs/DESIGN-SYSTEM-PLAN.md` (edite por Python), `icons.ts` nem `src/apps/index.html`.
-- Auditoria no Chromium: `/opt/pw-browsers/chromium` com `playwright-core` (instale em uma pasta do scratchpad); sirva `dist/showcase/browser` com um servidor com fallback para `index.html`; use `Tab` (não `focus()`) para testar `:focus-visible`; não use `pkill -f <nome-do-script>` no mesmo comando que o contém.
-- Painéis em overlay não herdam tokens do elemento que os abriu: tokens de painel vão em `:root`.
-- `ngModel` escreve o valor inicial de forma assíncrona: em teste, `await fixture.whenStable()` antes de interagir.
-
-### Handoff por sessão
-
-| Sessão | Estado ao abrir a thread                     | Decisões abertas (o `/build` NÃO aprova)                                                                                                                           | Retomada                                                                                                                                                                                                                         |
-| ------ | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| F5-S1  | `aguardando-plano` (depois do gate da F4-S6) | **Quais componentes da Onda 3 os projetos usam** e a ordem (candidatos no arquivo da fase). Se algum nome/API público novo for ambíguo, comparar e perguntar       | `/build status`; o Claude lista os candidatos e pergunta; só depois `/build` executa o lote 1 (sugestão: Tabs, Accordion, Breadcrumb, Pagination)                                                                                |
-| F5-S2  | `pendente` até o gate da F5-S1               | Itens extras que o dono priorizou (Avatar, EmptyState, List, Table; Table sem virtualização)                                                                       | Segue o arquivo da fase, com o contrato comum; reaproveita Tabs/Pagination se o lote 1 os entregou                                                                                                                               |
-| F5-S3  | `pendente` (sob demanda; pode ser pulada)    | Se vale fazer (Combobox, Slider, FileDropzone, Stepper, AppShell): perguntar ao dono; pode ser dividida                                                            | Só com prioridade do dono; senão marcar "pulada" em `progress.md` e ir para a F5-S4                                                                                                                                              |
-| F5-S4  | `pendente`                                   | **Versão (`0.1.0`/`1.0.0`)**, **remoção das APIs `@deprecated`** (Select e Snackbar antigos, só em major) e **publicação**: alto impacto, pedido explícito do dono | Auditoria a11y completa (inclui o que ficou sem verificação: leitor de tela real, Safari/Firefox, toque), orçamento de tamanho, changelog, guia de migração final; ler `publish.yml` e `publish-pkg.sh` antes de tocar em versão |
-
-### Pendências herdadas da F4 (para a F5-S4)
-
-- Verificar com leitor de tela real: `aria-activedescendant` do Select (painel em outro contêiner) e regiões vivas do Snackbar.
-- Safari/Firefox e toque real (Tooltip não abre em toque; testado só por evento sintético).
-- Remover da 1.0: `selectOptions`, `selectedOption`, `onSelectionChange`, `SelectOption`, `SelectionChangeEvent`, `<shy-snackbar>`, `SnackbarService.show({ element })`, `SnackbarShowOptions`.
-- Aviso antigo do `check-tokens` (28 tokens definidos e ainda não usados): revisar na F5.
-- Safe area (`env(safe-area-inset-*)`) não tratada (ADR-F4-6, item 8): reavaliar em aparelho com notch.
+- Verificação manual que só o dono consegue fazer: leitor de tela real (`aria-activedescendant` do Select e regiões vivas do toast), Safari/Firefox, toque em aparelho real e safe area com notch. Detalhes em `accessibility.md`.
+- Tudo abaixo de "Fases" é histórico do plano mestre: só leitura.
 
 ## Fases
 
@@ -70,7 +44,7 @@ git fetch origin feat/design-system && git checkout -B feat/design-system origin
 | F2 Refactor dos existentes         | concluída (gate aprovado) | eb359ac                                                       |
 | F3 Onda 1                          | concluída (gate aprovado) | 39c815b, 53e2902, e119878, b410314, 87644db, 0db8496          |
 | F4 Onda 2                          | concluída (gate aprovado) | 3ac709b, 95e5ab3, ba59390, 56b8162, 1b43599, 0347516, 5d3549d |
-| F5 Onda 3 + hardening              | gate da S4 pendente       |                                                               |
+| F5 Onda 3 + hardening              | concluída (1.0.0)         | PR #1 (`0247e1d`)                                             |
 
 ## Sessões
 

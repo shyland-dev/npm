@@ -30,7 +30,8 @@
           "options": {
             "tsConfig": "src/libs/utils/tsconfig.spec.json",
             "buildTarget": "::development",
-            "runner": "vitest"
+            "runner": "vitest",
+            "setupFiles": ["src/libs/utils/src/test-setup.ts"]
           }
         }
       }
