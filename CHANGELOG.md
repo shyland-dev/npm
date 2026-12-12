@@ -3,6 +3,23 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 Pacotes: `@shyland-dev/ui` (este changelog) e `@shyland-dev/utils` (ver a seção `utils` abaixo). O passo a passo de migração, com busca e substituição, está em [docs/design-system/migration-0.0-to-1.0.md](docs/design-system/migration-0.0-to-1.0.md).
 
+## [1.4.0] - 2026-12-12
+
+Compatibilidade com Angular 22 (minor), sem mudança de API.
+
+### Alterado
+
+- **`peerDependencies` aceitam Angular 22**: `@angular/common`, `@angular/core` e `@angular/forms` passam de `^21.2.0` para `^21.2.0 || ^22.0.0`. A lib continua compilada com Angular 21 em modo parcial (declarações com `minVersion` até 17.2), que o linker do Angular 22 aceita. Apps em Angular 21 não mudam nada.
+- **Migração**: nada a fazer. Apps em Angular 22 podem remover overrides de peer (`peerDependencyRules`, `overrides` ou `--legacy-peer-deps`) que usavam para instalar a lib.
+
+### Verificação
+
+- Pacote empacotado (`npm pack`) instalado num app novo Angular 22.3 (zoneless, AOT): build de produção sem erros; testes com `TestBed` (Card, Button, Checkbox); no Chromium (imagem do Playwright 1.66), toast, Dialog e Checkbox com `ngModel` funcionando, tokens CSS e tema escuro aplicados, sem erros no console.
+
+## utils 0.1.1 - 2026-12-12
+
+- **`peerDependencies` aceitam Angular 22** (`^21.2.0 || ^22.0.0`), sem mudança de API. Verificado num app Angular 22.3: `injectShyPlatform`, `injectShyMediaQuery`, `provideShyLogger`/`injectShyLogger` e guards.
+
 ## [1.3.1] - 2026-11-17
 
 Correção (patch), sem mudança de API.

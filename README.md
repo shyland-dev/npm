@@ -296,7 +296,7 @@ Referência completa: [`src/libs/utils/README.md`](src/libs/utils/README.md).
 
 ---
 
-## Instalação em uma aplicação Angular 21
+## Instalação em uma aplicação Angular 21 ou 22
 
 ### 1. Instalar os pacotes
 
