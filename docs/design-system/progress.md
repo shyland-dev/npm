@@ -28,7 +28,7 @@ Arquivo de estado lido pelo comando `/build` (ver CLAUDE.md). Atualizado a cada 
 | #9, #10 | utils 0.1.0 (#9), ui 1.3.0 (#10) | Swipe, safe areas, undo/promise, Drawer arrastável, Dialog como folha, haptics, área de toque de 44 px, `delayedFlag`; logger e helpers no utils; `check:pkg` (publint e attw) |
 | #11     | ui 1.3.1                         | Dialog modal centralizado mesmo com reset global                                                                                                                               |
 | #12     | ui 1.4.0, utils 0.1.1            | Angular 22 nas `peerDependencies`; `CLAUDE.md` com o fluxo de PR                                                                                                               |
-| a abrir | —                                | Testes passam no Node 25+ (Storage do happy-dom no `test-setup.ts` de ui e utils); este arquivo atualizado                                                                     |
+| #13     | —                                | Testes passam no Node 25+ (Storage do happy-dom no `test-setup.ts` de ui e utils); este arquivo atualizado                                                                     |
 
 ## Pendências conhecidas
 
