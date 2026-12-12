@@ -1,6 +1,6 @@
 # npm
 
-Monorepo Angular 21 com biblioteca de componentes UI e utilitários.
+Monorepo Angular (compila com Angular 21; as libs funcionam em apps Angular 21 e 22) com biblioteca de componentes UI e utilitários.
 
 ## Pacotes
 
