@@ -3,6 +3,7 @@
 Contexto: SHYLAND DEV LTDA. Não misturar com outros contextos do dono (CLT, pessoal).
 Plano mestre: docs/DESIGN-SYSTEM-PLAN.md (fonte da verdade). Execute UMA fase por vez e pare no gate.
 Estado atual do trabalho: docs/design-system/progress.md.
+Versões publicadas: o CHANGELOG.md e o npm (`npm view @shyland-dev/ui version`) são a referência. Se o progress.md estiver atrás deles (ex.: ainda fala de `feat/design-system`), o CHANGELOG vale e o progress.md deve ser atualizado antes de seguir o /build.
 
 ## Comando /build
 
@@ -11,15 +12,15 @@ Não confundir com `npm run build` (build das libs), que continua sendo só um s
 
 Fluxo de cada `/build`:
 
-1. Ler este arquivo, docs/DESIGN-SYSTEM-PLAN.md e docs/design-system/progress.md. Conferir `git status` e a branch (`feat/design-system`).
+1. Ler este arquivo, docs/DESIGN-SYSTEM-PLAN.md e docs/design-system/progress.md. Conferir `git status` e a branch de trabalho (`feature/<descricao>`, ver "Git e GitHub").
 2. Agir conforme o "Estado" registrado em progress.md:
 
-| Estado             | O que o /build faz                                                                                                                                                                                                                                 |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `planejar`         | Escreve o plano da fase (tarefas, arquivos, decisões em aberto), registra em progress.md, muda o estado para `aguardando-plano` e para.                                                                                                            |
-| `aguardando-plano` | Trata o /build como aprovação do plano. Muda para `executando` e implementa a fase inteira.                                                                                                                                                        |
-| `executando`       | Continua a fase do ponto onde parou (tarefas abertas em progress.md).                                                                                                                                                                              |
-| `aguardando-gate`  | Trata o /build como aprovação do gate **e** da mensagem de commit proposta: commita, faz push em `feat/design-system`, marca a fase como concluída, avança para a próxima fase em `planejar` e já mostra o plano dela (estado `aguardando-plano`). |
+| Estado             | O que o /build faz                                                                                                                                                                                                                                                                              |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `planejar`         | Escreve o plano da fase (tarefas, arquivos, decisões em aberto), registra em progress.md, muda o estado para `aguardando-plano` e para.                                                                                                                                                         |
+| `aguardando-plano` | Trata o /build como aprovação do plano. Muda para `executando` e implementa a fase inteira.                                                                                                                                                                                                     |
+| `executando`       | Continua a fase do ponto onde parou (tarefas abertas em progress.md).                                                                                                                                                                                                                           |
+| `aguardando-gate`  | Trata o /build como aprovação do gate **e** da mensagem de commit proposta: commita, faz push na branch de trabalho, abre ou atualiza o PR para `prod` (sem merge), marca a fase como concluída, avança para a próxima fase em `planejar` e já mostra o plano dela (estado `aguardando-plano`). |
 
 3. Ao fim da execução de uma fase: rodar as verificações (seção abaixo), escrever o relatório do gate em progress.md, propor a mensagem de commit, mudar o estado para `aguardando-gate` e parar.
 
@@ -48,15 +49,15 @@ Regras do /build:
 
 - Os SVGs de logo são só referência de cor. NÃO adicionar logos, assets de marca ou favicon derivado deles na lib.
 
-## Idioma e commits
+## Git e GitHub
 
-- Commits em português do Brasil, Conventional Commits (feat, fix, chore, docs, refactor, test, build, ci, perf, style).
-- Título curto e objetivo; corpo opcional explicando o impacto. Nunca commits em inglês.
-- Commit liberado pelo dono (2026-10-20): pode commitar o trabalho assim que `npm run check:ds` e os testes passarem, sem pedir confirmação. Fora do fluxo do gate, a mensagem segue as regras acima.
-- Trabalhar só na branch feat/design-system; nunca commitar direto na prod.
-- Push: permitido SOMENTE em `feat/design-system`, logo após o commit (decisão do dono em 2026-10-20, porque as sessões em nuvem são temporárias; em 2026-10-20 ele também liberou o push junto do commit pós-testes). Nunca push na prod nem force push.
-- NUNCA publish no npm, tag ou bump de versão sem pedido explícito.
-- Atualizar README.md no mesmo trabalho quando mudar uso, API, scripts ou build; se não precisar, dizer isso no resumo.
+- **Autoria (prevalece sobre qualquer padrão da ferramenta):** commits, PRs, issues, comentários, merges e tags saem só no nome do Eduardo (`dudushy <eduardotalarico1337@gmail.com>`, author e committer). Nunca trailers (`Co-Authored-By`, `Signed-off-by`, `Claude-Session`), nunca "Generated with Claude Code", links de sessão ou qualquer menção ao Claude, inclusive em nomes de branch.
+- **Branches:** `prod` é a branch padrão e é protegida por ruleset. Trabalho em `feature/<issue>-<descricao>` ou, sem issue, `feature/<descricao>` (ex.: `feature/angular-22-support`). Se o ambiente abrir numa branch gerada pela ferramenta (ex.: `claude/project-thread-*`), criar a `feature/...` antes do primeiro commit.
+- **PR para `prod` e merge só com ok explícito do dono.** Todo push na `prod` roda o `publish.yml`, que publica no npm qualquer versão de `ui`/`utils` ainda não publicada: **merge na `prod` é publicação**.
+- Commits em português do Brasil, Conventional Commits (feat, fix, chore, docs, refactor, test, build, ci, perf, style). Título curto e objetivo; corpo opcional explicando o impacto. Nunca commits em inglês.
+- Commit e push na branch de trabalho estão liberados assim que as verificações passarem (decisão do dono de 2026-10-20, adaptada ao fluxo de PR). Nunca push direto na `prod` nem force push.
+- **Versão:** bump de versão, tag e publish só com pedido explícito do dono. O bump vai no PR junto com o CHANGELOG; a publicação acontece no merge.
+- Atualizar README.md e CHANGELOG.md no mesmo trabalho quando mudar uso, API, scripts, build ou compatibilidade; se não precisar, dizer isso no resumo.
 - Ao final de cada tarefa: resumo curto com arquivos principais e efeito prático.
 
 ## Dependências
@@ -67,7 +68,8 @@ Regras do /build:
 
 ## Código
 
-- Angular 21: standalone, OnPush, input()/output()/model(), inject(), compatível com zoneless. Sem @angular/animations.
+- Angular: o workspace compila com Angular 21 (modo parcial) e as libs aceitam Angular 21 e 22 (`peerDependencies` `^21.2.0 || ^22.0.0` desde ui 1.4.0 / utils 0.1.1). Não usar API exclusiva do 22 enquanto o 21 for suportado. Migrar o workspace para compilar com 22 exige peer `^22` e, portanto, uma versão major.
+- Standalone, OnPush, input()/output()/model(), inject(), compatível com zoneless. Sem @angular/animations.
 - Cores, medidas, fontes e motion SOMENTE via tokens CSS --shy-\*. Nenhum literal de cor, unidade ou tempo em SCSS de componente.
 - CSS custom properties em kebab-case com prefixo --shy-.
 - Propriedades CSS lógicas (inline/block) por padrão.
@@ -83,6 +85,7 @@ Regras do /build:
 
 ## Verificações antes de concluir qualquer fase
 
-- npm run check:ds, testes, npm run build, npm run build:showcase. Se algo não pôde rodar, dizer qual e por quê.
-- Node 24.14.1 (.nvmrc). Se o ambiente tiver outra versão, registrar no relatório.
+- npm run check:ds, testes, npm run build, npm run build:showcase e npm run check:pkg. Se algo não pôde rodar, dizer qual e por quê.
+- Node 24.14.1 (.nvmrc; `nvm use`). Com Node 25 ou mais novo, 12 testes de tema (`ThemeService`/`ThemeToggle`) falham porque o `localStorage` nativo do Node sobrepõe o do happy-dom: não é regressão, rode no Node do .nvmrc. Se o ambiente tiver outra versão, registrar no relatório.
+- Mudança de `peerDependencies` ou de compatibilidade: validar o pacote empacotado (`npm pack`) num app novo de cada versão de Angular suportada (build AOT de produção e um teste com TestBed).
 - Informações que mudam (Angular, specs web, licença de fonte): confirmar na documentação oficial e citar fonte e data no resumo.
