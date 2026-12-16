@@ -74,3 +74,4 @@ export * from './stepper/step.component';
 export * from './stepper/stepper.component';
 export * from './stepper/stepper.token';
 export * from './app-shell/app-shell.component';
+export * from './scrollbar/scrollbar.component';

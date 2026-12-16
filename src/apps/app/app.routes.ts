@@ -31,6 +31,7 @@ export const routes: Routes = [
   { path: 'components/list', loadComponent: () => import('./components/list/list').then((m) => m.ListPage) },
   { path: 'components/progress', loadComponent: () => import('./components/progress/progress').then((m) => m.ProgressPage) },
   { path: 'components/radio', loadComponent: () => import('./components/radio/radio').then((m) => m.RadioPage) },
+  { path: 'components/scrollbar', loadComponent: () => import('./components/scrollbar/scrollbar').then((m) => m.ScrollbarPage) },
   { path: 'components/segmented', loadComponent: () => import('./components/segmented/segmented').then((m) => m.SegmentedPage) },
   { path: 'components/select', loadComponent: () => import('./components/select/select').then((m) => m.SelectPage) },
   { path: 'components/skeleton', loadComponent: () => import('./components/skeleton/skeleton').then((m) => m.SkeletonPage) },

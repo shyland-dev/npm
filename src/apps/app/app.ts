@@ -2,7 +2,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { createShyLogger } from '@shyland-dev/utils';
-import { ThemeToggleComponent } from '@shyland-dev/ui';
+import { ScrollbarComponent, ThemeToggleComponent } from '@shyland-dev/ui';
 
 interface NavGroup {
   label: string;
@@ -11,7 +11,7 @@ interface NavGroup {
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, ThemeToggleComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, ScrollbarComponent, ThemeToggleComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -21,7 +21,7 @@ export class App implements OnInit {
   readonly nav: NavGroup[] = [
     {
       label: 'Components',
-      items: ['accordion', 'alert', 'app-shell', 'avatar', 'badge', 'breadcrumb', 'button', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'drawer', 'empty-state', 'file-dropzone', 'form-field', 'icon', 'icon-button', 'input', 'list', 'menu', 'pagination', 'popover', 'progress', 'radio', 'segmented', 'select', 'skeleton', 'slider', 'snackbar', 'spinner', 'stepper', 'switch', 'table', 'tabs', 'textarea', 'tooltip'].map((name) => ({ path: `components/${name}`, label: name })),
+      items: ['accordion', 'alert', 'app-shell', 'avatar', 'badge', 'breadcrumb', 'button', 'card', 'checkbox', 'combobox', 'dialog', 'divider', 'drawer', 'empty-state', 'file-dropzone', 'form-field', 'icon', 'icon-button', 'input', 'list', 'menu', 'pagination', 'popover', 'progress', 'radio', 'scrollbar', 'segmented', 'select', 'skeleton', 'slider', 'snackbar', 'spinner', 'stepper', 'switch', 'table', 'tabs', 'textarea', 'tooltip'].map((name) => ({ path: `components/${name}`, label: name })),
     },
     {
       label: 'Examples',

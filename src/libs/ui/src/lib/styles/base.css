@@ -75,6 +75,16 @@ body {
   scrollbar-color: var(--shy-color-border-strong) transparent;
 }
 
+/*
+ * Com <shy-scrollbar> na página, a barra nativa do documento sai e não reserva faixa ao lado do conteúdo.
+ * Mesma condição do componente: no toque e com cores forçadas, fica a nativa.
+ */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  html[data-shy-scrollbar] {
+    scrollbar-width: none;
+  }
+}
+
 dialog {
   color: inherit;
 }

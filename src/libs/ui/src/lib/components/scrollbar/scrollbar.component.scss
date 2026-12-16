@@ -1,0 +1,65 @@
+@use '../../styles' as *;
+
+:host {
+  --_thumb-min: #{ru(20)};
+
+  display: none;
+  position: fixed;
+  inset-block-start: 0;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  z-index: var(--shy-scrollbar-z, var(--shy-z-fixed));
+  box-sizing: border-box;
+  // Área de clique maior que o desenho.
+  inline-size: var(--shy-scrollbar-size, ru(5));
+  touch-action: none;
+  user-select: none;
+}
+
+// Mesma condição que esconde a barra nativa em styles/base.css.
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  :host([data-scrollable]) {
+    display: block;
+  }
+}
+
+@media print {
+  :host([data-scrollable]) {
+    display: none;
+  }
+}
+
+.thumb {
+  --_length: max(calc(var(--_size) * 100%), var(--_thumb-min));
+
+  position: absolute;
+  inset-block-start: calc(var(--_progress) * (100% - var(--_length)));
+  inset-inline-end: 0;
+  inline-size: 100%;
+  block-size: var(--_length);
+}
+
+.thumb::after {
+  content: '';
+  position: absolute;
+  inset-block-start: ru(1);
+  inset-block-end: ru(1);
+  inset-inline-end: ru(1);
+  inline-size: var(--shy-scrollbar-thumb-size, ru(2));
+  border-radius: var(--shy-radius-full);
+  background-color: var(--shy-scrollbar-thumb-bg, var(--shy-color-border-strong));
+  opacity: 0.45;
+  transition-property: opacity, inline-size;
+  transition-duration: var(--shy-duration-fast);
+}
+
+:host([data-active]) .thumb::after {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  :host(:hover) .thumb::after {
+    inline-size: var(--shy-scrollbar-thumb-size-hover, ru(3));
+    opacity: 1;
+  }
+}

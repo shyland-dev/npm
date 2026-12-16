@@ -29,6 +29,7 @@ Contraste dos pares sobre `surface-sunken` conferido em `check-contrast`. `force
 | `shy-checkbox`                     | Checkbox nativo: Espaço alterna; `indeterminate` anunciado como misto; `aria-invalid`, `aria-describedby` e `aria-errormessage` pelo `shy-form-field`                              |
 | `shy-switch`                       | Checkbox nativo com `role="switch"`: Espaço alterna; estado nativo (sem `aria-checked`); a posição do botão mostra o estado                                                        |
 | `shy-radio-group` / `radio`        | `role="radiogroup"` (nome por `label` ou `aria-labelledby` do campo), radios nativos com o mesmo `name`: Tab entra no marcado, setas movem e selecionam, desabilitados são pulados |
+| `shy-scrollbar`                    | Decorativa (`aria-hidden`, fora do Tab): a rolagem é a do navegador. No toque e com cores forçadas fica a barra nativa                                                             |
 | `shy-segmented` / `segmented-item` | Mesma base do `shy-radio-group`: `radiogroup` e radios nativos; a opção marcada tem contorno ≥ 3:1. Item só com ícone precisa de `label`                                           |
 
 Estado marcado visível sem cor (glifo e posição) e em `forced-colors`; alvo ≥ `--shy-size-control-sm`; inválido tracejado em `forced-colors`.
@@ -48,17 +49,18 @@ Contraste dos pares `*-soft`/`on-*-soft`/`*-text` e `on-*`/`*` nos dois temas co
 
 Consolidado dos componentes da F3, conferido no Chromium 141 (Playwright) sobre o build do showcase.
 
-| Componente                    | Teclado                                        | Papel / ARIA                                                         | Foco visível         | `forced-colors`                   |
-| ----------------------------- | ---------------------------------------------- | -------------------------------------------------------------------- | -------------------- | --------------------------------- |
-| Button / IconButton           | Enter e Espaço (`button`), Enter (`a`)         | nativo; `aria-busy` no loading; IconButton `aria-label`              | anel 2 px            | `ButtonText`                      |
-| Spinner / Skeleton / Progress | não focáveis                                   | `status` (com `label`) / `aria-hidden` / `progressbar` + valores     | n/a                  | `CanvasText`, `Highlight`         |
-| Input / Textarea / FormField  | nativo                                         | `label for`, `aria-describedby`, `aria-invalid`, `aria-errormessage` | anel 2 px            | `FieldText`, inválido tracejado   |
-| Checkbox / Switch             | Espaço                                         | checkbox nativo / `role="switch"`                                    | anel 2 px na marca   | glifo e posição visíveis          |
-| Radio group                   | Tab entra no marcado; setas movem e selecionam | `radiogroup` + radios nativos                                        | anel 2 px na marca   | ponto `CanvasText` (ADR-F3-6)     |
-| Segmented                     | Tab entra no marcado; setas movem e selecionam | `radiogroup` + radios nativos                                        | anel 2 px na opção   | marcado em `Highlight`            |
-| Badge                         | botão remover: Enter/Espaço                    | texto; `dot` só com `label` (`role="img"`)                           | anel 2 px no remover | borda `CanvasText`; ponto visível |
-| Divider / Card                | `a`/`button[shyCard]` nativos                  | `separator`; cartão interativo nativo                                | anel 2 px no cartão  | `CanvasText` / `LinkText`         |
-| Alert                         | botão fechar: Enter/Espaço                     | `status` (ou `alert` com `urgent`); ícone + título                   | anel 2 px no fechar  | borda e ícone `CanvasText`        |
+| Componente                    | Teclado                                         | Papel / ARIA                                                         | Foco visível         | `forced-colors`                   |
+| ----------------------------- | ----------------------------------------------- | -------------------------------------------------------------------- | -------------------- | --------------------------------- |
+| Button / IconButton           | Enter e Espaço (`button`), Enter (`a`)          | nativo; `aria-busy` no loading; IconButton `aria-label`              | anel 2 px            | `ButtonText`                      |
+| Spinner / Skeleton / Progress | não focáveis                                    | `status` (com `label`) / `aria-hidden` / `progressbar` + valores     | n/a                  | `CanvasText`, `Highlight`         |
+| Input / Textarea / FormField  | nativo                                          | `label for`, `aria-describedby`, `aria-invalid`, `aria-errormessage` | anel 2 px            | `FieldText`, inválido tracejado   |
+| Checkbox / Switch             | Espaço                                          | checkbox nativo / `role="switch"`                                    | anel 2 px na marca   | glifo e posição visíveis          |
+| Radio group                   | Tab entra no marcado; setas movem e selecionam  | `radiogroup` + radios nativos                                        | anel 2 px na marca   | ponto `CanvasText` (ADR-F3-6)     |
+| Scrollbar                     | Rolagem nativa (setas, Page Up/Down, Home, End) | decorativa                                                           | —                    | barra nativa do sistema           |
+| Segmented                     | Tab entra no marcado; setas movem e selecionam  | `radiogroup` + radios nativos                                        | anel 2 px na opção   | marcado em `Highlight`            |
+| Badge                         | botão remover: Enter/Espaço                     | texto; `dot` só com `label` (`role="img"`)                           | anel 2 px no remover | borda `CanvasText`; ponto visível |
+| Divider / Card                | `a`/`button[shyCard]` nativos                   | `separator`; cartão interativo nativo                                | anel 2 px no cartão  | `CanvasText` / `LinkText`         |
+| Alert                         | botão fechar: Enter/Espaço                      | `status` (ou `alert` com `urgent`); ícone + título                   | anel 2 px no fechar  | borda e ícone `CanvasText`        |
 
 Resultado da auditoria:
 

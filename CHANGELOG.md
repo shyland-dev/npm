@@ -3,6 +3,14 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 Pacotes: `@shyland-dev/ui` (este changelog) e `@shyland-dev/utils` (ver a seção `utils` abaixo). O passo a passo de migração, com busca e substituição, está em [docs/design-system/migration-0.0-to-1.0.md](docs/design-system/migration-0.0-to-1.0.md).
 
+## [1.6.0] - 2026-12-16
+
+Só adições retrocompatíveis (minor).
+
+### Adicionado
+
+- **`<shy-scrollbar>`**: barra de rolagem da página por cima do conteúdo, sem a faixa vazia que a barra nativa reserva ao lado do cabeçalho e do rodapé. Use uma vez, na raiz do app. A rolagem continua nativa; a barra mostra a posição, aceita arrastar e clicar no trilho. Só entra com mouse ou touchpad; no toque e com cores forçadas fica a nativa. Tokens `--shy-scrollbar-*`. Quem não usar o componente não muda nada.
+
 ## [1.5.0] - 2026-12-16
 
 Só adições retrocompatíveis (minor).

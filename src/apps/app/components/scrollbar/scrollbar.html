@@ -1,0 +1,21 @@
+<div class="page">
+  <h1 class="page-title">Scrollbar</h1>
+  <p class="page-lead"><code>&lt;shy-scrollbar&gt;</code> draws the page scrollbar over the content, so there is no empty strip beside the header and the footer. Use it once, at the root of the app. This showcase uses it: scroll this page, drag the thumb or click the track.</p>
+
+  <section class="section">
+    <h2>Behavior</h2>
+    <div class="card shy-stack">
+      <p>Scrolling stays native: wheel, touch, keyboard and assistive technology work as before. The bar is decorative (<code>aria-hidden</code>) and is not a Tab stop.</p>
+      <p>It shows up only with a mouse or touchpad. On touch screens and with forced colors, the native scrollbar stays.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Long content</h2>
+    <div class="card shy-stack">
+      @for (line of lines; track line) {
+        <p>Line {{ line }}</p>
+      }
+    </div>
+  </section>
+</div>

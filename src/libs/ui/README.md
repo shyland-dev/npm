@@ -179,6 +179,14 @@ Boolean controls over a native `<input type="checkbox">` (the switch adds `role=
 
 The error of a `shy-form-field` shows after the focus leaves the group or the form is submitted.
 
+### `<shy-scrollbar>`
+
+Page scrollbar drawn over the content, so the native bar no longer reserves an empty strip beside the header and the footer. Use it once, at the root of the app. Scrolling stays native (wheel, touch, keyboard, assistive technology); the bar shows the position, can be dragged, and a click on the track moves one screen. It is decorative (`aria-hidden`) and shows up only with a mouse or touchpad: on touch screens and with forced colors, the native scrollbar stays.
+
+```html
+<shy-scrollbar />
+```
+
 ### `<shy-segmented>`, `<shy-segmented-item>`
 
 Segmented control: a few options side by side, one of them checked (view mode, filter, theme). Same base as `shy-radio-group`: a `radiogroup` of native radios, so Tab enters the checked option and the arrows move and select. Use `[(value)]`, `ngModel` or `formControl`. Options wrap when they do not fit. To switch panels, use `shy-tabs`.
@@ -914,6 +922,15 @@ New foundation tokens: `--shy-color-track` (both themes), `--shy-opacity-track`,
 
 The touch target is at least `--shy-size-control-sm` tall (it grows with a coarse pointer), even with a smaller mark.
 
+### Scrollbar Tokens
+
+| Token                                             | Default                     | Use                         |
+| ------------------------------------------------- | --------------------------- | --------------------------- |
+| `--shy-scrollbar-size`                            | 5 units                     | Click area at the page edge |
+| `--shy-scrollbar-thumb-size`, `-thumb-size-hover` | 2 and 3 units               | Thumb width                 |
+| `--shy-scrollbar-thumb-bg`                        | `--shy-color-border-strong` | Thumb color                 |
+| `--shy-scrollbar-z`                               | `--shy-z-fixed`             | Stacking order              |
+
 ### Segmented Tokens
 
 | Token                                            | Default                                           | Description                     |
@@ -1090,6 +1107,7 @@ export { ProgressCircularComponent } from './lib/components/progress-circular/pr
 export { RadioGroupComponent } from './lib/components/radio/radio-group.component';
 export { RadioComponent } from './lib/components/radio/radio.component';
 export { SHY_RADIO_GROUP, ShyRadioGroupContext } from './lib/components/radio/radio.token';
+export { ScrollbarComponent } from './lib/components/scrollbar/scrollbar.component';
 export { SegmentedComponent } from './lib/components/segmented/segmented.component';
 export { SegmentedItemComponent } from './lib/components/segmented/segmented-item.component';
 export { SelectComponent } from './lib/components/select/select.component';
