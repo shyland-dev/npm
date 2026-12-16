@@ -1,0 +1,57 @@
+<div class="page">
+  <h1 class="page-title">Segmented</h1>
+  <p class="page-lead"><code>&lt;shy-segmented&gt;</code> picks one of a few options placed side by side (view mode, filter, theme). It is a <code>radiogroup</code> of native radios: Tab enters the checked option and the arrows move and select. To switch panels, use <code>shy-tabs</code>.</p>
+
+  <section class="section">
+    <h2>Value</h2>
+    <div class="card shy-stack">
+      <shy-segmented label="View" [(value)]="view">
+        <shy-segmented-item value="list"><shy-icon name="list-ul" />List</shy-segmented-item>
+        <shy-segmented-item value="graph"><shy-icon name="diagram-3" />Graph</shy-segmented-item>
+        <shy-segmented-item value="board" [disabled]="true">Board (disabled)</shy-segmented-item>
+      </shy-segmented>
+      <span class="token-name">value = {{ view() }}</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Sizes, icon only and block</h2>
+    <div class="card shy-stack">
+      <shy-segmented label="Small" size="sm" [value]="'a'">
+        <shy-segmented-item value="a">Small</shy-segmented-item>
+        <shy-segmented-item value="b">Option</shy-segmented-item>
+      </shy-segmented>
+      <shy-segmented label="Icon only" [value]="'list'">
+        <shy-segmented-item value="list" label="List" shyTooltip="List"><shy-icon name="list-ul" /></shy-segmented-item>
+        <shy-segmented-item value="graph" label="Graph" shyTooltip="Graph"><shy-icon name="diagram-3" /></shy-segmented-item>
+      </shy-segmented>
+      <shy-segmented label="Block" [block]="true" [value]="'week'">
+        <shy-segmented-item value="day">Day</shy-segmented-item>
+        <shy-segmented-item value="week">Week</shy-segmented-item>
+        <shy-segmented-item value="month">Month</shy-segmented-item>
+      </shy-segmented>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>States</h2>
+    <div class="card shy-cluster">
+      <shy-segmented label="Hover" [value]="'x'"><shy-segmented-item value="x" data-shy-state="hover">Hover</shy-segmented-item><shy-segmented-item value="y" data-shy-state="hover">Hover</shy-segmented-item></shy-segmented>
+      <shy-segmented label="Focus" [value]="'x'"><shy-segmented-item value="x" data-shy-state="focus">Focus</shy-segmented-item><shy-segmented-item value="y">Focus</shy-segmented-item></shy-segmented>
+      <shy-segmented label="Invalid" [invalid]="true"><shy-segmented-item value="x">Invalid</shy-segmented-item><shy-segmented-item value="y">Invalid</shy-segmented-item></shy-segmented>
+      <shy-segmented label="Disabled" [disabled]="true" [value]="'x'"><shy-segmented-item value="x">Disabled</shy-segmented-item><shy-segmented-item value="y">Disabled</shy-segmented-item></shy-segmented>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>In a form field</h2>
+    <form class="card" [formGroup]="form" novalidate>
+      <shy-form-field label="Period" hint="Pick one" error="Choose a period" [required]="true">
+        <shy-segmented formControlName="period">
+          <shy-segmented-item value="day">Day</shy-segmented-item>
+          <shy-segmented-item value="week">Week</shy-segmented-item>
+        </shy-segmented>
+      </shy-form-field>
+    </form>
+  </section>
+</div>

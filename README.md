@@ -60,6 +60,7 @@ Para avançar com o Claude (CLI ou thread do projeto), mande só `/build`: ele l
 | **Alert**       | `shy-alert`                                 | Ícone por intenção + título; `role="status"` (ou `alert` com `urgent` em warning/danger), `dismissible`            |
 | **Checkbox**    | `shy-checkbox`                              | Sobre o checkbox nativo: `[(checked)]`, `indeterminate`, CVA, `invalid` do `NgControl`                             |
 | **Radio**       | `shy-radio-group`, `shy-radio`              | `role="radiogroup"` com radios nativos (setas e roving tabindex do navegador), CVA                                 |
+| **Segmented**   | `shy-segmented`, `shy-segmented-item`       | Seletor segmentado: opções lado a lado, uma marcada; radios nativos, `size` sm/md, `block`, CVA                    |
 | **Switch**      | `shy-switch`                                | Checkbox nativo com `role="switch"`; mesma API do Checkbox                                                         |
 | **Input**       | `input[shyInput]`, `textarea[shyInput]`     | Campo sobre o nativo (`ngModel`/`formControl`), tamanhos, `invalid` do `NgControl`                                 |
 | **FormField**   | `shy-form-field`                            | Label, dica, erro (ícone + texto) e contador; liga `for`/`id` e `aria-*`; slots `prefix`/`suffix`                  |
@@ -522,6 +523,8 @@ export { ProgressCircularComponent } from './lib/components/progress-circular/pr
 export { RadioGroupComponent } from './lib/components/radio/radio-group.component';
 export { RadioComponent } from './lib/components/radio/radio.component';
 export { SHY_RADIO_GROUP, ShyRadioGroupContext } from './lib/components/radio/radio.token';
+export { SegmentedComponent } from './lib/components/segmented/segmented.component';
+export { SegmentedItemComponent } from './lib/components/segmented/segmented-item.component';
 export { SelectComponent } from './lib/components/select/select.component';
 export { SkeletonComponent } from './lib/components/skeleton/skeleton.component';
 export { SpinnerComponent } from './lib/components/spinner/spinner.component';
@@ -566,6 +569,7 @@ export { SHY_LAYERS, ShyLayer, ShyOverlayLayer, ShyPlacement, ShySide, ShyInitia
 export { ShyIntent } from './lib/types/intent/intent.type';
 export { ShyProgressSize } from './lib/types/progress/progress.type';
 export { ShyRadioOrientation } from './lib/types/radio/radio.type';
+export { ShySegmentedSize } from './lib/types/segmented/segmented.type';
 export { ShySkeletonShape, ShySkeletonAnimation } from './lib/types/skeleton/skeleton.type';
 export { ShySpinnerVariant, ShySpinnerSize } from './lib/types/spinner/spinner.type';
 export { SnackbarPosition, ShySnackbarIntent, ShySnackbarAlign, ShySnackbarCloseReason, ShySnackbarUndoResult } from './lib/types/snackbar/snackbar.type';

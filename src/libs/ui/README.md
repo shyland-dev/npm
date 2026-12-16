@@ -179,6 +179,27 @@ Boolean controls over a native `<input type="checkbox">` (the switch adds `role=
 
 The error of a `shy-form-field` shows after the focus leaves the group or the form is submitted.
 
+### `<shy-segmented>`, `<shy-segmented-item>`
+
+Segmented control: a few options side by side, one of them checked (view mode, filter, theme). Same base as `shy-radio-group`: a `radiogroup` of native radios, so Tab enters the checked option and the arrows move and select. Use `[(value)]`, `ngModel` or `formControl`. Options wrap when they do not fit. To switch panels, use `shy-tabs`.
+
+```html
+<shy-segmented label="View" size="sm" [(value)]="view">
+    <shy-segmented-item value="list"><shy-icon name="list-ul" />List</shy-segmented-item>
+    <shy-segmented-item value="graph"><shy-icon name="diagram-3" />Graph</shy-segmented-item>
+</shy-segmented>
+<shy-segmented-item value="list" label="List" shyTooltip="List"><shy-icon name="list-ul" /></shy-segmented-item>
+```
+
+| Input                                     | Type                | Default | Description                                                                |
+| ----------------------------------------- | ------------------- | ------- | -------------------------------------------------------------------------- |
+| `value` (`model`, group) / `value` (item) | `unknown`           | —       | Selected value / the option's value (compared with `Object.is`)            |
+| `size` (group)                            | `'sm' \| 'md'`      | `'md'`  | Height and font size                                                       |
+| `block` (group)                           | `boolean`           | `false` | Full width, options of the same size                                       |
+| `disabled`, `required`, `invalid` (group) | `boolean`           | —       | `aria-disabled`, `aria-required`, `aria-invalid`                           |
+| `label`, `name` (group)                   | `string`            | —       | `aria-label`; native `name` (generated when omitted)                       |
+| `disabled`, `label` (item)                | `boolean`, `string` | —       | One disabled option; `aria-label`, required when the item only has an icon |
+
 ### `<shy-badge>`
 
 Short label for a state or category. The text says the meaning; color only reinforces it. `count` shows a number (`max+` past `max`), `dot` adds a decorative dot (dot-only badges need `label`, which becomes `role="img"`), `removable` adds a button (`removeLabel` is its accessible name) that emits `removed`.
@@ -893,6 +914,15 @@ New foundation tokens: `--shy-color-track` (both themes), `--shy-opacity-track`,
 
 The touch target is at least `--shy-size-control-sm` tall (it grows with a coarse pointer), even with a smaller mark.
 
+### Segmented Tokens
+
+| Token                                            | Default                                           | Description                     |
+| ------------------------------------------------ | ------------------------------------------------- | ------------------------------- |
+| `--shy-segmented-bg`, `-border-color`, `-radius` | `surface-sunken`, `border-strong`, `radius-md`    | Track                           |
+| `--shy-segmented-fg`, `-gap`, `-pad-x`           | `text-muted`, `--shy-space-3`, `--shy-space-4`    | Option text, icon gap and inset |
+| `--shy-segmented-item-radius`                    | `--shy-radius-sm`                                 | Option radius                   |
+| `--shy-segmented-checked-bg`, `-fg`, `-border`   | `primary-soft`, `on-primary-soft`, `primary-text` | Checked option (border ≥ 3:1)   |
+
 ### Badge, Card, Alert and Divider Tokens
 
 | Token                                                                                | Default                                                                         | Description                   |
@@ -1060,6 +1090,8 @@ export { ProgressCircularComponent } from './lib/components/progress-circular/pr
 export { RadioGroupComponent } from './lib/components/radio/radio-group.component';
 export { RadioComponent } from './lib/components/radio/radio.component';
 export { SHY_RADIO_GROUP, ShyRadioGroupContext } from './lib/components/radio/radio.token';
+export { SegmentedComponent } from './lib/components/segmented/segmented.component';
+export { SegmentedItemComponent } from './lib/components/segmented/segmented-item.component';
 export { SelectComponent } from './lib/components/select/select.component';
 export { SkeletonComponent } from './lib/components/skeleton/skeleton.component';
 export { SpinnerComponent } from './lib/components/spinner/spinner.component';
@@ -1118,6 +1150,7 @@ export { SHY_LAYERS, ShyLayer, ShyOverlayLayer, ShyPlacement, ShySide, ShyInitia
 export { ShyIntent } from './lib/types/intent/intent.type';
 export { ShyProgressSize } from './lib/types/progress/progress.type';
 export { ShyRadioOrientation } from './lib/types/radio/radio.type';
+export { ShySegmentedSize } from './lib/types/segmented/segmented.type';
 export { ShySkeletonShape, ShySkeletonAnimation } from './lib/types/skeleton/skeleton.type';
 export { ShySpinnerVariant, ShySpinnerSize } from './lib/types/spinner/spinner.type';
 export { SnackbarPosition, ShySnackbarIntent, ShySnackbarAlign, ShySnackbarCloseReason, ShySnackbarUndoResult } from './lib/types/snackbar/snackbar.type';

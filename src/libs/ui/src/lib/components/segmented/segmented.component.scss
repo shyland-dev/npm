@@ -1,0 +1,42 @@
+@use '../../styles' as *;
+
+:host {
+  --_segment-height: var(--shy-size-control-md);
+  --_segment-font-size: var(--shy-text-md);
+
+  display: inline-flex;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+  // fit-content: em container flex/grid o trilho não estica além das opções.
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding-block-start: ru(0.5);
+  padding-block-end: ru(0.5);
+  padding-inline-start: ru(0.5);
+  padding-inline-end: ru(0.5);
+  row-gap: ru(0.5);
+  column-gap: ru(0.5);
+  border-width: var(--shy-border-width);
+  border-style: solid;
+  border-color: var(--shy-segmented-border-color, var(--shy-color-border-strong));
+  border-radius: var(--shy-segmented-radius, var(--shy-radius-md));
+  background-color: var(--shy-segmented-bg, var(--shy-color-surface-sunken));
+}
+
+:host([data-size='sm']) {
+  --_segment-height: var(--shy-size-control-sm);
+  --_segment-font-size: var(--shy-text-sm);
+}
+
+:host([data-block]) {
+  display: flex;
+  inline-size: 100%;
+}
+
+:host([data-invalid]) {
+  border-color: var(--shy-color-danger-text);
+}
+
+:host([data-disabled]) {
+  opacity: var(--shy-opacity-disabled);
+}

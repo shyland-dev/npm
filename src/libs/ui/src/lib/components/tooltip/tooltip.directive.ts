@@ -21,8 +21,8 @@ let nextId = 0;
     '(pointerenter)': 'onPointerEnter($event)',
     '(pointerleave)': 'scheduleHide()',
     '(pointerdown)': 'hide()',
-    '(focus)': 'onFocus()',
-    '(blur)': 'hide()',
+    '(focusin)': 'onFocus($event)',
+    '(focusout)': 'hide()',
   },
 })
 export class TooltipDirective {
@@ -49,10 +49,11 @@ export class TooltipDirective {
     this.scheduleShow(this.delay('--shy-delay-tooltip', 500));
   }
 
-  protected onFocus(): void {
+  /** `focusin`: vale também para o controle nativo dentro do host (ex.: o radio do `shy-segmented-item`). */
+  protected onFocus(event: FocusEvent): void {
     let visible = false;
     try {
-      visible = this.host.matches(':focus-visible');
+      visible = (event.target as Element).matches(':focus-visible');
     } catch {
       // seletor não suportado: sem dica no foco
     }
