@@ -3,6 +3,18 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 Pacotes: `@shyland-dev/ui` (este changelog) e `@shyland-dev/utils` (ver a seção `utils` abaixo). O passo a passo de migração, com busca e substituição, está em [docs/design-system/migration-0.0-to-1.0.md](docs/design-system/migration-0.0-to-1.0.md).
 
+## [1.5.0] - 2026-12-16
+
+Só adições retrocompatíveis (minor).
+
+### Adicionado
+
+- **`<shy-segmented>` e `<shy-segmented-item>`**: seletor segmentado para poucas opções lado a lado, com uma marcada (modo de exibição, filtro, tema). É um `radiogroup` de radios nativos, com a mesma base do `shy-radio-group`: `[(value)]`, `ngModel`/`formControl` e `shy-form-field`. Inputs `size` (`sm`, `md`) e `block`; opção só com ícone usa `label`. Novo tipo `ShySegmentedSize` e tokens `--shy-segmented-*`.
+
+### Alterado
+
+- **`shyTooltip`** também abre quando o foco por teclado entra num controle dentro do host (ex.: o radio do `shy-segmented-item`). Em botões e links nada muda.
+
 ## [1.4.0] - 2026-12-12
 
 Compatibilidade com Angular 22 (minor), sem mudança de API.

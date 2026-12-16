@@ -1,9 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, forwardRef, input, model } from '@angular/core';
+import { ChangeDetectionStrategy, Component, forwardRef, input } from '@angular/core';
 import { ShyRadioOrientation } from '../../types/radio/radio.type';
-import { ControlBase } from '../toggle/control-base';
-import { ShyRadioGroupContext, SHY_RADIO_GROUP } from './radio.token';
-
-let nextId = 0;
+import { RadioGroupBase } from './radio-group-base';
+import { SHY_RADIO_GROUP } from './radio.token';
 
 /**
  * Grupo de `shy-radio`: `role="radiogroup"`, valor único por `[(value)]` ou `ngModel`/`formControl` (CVA com o `value` do radio).
@@ -19,42 +17,8 @@ let nextId = 0;
   styleUrl: './radio-group.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: SHY_RADIO_GROUP, useExisting: forwardRef(() => RadioGroupComponent) }],
-  host: {
-    role: 'radiogroup',
-    '[attr.id]': 'id()',
-    '[attr.data-orientation]': 'orientation()',
-    '[attr.data-disabled]': 'isDisabled() ? "" : null',
-    '[attr.data-invalid]': 'showInvalid() ? "" : null',
-    '[attr.aria-label]': 'label() ?? null',
-    '[attr.aria-labelledby]': 'label() ? null : (field?.labelId() ?? null)',
-    '[attr.aria-required]': 'required() ? "true" : null',
-    '[attr.aria-disabled]': 'isDisabled() ? "true" : null',
-    '[attr.aria-invalid]': 'showInvalid() ? "true" : null',
-    '[attr.aria-describedby]': 'field?.describedBy() ?? null',
-    '[attr.aria-errormessage]': 'showInvalid() ? (field?.errorId() ?? null) : null',
-    '(focusout)': 'leaving($event)',
-  },
+  host: { '[attr.data-orientation]': 'orientation()' },
 })
-export class RadioGroupComponent extends ControlBase<unknown> implements ShyRadioGroupContext {
-  /** Valor do radio marcado. `undefined` = nenhum. */
-  readonly value = model<unknown>(undefined);
+export class RadioGroupComponent extends RadioGroupBase<unknown> {
   readonly orientation = input<ShyRadioOrientation>('vertical');
-
-  private readonly generatedName = `shy-radio-group-${nextId++}`;
-  /** `name` nativo compartilhado pelos radios (é o que liga as setas); `name` do grupo ou um gerado. */
-  readonly groupName = computed(() => this.name() || this.generatedName);
-
-  writeValue(value: unknown): void {
-    this.value.set(value);
-  }
-
-  select(value: unknown): void {
-    this.value.set(value);
-    this.onChange(value);
-  }
-
-  /** Só marca como tocado quando o foco sai do grupo (não ao mover entre radios). */
-  protected leaving(event: FocusEvent): void {
-    if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) this.touched();
-  }
 }

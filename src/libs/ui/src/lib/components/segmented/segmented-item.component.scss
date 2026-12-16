@@ -1,0 +1,112 @@
+@use '../../styles' as *;
+
+:host {
+  display: inline-flex;
+}
+
+:host-context(shy-segmented[data-block]) {
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0;
+}
+
+.box {
+  position: relative;
+  display: inline-flex;
+  flex-grow: 1;
+  border-radius: var(--shy-segmented-item-radius, var(--shy-radius-sm));
+  -webkit-tap-highlight-color: transparent;
+  @include state-layer;
+}
+
+// Invisível, mas do tamanho da opção: o leitor de tela no toque (explorar por toque) encontra o alvo inteiro.
+.native {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin-block-start: 0;
+  margin-block-end: 0;
+  margin-inline-start: 0;
+  margin-inline-end: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.face {
+  display: inline-flex;
+  flex-grow: 1;
+  align-items: center;
+  justify-content: center;
+  column-gap: var(--shy-segmented-gap, var(--shy-space-3));
+  box-sizing: border-box;
+  min-block-size: var(--_segment-height);
+  padding-inline-start: var(--shy-segmented-pad-x, var(--shy-space-4));
+  padding-inline-end: var(--shy-segmented-pad-x, var(--shy-space-4));
+  border-width: var(--shy-border-width);
+  border-style: solid;
+  border-color: transparent;
+  border-radius: var(--shy-segmented-item-radius, var(--shy-radius-sm));
+  color: var(--shy-segmented-fg, var(--shy-color-text-muted));
+  font-size: var(--_segment-font-size);
+  font-weight: var(--shy-weight-medium);
+  line-height: var(--shy-leading-snug);
+  white-space: nowrap;
+  @include transition;
+
+  @media (pointer: coarse) {
+    min-inline-size: var(--shy-size-touch-target);
+  }
+}
+
+// O contorno marca a opção escolhida sem depender só do fundo (≥ 3:1, WCAG 1.4.11).
+:host([data-checked]) .face {
+  border-color: var(--shy-segmented-checked-border, var(--shy-color-primary-text));
+  background-color: var(--shy-segmented-checked-bg, var(--shy-color-primary-soft));
+  color: var(--shy-segmented-checked-fg, var(--shy-color-on-primary-soft));
+}
+
+.native:focus-visible + .face {
+  @include focus-ring;
+}
+
+// Matriz de estados do showcase (data-shy-state força o estado sem ponteiro/teclado).
+:host([data-shy-state='hover']) .box::after {
+  opacity: var(--shy-state-hover);
+}
+
+:host([data-shy-state='focus']) .face {
+  @include focus-ring;
+}
+
+:host([data-disabled]) .native {
+  cursor: not-allowed;
+}
+
+:host([data-disabled]) .box::after {
+  display: none;
+}
+
+// Grupo inteiro desabilitado já fica apagado no shy-segmented: aqui só a opção isolada.
+:host([data-disabled]) .face {
+  opacity: var(--shy-opacity-disabled);
+}
+
+:host-context(shy-segmented[data-disabled]) .face {
+  opacity: 1;
+}
+
+@media (forced-colors: active) {
+  :host([data-checked]) .face {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  :host([data-disabled]) .face {
+    color: GrayText;
+  }
+}

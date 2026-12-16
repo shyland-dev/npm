@@ -47,6 +47,9 @@ export * from './radio/radio-group.component';
 export * from './radio/radio.component';
 export * from './radio/radio.token';
 
+export * from './segmented/segmented-item.component';
+export * from './segmented/segmented.component';
+
 export * from './select/select.component';
 
 export * from './skeleton/skeleton.component';
