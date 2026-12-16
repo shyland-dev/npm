@@ -191,14 +191,14 @@ Segmented control: a few options side by side, one of them checked (view mode, f
 <shy-segmented-item value="list" label="List" shyTooltip="List"><shy-icon name="list-ul" /></shy-segmented-item>
 ```
 
-| Input                                     | Type                | Default | Description                                                                |
-| ----------------------------------------- | ------------------- | ------- | -------------------------------------------------------------------------- |
-| `value` (`model`, group) / `value` (item) | `unknown`           | —       | Selected value / the option's value (compared with `Object.is`)            |
-| `size` (group)                            | `'sm' \| 'md'`      | `'md'`  | Height and font size                                                       |
-| `block` (group)                           | `boolean`           | `false` | Full width, options of the same size                                       |
-| `disabled`, `required`, `invalid` (group) | `boolean`           | —       | `aria-disabled`, `aria-required`, `aria-invalid`                           |
-| `label`, `name` (group)                   | `string`            | —       | `aria-label`; native `name` (generated when omitted)                       |
-| `disabled`, `label` (item)                | `boolean`, `string` | —       | One disabled option; `aria-label`, required when the item only has an icon |
+| Input                                     | Type                | Default | Description                                                                                                |
+| ----------------------------------------- | ------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
+| `value` (`model`, group) / `value` (item) | `T` / `unknown`     | —       | Selected value (its type gives the type of `valueChange`) / the option's value (compared with `Object.is`) |
+| `size` (group)                            | `'sm' \| 'md'`      | `'md'`  | Height and font size                                                                                       |
+| `block` (group)                           | `boolean`           | `false` | Full width, options of the same size                                                                       |
+| `disabled`, `required`, `invalid` (group) | `boolean`           | —       | `aria-disabled`, `aria-required`, `aria-invalid`                                                           |
+| `label`, `name` (group)                   | `string`            | —       | `aria-label`; native `name` (generated when omitted)                                                       |
+| `disabled`, `label` (item)                | `boolean`, `string` | —       | One disabled option; `aria-label`, required when the item only has an icon                                 |
 
 ### `<shy-badge>`
 

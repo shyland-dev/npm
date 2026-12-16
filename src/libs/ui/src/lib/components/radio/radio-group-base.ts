@@ -21,21 +21,21 @@ let nextId = 0;
     '(focusout)': 'leaving($event)',
   },
 })
-export abstract class RadioGroupBase extends ControlBase<unknown> implements ShyRadioGroupContext {
+export abstract class RadioGroupBase<T> extends ControlBase<T> implements ShyRadioGroupContext {
   /** Valor da opção marcada. `undefined` = nenhuma. */
-  readonly value = model<unknown>(undefined);
+  readonly value = model<T>(undefined as T);
 
   private readonly generatedName = `shy-radio-group-${nextId++}`;
   /** `name` nativo compartilhado pelos radios (é o que liga as setas); `name` do grupo ou um gerado. */
   readonly groupName = computed(() => this.name() || this.generatedName);
 
   writeValue(value: unknown): void {
-    this.value.set(value);
+    this.value.set(value as T);
   }
 
   select(value: unknown): void {
-    this.value.set(value);
-    this.onChange(value);
+    this.value.set(value as T);
+    this.onChange(value as T);
   }
 
   /** Só marca como tocado quando o foco sai do grupo (não ao mover entre radios). */

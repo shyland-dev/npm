@@ -19,6 +19,6 @@ import { SHY_RADIO_GROUP } from './radio.token';
   providers: [{ provide: SHY_RADIO_GROUP, useExisting: forwardRef(() => RadioGroupComponent) }],
   host: { '[attr.data-orientation]': 'orientation()' },
 })
-export class RadioGroupComponent extends RadioGroupBase {
+export class RadioGroupComponent extends RadioGroupBase<unknown> {
   readonly orientation = input<ShyRadioOrientation>('vertical');
 }

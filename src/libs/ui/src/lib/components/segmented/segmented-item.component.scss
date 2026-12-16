@@ -14,12 +14,25 @@
   position: relative;
   display: inline-flex;
   flex-grow: 1;
-  cursor: pointer;
+  border-radius: var(--shy-segmented-item-radius, var(--shy-radius-sm));
   -webkit-tap-highlight-color: transparent;
+  @include state-layer;
 }
 
+// Invisível, mas do tamanho da opção: o leitor de tela no toque (explorar por toque) encontra o alvo inteiro.
 .native {
-  @include visually-hidden;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin-block-start: 0;
+  margin-block-end: 0;
+  margin-inline-start: 0;
+  margin-inline-end: 0;
+  opacity: 0;
+  cursor: pointer;
 }
 
 .face {
@@ -41,7 +54,6 @@
   font-weight: var(--shy-weight-medium);
   line-height: var(--shy-leading-snug);
   white-space: nowrap;
-  @include state-layer;
   @include transition;
 
   @media (pointer: coarse) {
@@ -61,7 +73,7 @@
 }
 
 // Matriz de estados do showcase (data-shy-state força o estado sem ponteiro/teclado).
-:host([data-shy-state='hover']) .face::after {
+:host([data-shy-state='hover']) .box::after {
   opacity: var(--shy-state-hover);
 }
 
@@ -69,11 +81,11 @@
   @include focus-ring;
 }
 
-:host([data-disabled]) .box {
+:host([data-disabled]) .native {
   cursor: not-allowed;
 }
 
-:host([data-disabled]) .face::after {
+:host([data-disabled]) .box::after {
   display: none;
 }
 

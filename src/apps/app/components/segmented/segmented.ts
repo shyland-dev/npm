@@ -8,6 +8,6 @@ import { FormFieldComponent, IconComponent, SegmentedComponent, SegmentedItemCom
   templateUrl: './segmented.html',
 })
 export class SegmentedPage {
-  protected readonly view = signal<string>('list');
+  protected readonly view = signal<'list' | 'graph' | 'board'>('list');
   protected readonly form = new FormGroup({ period: new FormControl<string | null>(null, Validators.required) });
 }
