@@ -8,7 +8,9 @@
   --_connector: var(--shy-stepper-connector-color, var(--shy-color-line));
 
   display: flex;
-  flex: 1 1 auto;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: auto;
   align-items: flex-start;
   min-inline-size: 0;
   font-size: var(--shy-text-md);
@@ -36,49 +38,78 @@
 // Conector até o próximo passo (o último não tem).
 :host(:not(:last-child))::after {
   content: '';
-  flex: 1 1 auto;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: auto;
   min-inline-size: var(--shy-stepper-connector-min, var(--shy-space-8));
   block-size: var(--shy-border-width-strong);
   // Alinha o conector ao centro do marcador, mesmo quando o passo tem descrição (fica mais alto).
   margin-block-start: calc(var(--shy-space-1) + (var(--shy-stepper-marker-size, var(--shy-size-control-sm)) - var(--shy-border-width-strong)) / 2);
-  margin-inline: var(--shy-stepper-gap, var(--shy-space-4));
-  background: var(--_connector);
+  margin-inline-start: var(--shy-stepper-gap, var(--shy-space-4));
+  margin-inline-end: var(--shy-stepper-gap, var(--shy-space-4));
+  background-color: var(--_connector);
+  background-image: none;
 }
 
 :host-context(shy-stepper[data-orientation='vertical']) {
   flex-direction: column;
   align-items: flex-start;
-  flex: none;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
 }
 
 :host-context(shy-stepper[data-orientation='vertical']):not(:last-child)::after {
-  flex: none;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
   inline-size: var(--shy-border-width-strong);
   block-size: var(--shy-stepper-connector-min, var(--shy-space-8));
   min-inline-size: 0;
-  margin-block: var(--shy-stepper-gap, var(--shy-space-4));
-  margin-inline: calc(var(--shy-space-1) + (var(--shy-stepper-marker-size, var(--shy-size-control-sm)) - var(--shy-border-width-strong)) / 2) 0;
+  margin-block-start: var(--shy-stepper-gap, var(--shy-space-4));
+  margin-block-end: var(--shy-stepper-gap, var(--shy-space-4));
+  margin-inline-start: calc(var(--shy-space-1) + (var(--shy-stepper-marker-size, var(--shy-size-control-sm)) - var(--shy-border-width-strong)) / 2);
+  margin-inline-end: 0;
 }
 
 .button {
   display: inline-flex;
   align-items: center;
-  gap: var(--shy-stepper-gap, var(--shy-space-4));
+  row-gap: var(--shy-stepper-gap, var(--shy-space-4));
+  column-gap: var(--shy-stepper-gap, var(--shy-space-4));
   min-inline-size: 0;
-  margin: 0;
-  padding: var(--shy-space-1);
-  border: 0;
-  border-radius: var(--shy-radius-md);
-  background: transparent;
+  margin-block-start: 0;
+  margin-inline-end: 0;
+  margin-block-end: 0;
+  margin-inline-start: 0;
+  padding-block-start: var(--shy-space-1);
+  padding-inline-end: var(--shy-space-1);
+  padding-block-end: var(--shy-space-1);
+  padding-inline-start: var(--shy-space-1);
+  border-width: 0;
+  border-style: none;
+  border-color: currentcolor;
+  border-start-start-radius: var(--shy-radius-md);
+  border-start-end-radius: var(--shy-radius-md);
+  border-end-end-radius: var(--shy-radius-md);
+  border-end-start-radius: var(--shy-radius-md);
+  background-color: transparent;
+  background-image: none;
   color: var(--_label-fg);
-  font: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  font-style: inherit;
+  font-stretch: inherit;
+  line-height: inherit;
   text-align: start;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   @include transition(color background-color);
 
   @include shy-state(hover) {
-    background: var(--shy-stepper-bg-hover, var(--shy-color-neutral-soft));
+    background-color: var(--shy-stepper-bg-hover, var(--shy-color-neutral-soft));
+    background-image: none;
     color: var(--shy-color-on-neutral-soft);
   }
 
@@ -95,15 +126,23 @@
 
 .marker {
   display: inline-flex;
-  flex: none;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
   inline-size: var(--shy-stepper-marker-size, var(--shy-size-control-sm));
   block-size: var(--shy-stepper-marker-size, var(--shy-size-control-sm));
-  border: var(--shy-border-width) solid var(--shy-stepper-marker-border-color, transparent);
-  border-radius: var(--shy-radius-full);
-  background: var(--_marker-bg);
+  border-width: var(--shy-border-width);
+  border-style: solid;
+  border-color: var(--shy-stepper-marker-border-color, transparent);
+  border-start-start-radius: var(--shy-radius-full);
+  border-start-end-radius: var(--shy-radius-full);
+  border-end-end-radius: var(--shy-radius-full);
+  border-end-start-radius: var(--shy-radius-full);
+  background-color: var(--_marker-bg);
+  background-image: none;
   color: var(--_marker-fg);
   font-size: var(--shy-text-sm);
   font-weight: var(--shy-weight-semibold);
@@ -135,17 +174,20 @@
 @media (forced-colors: active) {
   .marker {
     border-color: ButtonText;
-    background: ButtonFace;
+    background-color: ButtonFace;
+    background-image: none;
     color: ButtonText;
   }
 
   :host([data-status='current']) .marker {
     border-color: Highlight;
-    background: Highlight;
+    background-color: Highlight;
+    background-image: none;
     color: HighlightText;
   }
 
   :host(:not(:last-child))::after {
-    background: ButtonText;
+    background-color: ButtonText;
+    background-image: none;
   }
 }

@@ -22,12 +22,22 @@ export interface LayerDemoData {
     .demo {
       display: flex;
       align-items: center;
-      gap: var(--shy-space-4);
+      row-gap: var(--shy-space-4);
+      column-gap: var(--shy-space-4);
       min-inline-size: calc(var(--shy-space-32) + var(--shy-space-32));
-      padding: var(--shy-space-4);
-      border: var(--shy-border-width) solid var(--shy-color-border-strong);
-      border-radius: var(--shy-radius-lg);
-      background: var(--shy-color-surface-raised);
+      padding-block-start: var(--shy-space-4);
+      padding-inline-end: var(--shy-space-4);
+      padding-block-end: var(--shy-space-4);
+      padding-inline-start: var(--shy-space-4);
+      border-width: var(--shy-border-width);
+      border-style: solid;
+      border-color: var(--shy-color-border-strong);
+      border-start-start-radius: var(--shy-radius-lg);
+      border-start-end-radius: var(--shy-radius-lg);
+      border-end-end-radius: var(--shy-radius-lg);
+      border-end-start-radius: var(--shy-radius-lg);
+      background-color: var(--shy-color-surface-raised);
+      background-image: none;
       box-shadow: var(--shy-shadow-3);
       justify-content: space-between;
     }

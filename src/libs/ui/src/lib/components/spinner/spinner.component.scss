@@ -30,18 +30,27 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12%;
+  row-gap: 12%;
+  column-gap: 12%;
 }
 
 // ring, ring-track, dash
 .ring {
   inline-size: 100%;
   block-size: 100%;
-  overflow: visible;
+  overflow-x: visible;
+  overflow-y: visible;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
-  animation: shy-spin var(--_loop) var(--shy-ease-linear) infinite;
+  animation-name: shy-spin;
+  animation-duration: var(--_loop);
+  animation-timing-function: var(--shy-ease-linear);
+  animation-delay: 0s;
+  animation-iteration-count: infinite;
+  animation-direction: normal;
+  animation-fill-mode: none;
+  animation-play-state: running;
 }
 
 .arc {
@@ -62,10 +71,17 @@
   .arc {
     stroke-dasharray: 70 100;
     stroke-dashoffset: -15;
-    animation: shy-spinner-dash var(--shy-duration-loop-slow) var(--shy-ease-standard) infinite;
+    animation-name: shy-spinner-dash;
+    animation-duration: var(--shy-duration-loop-slow);
+    animation-timing-function: var(--shy-ease-standard);
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: normal;
+    animation-fill-mode: none;
+    animation-play-state: running;
 
     @include reduced-motion {
-      animation: none;
+      animation-name: none;
     }
   }
 }
@@ -74,8 +90,16 @@
 .dot,
 .bar {
   flex-shrink: 0;
-  background: currentColor;
-  animation: shy-spinner-dot var(--_loop) var(--shy-ease-standard) infinite;
+  background-color: currentColor;
+  background-image: none;
+  animation-name: shy-spinner-dot;
+  animation-duration: var(--_loop);
+  animation-timing-function: var(--shy-ease-standard);
+  animation-delay: 0s;
+  animation-iteration-count: infinite;
+  animation-direction: normal;
+  animation-fill-mode: none;
+  animation-play-state: running;
 
   &:nth-child(1) {
     animation-delay: calc(var(--_loop) * -0.32);
@@ -89,13 +113,19 @@
 .dot {
   inline-size: 25%;
   aspect-ratio: 1;
-  border-radius: 50%;
+  border-start-start-radius: 50%;
+  border-start-end-radius: 50%;
+  border-end-end-radius: 50%;
+  border-end-start-radius: 50%;
 }
 
 .bar {
   inline-size: 14%;
   block-size: 80%;
-  border-radius: var(--shy-radius-full);
+  border-start-start-radius: var(--shy-radius-full);
+  border-start-end-radius: var(--shy-radius-full);
+  border-end-end-radius: var(--shy-radius-full);
+  border-end-start-radius: var(--shy-radius-full);
   animation-name: shy-spinner-bar;
 
   &:nth-child(1) {
@@ -112,16 +142,31 @@
 }
 
 :host([data-variant='bars']) .graphic {
-  gap: 9%;
+  row-gap: 9%;
+  column-gap: 9%;
 }
 
 // pulse: dois anéis que crescem e somem, meio ciclo de distância.
 .ping {
   position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: currentColor;
-  animation: shy-spinner-ping var(--shy-duration-loop-slow) var(--shy-ease-standard) infinite;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  border-start-start-radius: 50%;
+  border-start-end-radius: 50%;
+  border-end-end-radius: 50%;
+  border-end-start-radius: 50%;
+  background-color: currentColor;
+  background-image: none;
+  animation-name: shy-spinner-ping;
+  animation-duration: var(--shy-duration-loop-slow);
+  animation-timing-function: var(--shy-ease-standard);
+  animation-delay: 0s;
+  animation-iteration-count: infinite;
+  animation-direction: normal;
+  animation-fill-mode: none;
+  animation-play-state: running;
 
   &:nth-child(2) {
     animation-delay: calc(var(--shy-duration-loop-slow) * -0.5);
@@ -131,15 +176,33 @@
 // orbit: satélite girando sobre um trilho fraco.
 .orbit {
   position: absolute;
-  inset: 0;
-  animation: shy-spin var(--_loop) var(--shy-ease-linear) infinite;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  animation-name: shy-spin;
+  animation-duration: var(--_loop);
+  animation-timing-function: var(--shy-ease-linear);
+  animation-delay: 0s;
+  animation-iteration-count: infinite;
+  animation-direction: normal;
+  animation-fill-mode: none;
+  animation-play-state: running;
 
   &::before {
     content: '';
     position: absolute;
-    inset: 12%;
-    border: var(--shy-border-width-strong) solid currentColor;
-    border-radius: 50%;
+    inset-block-start: 12%;
+    inset-inline-end: 12%;
+    inset-block-end: 12%;
+    inset-inline-start: 12%;
+    border-width: var(--shy-border-width-strong);
+    border-style: solid;
+    border-color: currentColor;
+    border-start-start-radius: 50%;
+    border-start-end-radius: 50%;
+    border-end-end-radius: 50%;
+    border-end-start-radius: 50%;
     opacity: var(--shy-opacity-track);
   }
 }
@@ -150,16 +213,31 @@
   inset-inline-start: 38%;
   inline-size: 24%;
   aspect-ratio: 1;
-  border-radius: 50%;
-  background: currentColor;
+  border-start-start-radius: 50%;
+  border-start-end-radius: 50%;
+  border-end-end-radius: 50%;
+  border-end-start-radius: 50%;
+  background-color: currentColor;
+  background-image: none;
 }
 
 .core {
   inline-size: 70%;
   aspect-ratio: 1;
-  border-radius: 50%;
-  background: currentColor;
-  animation: shy-pulse var(--shy-duration-breathe) var(--shy-ease-standard) infinite;
+  border-start-start-radius: 50%;
+  border-start-end-radius: 50%;
+  border-end-end-radius: 50%;
+  border-end-start-radius: 50%;
+  background-color: currentColor;
+  background-image: none;
+  animation-name: shy-pulse;
+  animation-duration: var(--shy-duration-breathe);
+  animation-timing-function: var(--shy-ease-standard);
+  animation-delay: 0s;
+  animation-iteration-count: infinite;
+  animation-direction: normal;
+  animation-fill-mode: none;
+  animation-play-state: running;
 }
 
 .label {
@@ -169,13 +247,20 @@
 // Reduced motion: nada gira nem cresce; o desenho fica parado e o conjunto pulsa (plano 9.2).
 .graphic {
   @include reduced-motion {
-    animation: shy-pulse var(--shy-duration-breathe) var(--shy-ease-standard) infinite;
+    animation-name: shy-pulse;
+    animation-duration: var(--shy-duration-breathe);
+    animation-timing-function: var(--shy-ease-standard);
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: normal;
+    animation-fill-mode: none;
+    animation-play-state: running;
   }
 }
 
 .graphic * {
   @include reduced-motion {
-    animation: none;
+    animation-name: none;
   }
 }
 

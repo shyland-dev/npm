@@ -3,13 +3,20 @@
  * só os toasts (pointer-events: auto) respondem. Posição de cada toast: ver snackbar-outlet.component.scss.
  */
 .shy-overlay-pane.shy-snackbar-pane {
-  inset: 0;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  inset-inline-start: 0;
   inline-size: 100%;
   block-size: 100%;
-  margin: 0;
+  margin-block-start: 0;
+  margin-inline-end: 0;
+  margin-block-end: 0;
+  margin-inline-start: 0;
   pointer-events: none;
-  overflow: visible;
-  transition: none;
+  overflow-x: visible;
+  overflow-y: visible;
+  transition-property: none;
 }
 
 @starting-style {

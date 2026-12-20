@@ -11,28 +11,40 @@
 
   inline-size: var(--_w);
   block-size: var(--_h);
-  border-radius: var(--shy-radius-full);
-  background: var(--shy-switch-bg, var(--shy-color-track));
+  border-start-start-radius: var(--shy-radius-full);
+  border-start-end-radius: var(--shy-radius-full);
+  border-end-end-radius: var(--shy-radius-full);
+  border-end-start-radius: var(--shy-radius-full);
+  background-color: var(--shy-switch-bg, var(--shy-color-track));
+  background-image: none;
 }
 
 .thumb {
   position: absolute;
-  inset-block: 0;
+  inset-block-start: 0;
+  inset-block-end: 0;
   inset-inline-start: var(--_pad);
   inline-size: var(--_thumb);
   block-size: var(--_thumb);
-  margin-block: auto;
-  border-radius: 50%;
-  background: var(--shy-switch-thumb, var(--shy-color-text-muted));
-  transition:
-    translate var(--shy-duration-fast) var(--shy-ease-standard),
-    background-color var(--shy-duration-fast) var(--shy-ease-standard);
+  margin-block-start: auto;
+  margin-block-end: auto;
+  border-start-start-radius: 50%;
+  border-start-end-radius: 50%;
+  border-end-end-radius: 50%;
+  border-end-start-radius: 50%;
+  background-color: var(--shy-switch-thumb, var(--shy-color-text-muted));
+  background-image: none;
+  transition-property: translate, background-color;
+  transition-duration: var(--shy-duration-fast), var(--shy-duration-fast);
+  transition-timing-function: var(--shy-ease-standard), var(--shy-ease-standard);
+  transition-delay: 0s, 0s;
 }
 
 // Borda em primary-text: no tema escuro o fundo primary tem 2,6:1 sobre bg, e o contorno marcado precisa de 3:1 (WCAG 1.4.11).
 :host([data-checked]) .mark {
   border-color: var(--shy-switch-checked-border, var(--shy-color-primary-text));
-  background: var(--shy-switch-checked-bg, var(--shy-color-primary));
+  background-color: var(--shy-switch-checked-bg, var(--shy-color-primary));
+  background-image: none;
 }
 
 :host([data-checked][data-invalid]) .mark {
@@ -41,7 +53,8 @@
 
 :host([data-checked]) .thumb {
   translate: calc(var(--_w) - var(--_thumb) - var(--_pad) * 2 - var(--shy-border-width) * 2);
-  background: var(--shy-switch-thumb-checked, var(--shy-color-on-primary));
+  background-color: var(--shy-switch-thumb-checked, var(--shy-color-on-primary));
+  background-image: none;
 }
 
 :host([data-checked]) .thumb:dir(rtl) {
@@ -50,16 +63,19 @@
 
 @media (forced-colors: active) {
   .thumb {
-    background: CanvasText;
+    background-color: CanvasText;
+    background-image: none;
     forced-color-adjust: none;
   }
 
   :host([data-checked]) .mark {
     border-color: ButtonText;
-    background: Highlight;
+    background-color: Highlight;
+    background-image: none;
   }
 
   :host([data-checked]) .thumb {
-    background: HighlightText;
+    background-color: HighlightText;
+    background-image: none;
   }
 }

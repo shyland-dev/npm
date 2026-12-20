@@ -3,14 +3,18 @@
  * nele um painel por overlay: `<dialog>` (modal/drawer) ou `[popover="manual"]` (resto). Só tokens e ru.
  */
 html[data-shy-scroll-lock] {
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: hidden;
   /* Reserva o espaço da barra para a página não "pular" ao travar o scroll. */
   scrollbar-gutter: stable;
 }
 
 .shy-overlay-container {
   position: fixed;
-  inset: 0;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  inset-inline-start: 0;
   z-index: var(--shy-z-modal);
   pointer-events: none;
 }
@@ -18,29 +22,43 @@ html[data-shy-scroll-lock] {
 /* Fallback sem top layer: o fundo do modal é um elemento do container. */
 .shy-overlay-backdrop {
   position: fixed;
-  inset: 0;
-  background: var(--shy-color-scrim);
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  background-color: var(--shy-color-scrim);
+  background-image: none;
   pointer-events: auto;
 }
 
 .shy-overlay-pane {
   position: fixed;
   box-sizing: border-box;
-  padding: 0;
-  border: 0;
-  background: transparent;
+  padding-block-start: 0;
+  padding-inline-end: 0;
+  padding-block-end: 0;
+  padding-inline-start: 0;
+  border-width: 0;
+  border-style: none;
+  border-color: currentcolor;
+  background-color: transparent;
+  background-image: none;
   color: var(--shy-color-text);
   max-inline-size: 100%;
   max-block-size: 100%;
-  overflow: visible;
+  overflow-x: visible;
+  overflow-y: visible;
   pointer-events: auto;
-  transition:
-    opacity var(--shy-duration-base) var(--shy-ease-enter),
-    transform var(--shy-duration-base) var(--shy-ease-enter);
+  transition-property: opacity, transform;
+  transition-duration: var(--shy-duration-base), var(--shy-duration-base);
+  transition-timing-function: var(--shy-ease-enter), var(--shy-ease-enter);
+  transition-delay: 0s, 0s;
 }
 
 .shy-overlay-pane:focus {
-  outline: none;
+  outline-width: initial;
+  outline-style: none;
+  outline-color: initial;
 }
 
 /* Sem âncora: o painel modal fica centralizado (`position: fixed; inset: 0; margin: auto` + tamanho fit-content, limitado à
@@ -50,8 +68,14 @@ html[data-shy-scroll-lock] {
    Sem `!important`. Popover sem âncora vai para o canto de início. */
 .shy-overlay-pane:where([data-modal]:not([data-anchored])) {
   position: fixed;
-  inset: 0;
-  margin: auto;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  margin-block-start: auto;
+  margin-inline-end: auto;
+  margin-block-end: auto;
+  margin-inline-start: auto;
   inline-size: fit-content;
   block-size: fit-content;
   max-inline-size: var(--shy-dynamic-width);
@@ -59,18 +83,34 @@ html[data-shy-scroll-lock] {
 }
 
 :where(.shy-overlay-pane:not([data-modal]):not([data-anchored])) {
-  inset: 0 auto auto 0;
-  margin: 0;
+  inset-block-start: 0;
+  inset-inline-end: auto;
+  inset-block-end: auto;
+  inset-inline-start: 0;
+  margin-block-start: 0;
+  margin-inline-end: 0;
+  margin-block-end: 0;
+  margin-inline-start: 0;
 }
 
 .shy-overlay-pane[data-anchored] {
-  inset: auto;
-  margin: 0;
+  inset-block-start: auto;
+  inset-inline-end: auto;
+  inset-block-end: auto;
+  inset-inline-start: auto;
+  margin-block-start: 0;
+  margin-inline-end: 0;
+  margin-block-end: 0;
+  margin-inline-start: 0;
 }
 
 dialog.shy-overlay-pane::backdrop {
-  background: var(--shy-color-scrim);
-  transition: opacity var(--shy-duration-base) var(--shy-ease-enter);
+  background-color: var(--shy-color-scrim);
+  background-image: none;
+  transition-property: opacity;
+  transition-duration: var(--shy-duration-base);
+  transition-timing-function: var(--shy-ease-enter);
+  transition-delay: 0s;
 }
 
 /* Entrada: o navegador anima a partir deste estado quando o painel passa a ser exibido. */
@@ -88,15 +128,22 @@ dialog.shy-overlay-pane::backdrop {
 
 /* Saída: `animateOut` marca data-state="closing" e espera esta animação antes de fechar. */
 .shy-overlay-pane[data-state='closing'] {
-  transition: none;
-  animation: shy-fade-out var(--shy-duration-fast) var(--shy-ease-exit) forwards;
+  transition-property: none;
+  animation-name: shy-fade-out;
+  animation-duration: var(--shy-duration-fast);
+  animation-timing-function: var(--shy-ease-exit);
+  animation-delay: 0s;
+  animation-iteration-count: 1;
+  animation-direction: normal;
+  animation-fill-mode: forwards;
+  animation-play-state: running;
 }
 
 /* Promoção no top layer: reabrir sem animar. */
 .shy-overlay-pane[data-promoting],
 .shy-overlay-pane[data-promoting]::backdrop {
-  transition: none;
-  animation: none;
+  transition-property: none;
+  animation-name: none;
 }
 
 /* forced-colors: o painel não tem visual próprio (fundo transparente); borda, fundo e foco são do conteúdo (Dialog, Menu…). */

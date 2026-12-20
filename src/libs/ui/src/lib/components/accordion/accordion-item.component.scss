@@ -13,18 +13,35 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--shy-accordion-gap, var(--shy-space-6));
+  row-gap: var(--shy-accordion-gap, var(--shy-space-6));
+  column-gap: var(--shy-accordion-gap, var(--shy-space-6));
   box-sizing: border-box;
   inline-size: 100%;
   min-block-size: var(--shy-accordion-height, var(--shy-size-control-lg));
-  margin: 0;
-  padding-block: var(--shy-space-4);
-  padding-inline: var(--shy-accordion-pad-x, var(--shy-space-8));
-  border: 0;
-  border-radius: 0;
-  background: transparent;
+  margin-block-start: 0;
+  margin-inline-end: 0;
+  margin-block-end: 0;
+  margin-inline-start: 0;
+  padding-block-start: var(--shy-space-4);
+  padding-block-end: var(--shy-space-4);
+  padding-inline-start: var(--shy-accordion-pad-x, var(--shy-space-8));
+  padding-inline-end: var(--shy-accordion-pad-x, var(--shy-space-8));
+  border-width: 0;
+  border-style: none;
+  border-color: currentcolor;
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  border-end-start-radius: 0;
+  background-color: transparent;
+  background-image: none;
   color: inherit;
-  font: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  font-style: inherit;
+  font-stretch: inherit;
+  line-height: inherit;
   font-size: var(--shy-text-md);
   font-weight: var(--shy-weight-semibold);
   text-align: start;
@@ -40,9 +57,14 @@
 }
 
 .chevron {
-  flex: none;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
   color: var(--shy-color-text-muted);
-  transition: transform var(--shy-duration-base) var(--shy-ease-standard);
+  transition-property: transform;
+  transition-duration: var(--shy-duration-base);
+  transition-timing-function: var(--shy-ease-standard);
+  transition-delay: 0s;
 }
 
 :host([data-open]) .chevron {
@@ -53,7 +75,10 @@
 .panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows var(--shy-duration-base) var(--shy-ease-standard);
+  transition-property: grid-template-rows;
+  transition-duration: var(--shy-duration-base);
+  transition-timing-function: var(--shy-ease-standard);
+  transition-delay: 0s;
 }
 
 :host([data-open]) .panel {
@@ -62,11 +87,13 @@
 
 .panel-clip {
   min-block-size: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: hidden;
 }
 
 .content {
   padding-block: var(--shy-accordion-content-pad-y, var(--shy-space-2) var(--shy-space-8));
-  padding-inline: var(--shy-accordion-pad-x, var(--shy-space-8));
+  padding-inline-start: var(--shy-accordion-pad-x, var(--shy-space-8));
+  padding-inline-end: var(--shy-accordion-pad-x, var(--shy-space-8));
   color: var(--shy-accordion-content-color, var(--shy-color-text-muted));
 }

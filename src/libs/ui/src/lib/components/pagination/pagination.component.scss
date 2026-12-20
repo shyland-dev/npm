@@ -9,9 +9,16 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--shy-pagination-gap, var(--shy-space-2));
-  margin: 0;
-  padding: 0;
+  row-gap: var(--shy-pagination-gap, var(--shy-space-2));
+  column-gap: var(--shy-pagination-gap, var(--shy-space-2));
+  margin-block-start: 0;
+  margin-inline-end: 0;
+  margin-block-end: 0;
+  margin-inline-start: 0;
+  padding-block-start: 0;
+  padding-inline-end: 0;
+  padding-block-end: 0;
+  padding-inline-start: 0;
   list-style: none;
 }
 
@@ -26,14 +33,30 @@
 }
 
 .item {
-  margin: 0;
-  padding-block: 0;
-  padding-inline: var(--shy-space-3);
-  border: var(--shy-border-width) solid transparent;
-  border-radius: var(--shy-pagination-radius, var(--shy-radius-md));
-  background: transparent;
+  margin-block-start: 0;
+  margin-inline-end: 0;
+  margin-block-end: 0;
+  margin-inline-start: 0;
+  padding-block-start: 0;
+  padding-block-end: 0;
+  padding-inline-start: var(--shy-space-3);
+  padding-inline-end: var(--shy-space-3);
+  border-width: var(--shy-border-width);
+  border-style: solid;
+  border-color: transparent;
+  border-start-start-radius: var(--shy-pagination-radius, var(--shy-radius-md));
+  border-start-end-radius: var(--shy-pagination-radius, var(--shy-radius-md));
+  border-end-end-radius: var(--shy-pagination-radius, var(--shy-radius-md));
+  border-end-start-radius: var(--shy-pagination-radius, var(--shy-radius-md));
+  background-color: transparent;
+  background-image: none;
   color: var(--shy-pagination-fg, var(--shy-color-text));
-  font: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  font-style: inherit;
+  font-stretch: inherit;
+  line-height: inherit;
   font-size: var(--shy-text-sm);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
@@ -47,7 +70,8 @@
   @include disabled-state;
 
   &[aria-current='page'] {
-    background: var(--shy-pagination-bg-current, var(--shy-color-primary));
+    background-color: var(--shy-pagination-bg-current, var(--shy-color-primary));
+    background-image: none;
     color: var(--shy-pagination-fg-current, var(--shy-color-on-primary));
     font-weight: var(--shy-weight-semibold);
   }
@@ -67,7 +91,8 @@
   .item[aria-current='page'] {
     border-color: Highlight;
     forced-color-adjust: none;
-    background: Highlight;
+    background-color: Highlight;
+    background-image: none;
     color: HighlightText;
   }
 }

@@ -15,10 +15,12 @@
 
 .region {
   position: absolute;
-  inset-inline: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   display: flex;
   flex-direction: column;
-  padding-inline: calc(var(--shy-space-4) + var(--shy-safe-area-start)) calc(var(--shy-space-4) + var(--shy-safe-area-end));
+  padding-inline-start: calc(var(--shy-space-4) + var(--shy-safe-area-start));
+  padding-inline-end: calc(var(--shy-space-4) + var(--shy-safe-area-end));
 
   &[data-position='top'] {
     inset-block-start: calc(var(--shy-snackbar-offset, #{ru(15)}) + var(--shy-safe-area-top));
@@ -52,14 +54,24 @@
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: var(--shy-space-4);
+  row-gap: var(--shy-space-4);
+  column-gap: var(--shy-space-4);
   margin-block-start: var(--shy-snackbar-gap, var(--shy-space-3));
   min-inline-size: min(var(--shy-snackbar-width, #{ru(110)}), 100%);
   max-inline-size: 100%;
-  padding: var(--shy-space-4) var(--shy-space-5);
-  border: var(--shy-border-width) solid var(--shy-snackbar-border, var(--_border));
-  border-radius: var(--shy-snackbar-radius, var(--shy-radius-md));
-  background: var(--shy-snackbar-bg, var(--_bg));
+  padding-block-start: var(--shy-space-4);
+  padding-inline-end: var(--shy-space-5);
+  padding-block-end: var(--shy-space-4);
+  padding-inline-start: var(--shy-space-5);
+  border-width: var(--shy-border-width);
+  border-style: solid;
+  border-color: var(--shy-snackbar-border, var(--_border));
+  border-start-start-radius: var(--shy-snackbar-radius, var(--shy-radius-md));
+  border-start-end-radius: var(--shy-snackbar-radius, var(--shy-radius-md));
+  border-end-end-radius: var(--shy-snackbar-radius, var(--shy-radius-md));
+  border-end-start-radius: var(--shy-snackbar-radius, var(--shy-radius-md));
+  background-color: var(--shy-snackbar-bg, var(--_bg));
+  background-image: none;
   color: var(--shy-snackbar-fg, var(--_fg));
   box-shadow: var(--shy-shadow-4);
   pointer-events: auto;
@@ -73,7 +85,7 @@
   }
 
   &[data-swiping] {
-    transition: none;
+    transition-property: none;
   }
 
   &[data-swiped][data-state='closing'] {
@@ -109,7 +121,9 @@
   }
 
   &__text {
-    flex: 1;
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0%;
     overflow-wrap: anywhere;
   }
 
@@ -121,11 +135,22 @@
     flex-shrink: 0;
     min-block-size: var(--shy-size-control-sm);
     min-inline-size: var(--shy-size-control-sm);
-    border: 0;
-    border-radius: var(--shy-radius-sm);
-    background: transparent;
+    border-width: 0;
+    border-style: none;
+    border-color: currentcolor;
+    border-start-start-radius: var(--shy-radius-sm);
+    border-start-end-radius: var(--shy-radius-sm);
+    border-end-end-radius: var(--shy-radius-sm);
+    border-end-start-radius: var(--shy-radius-sm);
+    background-color: transparent;
+    background-image: none;
     color: inherit;
-    font: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    font-style: inherit;
+    font-stretch: inherit;
+    line-height: inherit;
     cursor: pointer;
     @include touch-target;
     @include state-layer;
@@ -136,7 +161,8 @@
   }
 
   &__action {
-    padding-inline: var(--shy-space-3);
+    padding-inline-start: var(--shy-space-3);
+    padding-inline-end: var(--shy-space-3);
     font-weight: var(--shy-weight-semibold);
     text-decoration: underline;
   }

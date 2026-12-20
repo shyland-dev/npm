@@ -6,7 +6,10 @@
 .shy-h4,
 .shy-h5,
 .shy-h6 {
-  margin: 0;
+  margin-block-start: 0;
+  margin-inline-end: 0;
+  margin-block-end: 0;
+  margin-inline-start: 0;
   color: var(--shy-color-text);
   text-wrap: balance;
 }
@@ -86,9 +89,14 @@
 }
 
 .shy-code {
-  padding-inline: var(--shy-space-1);
-  border-radius: var(--shy-radius-sm);
-  background: var(--shy-color-neutral-soft);
+  padding-inline-start: var(--shy-space-1);
+  padding-inline-end: var(--shy-space-1);
+  border-start-start-radius: var(--shy-radius-sm);
+  border-start-end-radius: var(--shy-radius-sm);
+  border-end-end-radius: var(--shy-radius-sm);
+  border-end-start-radius: var(--shy-radius-sm);
+  background-color: var(--shy-color-neutral-soft);
+  background-image: none;
   color: var(--shy-color-on-neutral-soft);
   font-family: var(--shy-font-family-code);
   font-size: var(--shy-text-sm);
@@ -100,10 +108,19 @@
   position: absolute;
   inline-size: calc(var(--shy-responsive-unit) * 0.5);
   block-size: calc(var(--shy-responsive-unit) * 0.5);
-  margin: calc(var(--shy-responsive-unit) * -0.5);
-  padding: 0;
-  overflow: hidden;
+  margin-block-start: calc(var(--shy-responsive-unit) * -0.5);
+  margin-inline-end: calc(var(--shy-responsive-unit) * -0.5);
+  margin-block-end: calc(var(--shy-responsive-unit) * -0.5);
+  margin-inline-start: calc(var(--shy-responsive-unit) * -0.5);
+  padding-block-start: 0;
+  padding-inline-end: 0;
+  padding-block-end: 0;
+  padding-inline-start: 0;
+  overflow-x: hidden;
+  overflow-y: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-  border: 0;
+  border-width: 0;
+  border-style: none;
+  border-color: currentcolor;
 }

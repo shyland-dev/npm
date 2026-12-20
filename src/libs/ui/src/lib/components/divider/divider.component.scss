@@ -1,15 +1,19 @@
 :host {
   display: flex;
   align-items: center;
-  gap: var(--shy-divider-gap, var(--shy-space-6));
+  row-gap: var(--shy-divider-gap, var(--shy-space-6));
+  column-gap: var(--shy-divider-gap, var(--shy-space-6));
   color: var(--shy-divider-text-color, var(--shy-color-text-muted));
   font-size: var(--shy-text-sm);
 }
 
 .line {
-  flex: 1;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0%;
   block-size: var(--shy-border-width);
-  background: var(--shy-divider-color, var(--shy-color-line));
+  background-color: var(--shy-divider-color, var(--shy-color-line));
+  background-image: none;
 }
 
 .text:empty,
@@ -37,6 +41,7 @@
 
 @media (forced-colors: active) {
   .line {
-    background: CanvasText;
+    background-color: CanvasText;
+    background-image: none;
   }
 }

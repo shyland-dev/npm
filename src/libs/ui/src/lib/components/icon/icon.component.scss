@@ -21,9 +21,15 @@
 
 .icon-layer {
   position: absolute;
-  inset: 0;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  inset-inline-start: 0;
   display: flex;
-  transition: opacity var(--shy-icon-hover-delay, var(--shy-duration-instant)) var(--shy-ease-standard);
+  transition-property: opacity;
+  transition-duration: var(--shy-icon-hover-delay, var(--shy-duration-instant));
+  transition-timing-function: var(--shy-ease-standard);
+  transition-delay: 0s;
 
   ::ng-deep svg {
     inline-size: 100%;

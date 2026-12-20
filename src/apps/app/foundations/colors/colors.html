@@ -26,15 +26,15 @@
     <h2>Intents</h2>
     <div class="grid">
       @for (intent of intents; track intent) {
-        <div class="card" style="display: flex; flex-direction: column; gap: var(--shy-space-3)">
-          <div [style.background]="'var(--shy-color-' + intent + ')'" [style.color]="'var(--shy-color-on-' + intent + ')'" style="padding: var(--shy-space-3); border-radius: var(--shy-radius-md)">{{ intent }} (solid)</div>
-          <div [style.background]="'var(--shy-color-' + intent + '-soft)'" [style.color]="'var(--shy-color-on-' + intent + '-soft)'" style="padding: var(--shy-space-3); border-radius: var(--shy-radius-md)">{{ intent }} (soft)</div>
+        <div class="card" style="display: flex; flex-direction: column; row-gap: var(--shy-space-3); column-gap: var(--shy-space-3)">
+          <div [style.background]="'var(--shy-color-' + intent + ')'" [style.color]="'var(--shy-color-on-' + intent + ')'" style="padding-block-start: var(--shy-space-3); padding-inline-end: var(--shy-space-3); padding-block-end: var(--shy-space-3); padding-inline-start: var(--shy-space-3); border-start-start-radius: var(--shy-radius-md); border-start-end-radius: var(--shy-radius-md); border-end-end-radius: var(--shy-radius-md); border-end-start-radius: var(--shy-radius-md)">{{ intent }} (solid)</div>
+          <div [style.background]="'var(--shy-color-' + intent + '-soft)'" [style.color]="'var(--shy-color-on-' + intent + '-soft)'" style="padding-block-start: var(--shy-space-3); padding-inline-end: var(--shy-space-3); padding-block-end: var(--shy-space-3); padding-inline-start: var(--shy-space-3); border-start-start-radius: var(--shy-radius-md); border-start-end-radius: var(--shy-radius-md); border-end-end-radius: var(--shy-radius-md); border-end-start-radius: var(--shy-radius-md)">{{ intent }} (soft)</div>
           <div [style.color]="'var(--shy-color-' + intent + '-text)'">{{ intent }}-text on surface</div>
         </div>
       }
       @for (item of neutralTokens; track item.label) {
         <div class="card">
-          <div [style.background]="'var(--shy-color-' + item.bg + ')'" [style.color]="'var(--shy-color-' + item.fg + ')'" style="padding: var(--shy-space-3); border-radius: var(--shy-radius-md)">
+          <div [style.background]="'var(--shy-color-' + item.bg + ')'" [style.color]="'var(--shy-color-' + item.fg + ')'" style="padding-block-start: var(--shy-space-3); padding-inline-end: var(--shy-space-3); padding-block-end: var(--shy-space-3); padding-inline-start: var(--shy-space-3); border-start-start-radius: var(--shy-radius-md); border-start-end-radius: var(--shy-radius-md); border-end-end-radius: var(--shy-radius-md); border-end-start-radius: var(--shy-radius-md)">
             {{ item.label }}
           </div>
         </div>
@@ -47,7 +47,7 @@
     @for (scale of scales; track scale.name) {
       <div>
         <div class="token-name">--shy-{{ scale.name }}-*</div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--shy-space-14), 1fr)); gap: var(--shy-space-1)">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--shy-space-14), 1fr)); row-gap: var(--shy-space-1); column-gap: var(--shy-space-1)">
           @for (step of scale.steps; track step) {
             <div>
               <div class="swatch" [style.background]="'var(--shy-' + scale.name + '-' + step + ')'"></div>

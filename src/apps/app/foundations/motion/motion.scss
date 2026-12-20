@@ -3,10 +3,17 @@
 .play {
   align-self: flex-start;
   min-block-size: var(--shy-size-control-md);
-  padding-inline: var(--shy-space-6);
-  border: 0;
-  border-radius: var(--shy-radius-md);
-  background: var(--shy-color-primary);
+  padding-inline-start: var(--shy-space-6);
+  padding-inline-end: var(--shy-space-6);
+  border-width: 0;
+  border-style: none;
+  border-color: currentcolor;
+  border-start-start-radius: var(--shy-radius-md);
+  border-start-end-radius: var(--shy-radius-md);
+  border-end-end-radius: var(--shy-radius-md);
+  border-end-start-radius: var(--shy-radius-md);
+  background-color: var(--shy-color-primary);
+  background-image: none;
   color: var(--shy-color-on-primary);
   font-size: var(--shy-text-md);
   cursor: pointer;
@@ -20,28 +27,39 @@
 .tracks {
   display: flex;
   flex-direction: column;
-  gap: var(--shy-space-4);
+  row-gap: var(--shy-space-4);
+  column-gap: var(--shy-space-4);
 }
 
 .track {
   display: grid;
-  gap: var(--shy-space-1);
+  row-gap: var(--shy-space-1);
+  column-gap: var(--shy-space-1);
 }
 
 .lane {
   position: relative;
   block-size: var(--shy-space-6);
-  border-radius: var(--shy-radius-full);
-  background: var(--shy-color-surface-sunken);
+  border-start-start-radius: var(--shy-radius-full);
+  border-start-end-radius: var(--shy-radius-full);
+  border-end-end-radius: var(--shy-radius-full);
+  border-end-start-radius: var(--shy-radius-full);
+  background-color: var(--shy-color-surface-sunken);
+  background-image: none;
 }
 
 .dot {
   position: absolute;
-  inset-block: ru(1);
+  inset-block-start: ru(1);
+  inset-block-end: ru(1);
   inset-inline-start: ru(1);
   inline-size: ru(4);
-  border-radius: var(--shy-radius-full);
-  background: var(--shy-color-primary-text);
+  border-start-start-radius: var(--shy-radius-full);
+  border-start-end-radius: var(--shy-radius-full);
+  border-end-end-radius: var(--shy-radius-full);
+  border-end-start-radius: var(--shy-radius-full);
+  background-color: var(--shy-color-primary-text);
+  background-image: none;
   transition-property: inset-inline-start, transform;
   transition-timing-function: var(--shy-ease-standard);
   transition-duration: var(--shy-duration-base);
@@ -54,6 +72,10 @@
 .box {
   block-size: var(--shy-space-12);
   margin-block-end: var(--shy-space-2);
-  border-radius: var(--shy-radius-md);
-  background: var(--shy-color-primary);
+  border-start-start-radius: var(--shy-radius-md);
+  border-start-end-radius: var(--shy-radius-md);
+  border-end-end-radius: var(--shy-radius-md);
+  border-end-start-radius: var(--shy-radius-md);
+  background-color: var(--shy-color-primary);
+  background-image: none;
 }

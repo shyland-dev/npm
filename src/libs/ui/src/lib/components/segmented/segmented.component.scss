@@ -19,7 +19,10 @@
   border-width: var(--shy-border-width);
   border-style: solid;
   border-color: var(--shy-segmented-border-color, var(--shy-color-border-strong));
-  border-radius: var(--shy-segmented-radius, var(--shy-radius-md));
+  border-start-start-radius: var(--shy-segmented-radius, var(--shy-radius-md));
+  border-start-end-radius: var(--shy-segmented-radius, var(--shy-radius-md));
+  border-end-end-radius: var(--shy-segmented-radius, var(--shy-radius-md));
+  border-end-start-radius: var(--shy-segmented-radius, var(--shy-radius-md));
   background-color: var(--shy-segmented-bg, var(--shy-color-surface-sunken));
 }
 

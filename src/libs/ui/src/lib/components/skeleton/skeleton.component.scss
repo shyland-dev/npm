@@ -8,7 +8,8 @@
 :host([data-shape='text']) {
   display: flex;
   flex-direction: column;
-  gap: var(--shy-skeleton-gap, var(--shy-space-3));
+  row-gap: var(--shy-skeleton-gap, var(--shy-space-3));
+  column-gap: var(--shy-skeleton-gap, var(--shy-space-3));
 }
 
 :host([data-shape='circle']) {
@@ -24,23 +25,43 @@
 .bone {
   display: block;
   block-size: 100%;
-  border-radius: var(--shy-skeleton-radius, var(--shy-radius-md));
+  border-start-start-radius: var(--shy-skeleton-radius, var(--shy-radius-md));
+  border-start-end-radius: var(--shy-skeleton-radius, var(--shy-radius-md));
+  border-end-end-radius: var(--shy-skeleton-radius, var(--shy-radius-md));
+  border-end-start-radius: var(--shy-skeleton-radius, var(--shy-radius-md));
   background-color: var(--shy-skeleton-bg, var(--shy-color-track));
   background-image: linear-gradient(90deg, transparent 0%, var(--shy-skeleton-highlight, var(--shy-color-neutral-soft)) 50%, transparent 100%);
   background-repeat: no-repeat;
   background-size: 200% 100%;
-  animation: shy-shimmer var(--shy-duration-loop-slow) var(--shy-ease-linear) infinite;
+  animation-name: shy-shimmer;
+  animation-duration: var(--shy-duration-loop-slow);
+  animation-timing-function: var(--shy-ease-linear);
+  animation-delay: 0s;
+  animation-iteration-count: infinite;
+  animation-direction: normal;
+  animation-fill-mode: none;
+  animation-play-state: running;
 
   // Reduced motion: o brilho não se desloca; só pulso de opacidade.
   @include reduced-motion {
     background-image: none;
-    animation: shy-pulse var(--shy-duration-breathe) var(--shy-ease-standard) infinite;
+    animation-name: shy-pulse;
+    animation-duration: var(--shy-duration-breathe);
+    animation-timing-function: var(--shy-ease-standard);
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: normal;
+    animation-fill-mode: none;
+    animation-play-state: running;
   }
 }
 
 .line {
   block-size: var(--shy-skeleton-line-height, var(--shy-text-md));
-  border-radius: var(--shy-skeleton-radius, var(--shy-radius-sm));
+  border-start-start-radius: var(--shy-skeleton-radius, var(--shy-radius-sm));
+  border-start-end-radius: var(--shy-skeleton-radius, var(--shy-radius-sm));
+  border-end-end-radius: var(--shy-skeleton-radius, var(--shy-radius-sm));
+  border-end-start-radius: var(--shy-skeleton-radius, var(--shy-radius-sm));
 
   &:last-child:not(:first-child) {
     inline-size: 60%;
@@ -48,17 +69,22 @@
 }
 
 :host([data-shape='circle']) .bone {
-  border-radius: 50%;
+  border-start-start-radius: 50%;
+  border-start-end-radius: 50%;
+  border-end-end-radius: 50%;
+  border-end-start-radius: 50%;
 }
 
 // Vem depois do bloco de reduced motion: "still" vence nos dois casos.
 :host([data-animation='still']) .bone {
   background-image: none;
-  animation: none;
+  animation-name: none;
 }
 
 @media (forced-colors: active) {
   .bone {
-    border: var(--shy-border-width) solid GrayText;
+    border-width: var(--shy-border-width);
+    border-style: solid;
+    border-color: GrayText;
   }
 }

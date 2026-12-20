@@ -5,7 +5,8 @@
 .shy-stack {
   display: flex;
   flex-direction: column;
-  gap: var(--shy-stack-gap, var(--shy-space-4));
+  row-gap: var(--shy-stack-gap, var(--shy-space-4));
+  column-gap: var(--shy-stack-gap, var(--shy-space-4));
 }
 
 .shy-cluster {
@@ -13,19 +14,23 @@
   flex-wrap: wrap;
   align-items: var(--shy-cluster-align, center);
   justify-content: var(--shy-cluster-justify, flex-start);
-  gap: var(--shy-cluster-gap, var(--shy-space-3));
+  row-gap: var(--shy-cluster-gap, var(--shy-space-3));
+  column-gap: var(--shy-cluster-gap, var(--shy-space-3));
 }
 
 /* Colunas automáticas; min() evita estouro horizontal em telas menores que a coluna mínima. */
 .shy-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--shy-grid-min, calc(var(--shy-responsive-unit) * 60))), 1fr));
-  gap: var(--shy-grid-gap, var(--shy-space-4));
+  row-gap: var(--shy-grid-gap, var(--shy-space-4));
+  column-gap: var(--shy-grid-gap, var(--shy-space-4));
 }
 
 .shy-container {
   inline-size: 100%;
   max-inline-size: var(--shy-container-max, calc(var(--shy-responsive-unit) * 420));
-  margin-inline: auto;
-  padding-inline: var(--shy-container-pad, var(--shy-space-6));
+  margin-inline-start: auto;
+  margin-inline-end: auto;
+  padding-inline-start: var(--shy-container-pad, var(--shy-space-6));
+  padding-inline-end: var(--shy-container-pad, var(--shy-space-6));
 }

@@ -8,15 +8,30 @@
   display: block;
   inline-size: 100%;
   min-block-size: var(--shy-input-height, var(--_height));
-  margin: 0;
-  padding-block: 0;
+  margin-block-start: 0;
+  margin-inline-end: 0;
+  margin-block-end: 0;
+  margin-inline-start: 0;
+  padding-block-start: 0;
+  padding-block-end: 0;
   padding-inline-start: var(--_affix-start, var(--shy-input-pad-x, var(--_pad-x)));
   padding-inline-end: var(--_affix-end, var(--shy-input-pad-x, var(--_pad-x)));
-  border: var(--shy-border-width) solid var(--shy-input-border-color, var(--shy-color-border-strong));
-  border-radius: var(--shy-input-radius, var(--shy-radius-md));
-  background: var(--shy-input-bg, var(--shy-color-surface-sunken));
+  border-width: var(--shy-border-width);
+  border-style: solid;
+  border-color: var(--shy-input-border-color, var(--shy-color-border-strong));
+  border-start-start-radius: var(--shy-input-radius, var(--shy-radius-md));
+  border-start-end-radius: var(--shy-input-radius, var(--shy-radius-md));
+  border-end-end-radius: var(--shy-input-radius, var(--shy-radius-md));
+  border-end-start-radius: var(--shy-input-radius, var(--shy-radius-md));
+  background-color: var(--shy-input-bg, var(--shy-color-surface-sunken));
+  background-image: none;
   color: var(--shy-input-fg, var(--shy-color-text));
-  font: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  font-style: inherit;
+  font-stretch: inherit;
+  line-height: inherit;
   font-size: var(--shy-input-font-size, var(--_font-size));
   line-height: var(--shy-leading-normal);
   @include transition;
@@ -30,7 +45,8 @@
 
 :host(textarea) {
   min-block-size: calc(var(--shy-input-height, var(--_height)) * 2.5);
-  padding-block: var(--shy-space-4);
+  padding-block-start: var(--shy-space-4);
+  padding-block-end: var(--shy-space-4);
   resize: vertical;
 }
 
@@ -61,7 +77,8 @@
 }
 
 :host([readonly]) {
-  background: transparent;
+  background-color: transparent;
+  background-image: none;
 }
 
 :host(:disabled) {

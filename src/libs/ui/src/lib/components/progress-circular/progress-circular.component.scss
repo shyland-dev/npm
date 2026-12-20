@@ -39,7 +39,10 @@
   stroke-linecap: round;
   stroke-dasharray: 100 100;
   stroke-dashoffset: calc((1 - var(--_value)) * 100);
-  transition: stroke-dashoffset var(--shy-duration-slow) var(--shy-ease-standard);
+  transition-property: stroke-dashoffset;
+  transition-duration: var(--shy-duration-slow);
+  transition-timing-function: var(--shy-ease-standard);
+  transition-delay: 0s;
 }
 
 // Valor 0 com linecap round ainda desenharia um ponto.
@@ -48,26 +51,47 @@
 }
 
 .ring.is-indeterminate {
-  animation: shy-spin calc(var(--shy-duration-loop) * 2) var(--shy-ease-linear) infinite;
+  animation-name: shy-spin;
+  animation-duration: calc(var(--shy-duration-loop) * 2);
+  animation-timing-function: var(--shy-ease-linear);
+  animation-delay: 0s;
+  animation-iteration-count: infinite;
+  animation-direction: normal;
+  animation-fill-mode: none;
+  animation-play-state: running;
 
   .bar {
     stroke-dasharray: 70 100;
     stroke-dashoffset: -15;
-    transition: none;
-    animation: shy-spinner-dash var(--shy-duration-loop-slow) var(--shy-ease-standard) infinite;
+    transition-property: none;
+    animation-name: shy-spinner-dash;
+    animation-duration: var(--shy-duration-loop-slow);
+    animation-timing-function: var(--shy-ease-standard);
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: normal;
+    animation-fill-mode: none;
+    animation-play-state: running;
   }
 }
 
 // Reduced motion: arco parado que pulsa.
 .ring.is-indeterminate {
   @include reduced-motion {
-    animation: shy-pulse var(--shy-duration-breathe) var(--shy-ease-standard) infinite;
+    animation-name: shy-pulse;
+    animation-duration: var(--shy-duration-breathe);
+    animation-timing-function: var(--shy-ease-standard);
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: normal;
+    animation-fill-mode: none;
+    animation-play-state: running;
   }
 }
 
 .ring.is-indeterminate .bar {
   @include reduced-motion {
-    animation: none;
+    animation-name: none;
   }
 }
 

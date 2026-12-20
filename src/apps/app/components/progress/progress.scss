@@ -4,7 +4,8 @@
   display: grid;
   grid-template-columns: #{ru(60)} 1fr;
   align-items: center;
-  gap: var(--shy-space-6);
+  row-gap: var(--shy-space-6);
+  column-gap: var(--shy-space-6);
 }
 
 .matrix {
@@ -12,7 +13,10 @@
 
   th,
   td {
-    padding: var(--shy-space-4);
+    padding-block-start: var(--shy-space-4);
+    padding-inline-end: var(--shy-space-4);
+    padding-block-end: var(--shy-space-4);
+    padding-inline-start: var(--shy-space-4);
     text-align: start;
     white-space: nowrap;
   }

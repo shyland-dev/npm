@@ -16,10 +16,15 @@ app-root {
 .page {
   display: flex;
   flex-direction: column;
-  gap: ru(8);
+  row-gap: ru(8);
+  column-gap: ru(8);
   max-inline-size: ru(420);
-  margin-inline: auto;
-  padding: ru(8) ru(6);
+  margin-inline-start: auto;
+  margin-inline-end: auto;
+  padding-block-start: ru(8);
+  padding-inline-end: ru(6);
+  padding-block-end: ru(8);
+  padding-inline-start: ru(6);
 }
 
 .page-title {
@@ -36,7 +41,8 @@ app-root {
 .section {
   display: flex;
   flex-direction: column;
-  gap: ru(4);
+  row-gap: ru(4);
+  column-gap: ru(4);
 
   > h2 {
     font-size: var(--shy-text-xl);
@@ -50,16 +56,26 @@ app-root {
 }
 
 .card {
-  padding: ru(5);
-  border: var(--shy-border-width) solid var(--shy-color-border);
-  border-radius: var(--shy-radius-lg);
-  background: var(--shy-color-surface);
+  padding-block-start: ru(5);
+  padding-inline-end: ru(5);
+  padding-block-end: ru(5);
+  padding-inline-start: ru(5);
+  border-width: var(--shy-border-width);
+  border-style: solid;
+  border-color: var(--shy-color-border);
+  border-start-start-radius: var(--shy-radius-lg);
+  border-start-end-radius: var(--shy-radius-lg);
+  border-end-end-radius: var(--shy-radius-lg);
+  border-end-start-radius: var(--shy-radius-lg);
+  background-color: var(--shy-color-surface);
+  background-image: none;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(ru(60), 1fr));
-  gap: ru(4);
+  row-gap: ru(4);
+  column-gap: ru(4);
 }
 
 .token-name {
@@ -71,14 +87,24 @@ app-root {
 
 .swatch {
   block-size: ru(14);
-  border: var(--shy-border-width) solid var(--shy-color-border-strong);
-  border-radius: var(--shy-radius-md);
+  border-width: var(--shy-border-width);
+  border-style: solid;
+  border-color: var(--shy-color-border-strong);
+  border-start-start-radius: var(--shy-radius-md);
+  border-start-end-radius: var(--shy-radius-md);
+  border-end-end-radius: var(--shy-radius-md);
+  border-end-start-radius: var(--shy-radius-md);
 }
 
 .table-wrap {
   overflow-x: auto;
-  border: var(--shy-border-width) solid var(--shy-color-border);
-  border-radius: var(--shy-radius-lg);
+  border-width: var(--shy-border-width);
+  border-style: solid;
+  border-color: var(--shy-color-border);
+  border-start-start-radius: var(--shy-radius-lg);
+  border-start-end-radius: var(--shy-radius-lg);
+  border-end-end-radius: var(--shy-radius-lg);
+  border-end-start-radius: var(--shy-radius-lg);
 }
 
 table.data {
@@ -88,7 +114,10 @@ table.data {
 
   th,
   td {
-    padding: ru(2) ru(4);
+    padding-block-start: ru(2);
+    padding-inline-end: ru(4);
+    padding-block-end: ru(2);
+    padding-inline-start: ru(4);
     border-block-end: var(--shy-border-width) solid var(--shy-color-border);
     text-align: end;
     white-space: nowrap;
@@ -111,9 +140,16 @@ table.data {
 
 // Caixa de exemplo das páginas de layout (chip neutro: neutral-soft, plano 11.3).
 .demo-box {
-  padding: ru(2) ru(4);
-  border-radius: var(--shy-radius-sm);
-  background: var(--shy-color-neutral-soft);
+  padding-block-start: ru(2);
+  padding-inline-end: ru(4);
+  padding-block-end: ru(2);
+  padding-inline-start: ru(4);
+  border-start-start-radius: var(--shy-radius-sm);
+  border-start-end-radius: var(--shy-radius-sm);
+  border-end-end-radius: var(--shy-radius-sm);
+  border-end-start-radius: var(--shy-radius-sm);
+  background-color: var(--shy-color-neutral-soft);
+  background-image: none;
   color: var(--shy-color-on-neutral-soft);
   font-size: var(--shy-text-sm);
   text-align: center;
@@ -121,6 +157,8 @@ table.data {
 
 // Posição do toast da página de camadas (a lib deixa a posição do painel para quem o abre).
 .layers-toast {
-  inset-block: auto ru(4);
-  inset-inline: auto ru(4);
+  inset-block-start: auto;
+  inset-block-end: ru(4);
+  inset-inline-start: auto;
+  inset-inline-end: ru(4);
 }

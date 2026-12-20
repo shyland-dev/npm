@@ -7,10 +7,19 @@
   min-inline-size: var(--shy-menu-min-width, #{ru(80)});
   max-inline-size: min(var(--shy-menu-max-width, #{ru(160)}), calc(var(--shy-dynamic-width) - var(--shy-space-8)));
   max-block-size: calc(var(--shy-dynamic-height) - var(--shy-space-8));
-  padding: var(--shy-menu-padding, var(--shy-space-2));
-  border: var(--shy-border-width) solid var(--shy-menu-border-color, var(--shy-color-border-strong));
-  border-radius: var(--shy-menu-radius, var(--shy-radius-lg));
-  background: var(--shy-menu-bg, var(--shy-color-surface-raised));
+  padding-block-start: var(--shy-menu-padding, var(--shy-space-2));
+  padding-inline-end: var(--shy-menu-padding, var(--shy-space-2));
+  padding-block-end: var(--shy-menu-padding, var(--shy-space-2));
+  padding-inline-start: var(--shy-menu-padding, var(--shy-space-2));
+  border-width: var(--shy-border-width);
+  border-style: solid;
+  border-color: var(--shy-menu-border-color, var(--shy-color-border-strong));
+  border-start-start-radius: var(--shy-menu-radius, var(--shy-radius-lg));
+  border-start-end-radius: var(--shy-menu-radius, var(--shy-radius-lg));
+  border-end-end-radius: var(--shy-menu-radius, var(--shy-radius-lg));
+  border-end-start-radius: var(--shy-menu-radius, var(--shy-radius-lg));
+  background-color: var(--shy-menu-bg, var(--shy-color-surface-raised));
+  background-image: none;
   box-shadow: var(--shy-menu-shadow, var(--shy-shadow-3));
   color: var(--shy-menu-fg, var(--shy-color-text));
   overflow-y: auto;
@@ -18,7 +27,8 @@
 }
 
 :host ::ng-deep shy-divider {
-  margin-block: var(--shy-space-2);
+  margin-block-start: var(--shy-space-2);
+  margin-block-end: var(--shy-space-2);
 }
 
 @media (forced-colors: active) {

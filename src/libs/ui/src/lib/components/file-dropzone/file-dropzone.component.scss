@@ -5,7 +5,8 @@
 :host {
   display: flex;
   flex-direction: column;
-  gap: var(--shy-file-dropzone-gap, var(--shy-space-4));
+  row-gap: var(--shy-file-dropzone-gap, var(--shy-space-4));
+  column-gap: var(--shy-file-dropzone-gap, var(--shy-space-4));
   color: var(--shy-file-dropzone-fg, var(--shy-color-text));
   font-family: var(--shy-font-family-base);
   font-size: var(--shy-text-md);
@@ -18,21 +19,37 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--shy-space-3);
-  padding: var(--shy-file-dropzone-pad, var(--shy-space-8));
-  border: var(--shy-border-width-strong) dashed var(--shy-file-dropzone-border-color, var(--shy-color-border-strong));
-  border-radius: var(--shy-file-dropzone-radius, var(--shy-radius-lg));
-  background: var(--shy-file-dropzone-bg, var(--shy-color-surface-sunken));
+  row-gap: var(--shy-space-3);
+  column-gap: var(--shy-space-3);
+  padding-block-start: var(--shy-file-dropzone-pad, var(--shy-space-8));
+  padding-inline-end: var(--shy-file-dropzone-pad, var(--shy-space-8));
+  padding-block-end: var(--shy-file-dropzone-pad, var(--shy-space-8));
+  padding-inline-start: var(--shy-file-dropzone-pad, var(--shy-space-8));
+  border-width: var(--shy-border-width-strong);
+  border-style: dashed;
+  border-color: var(--shy-file-dropzone-border-color, var(--shy-color-border-strong));
+  border-start-start-radius: var(--shy-file-dropzone-radius, var(--shy-radius-lg));
+  border-start-end-radius: var(--shy-file-dropzone-radius, var(--shy-radius-lg));
+  border-end-end-radius: var(--shy-file-dropzone-radius, var(--shy-radius-lg));
+  border-end-start-radius: var(--shy-file-dropzone-radius, var(--shy-radius-lg));
+  background-color: var(--shy-file-dropzone-bg, var(--shy-color-surface-sunken));
+  background-image: none;
   text-align: center;
   @include transition;
 
   // O input nativo cobre a área: clique, Enter/Espaço e foco de teclado são dele.
   &__input {
     position: absolute;
-    inset: 0;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    inset-block-end: 0;
+    inset-inline-start: 0;
     inline-size: 100%;
     block-size: 100%;
-    margin: 0;
+    margin-block-start: 0;
+    margin-inline-end: 0;
+    margin-block-end: 0;
+    margin-inline-start: 0;
     opacity: 0;
     cursor: pointer;
 
@@ -55,7 +72,8 @@
 
 :host([data-dragging]) .dropzone {
   border-color: var(--shy-file-dropzone-border-color-active, var(--shy-color-primary-text));
-  background: var(--shy-color-primary-soft);
+  background-color: var(--shy-color-primary-soft);
+  background-image: none;
   color: var(--shy-color-on-primary-soft);
 }
 
@@ -76,17 +94,31 @@
 .files {
   display: flex;
   flex-direction: column;
-  margin: 0;
-  padding: 0;
+  margin-block-start: 0;
+  margin-inline-end: 0;
+  margin-block-end: 0;
+  margin-inline-start: 0;
+  padding-block-start: 0;
+  padding-inline-end: 0;
+  padding-block-end: 0;
+  padding-inline-start: 0;
   list-style: none;
 
   &__item {
     display: flex;
     align-items: center;
-    gap: var(--shy-space-4);
-    padding: var(--shy-space-2) var(--shy-space-4);
-    border-radius: var(--shy-radius-md);
-    background: var(--shy-file-dropzone-file-bg, var(--shy-color-surface-raised));
+    row-gap: var(--shy-space-4);
+    column-gap: var(--shy-space-4);
+    padding-block-start: var(--shy-space-2);
+    padding-inline-end: var(--shy-space-4);
+    padding-block-end: var(--shy-space-2);
+    padding-inline-start: var(--shy-space-4);
+    border-start-start-radius: var(--shy-radius-md);
+    border-start-end-radius: var(--shy-radius-md);
+    border-end-end-radius: var(--shy-radius-md);
+    border-end-start-radius: var(--shy-radius-md);
+    background-color: var(--shy-file-dropzone-file-bg, var(--shy-color-surface-raised));
+    background-image: none;
 
     & + & {
       margin-block-start: var(--shy-space-2);
@@ -94,9 +126,12 @@
   }
 
   &__name {
-    flex: 1;
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0%;
     min-inline-size: 0;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }

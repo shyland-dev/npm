@@ -6,22 +6,33 @@
 .mark {
   inline-size: var(--shy-radio-size, var(--shy-size-icon-md));
   block-size: var(--shy-radio-size, var(--shy-size-icon-md));
-  border-radius: 50%;
+  border-start-start-radius: 50%;
+  border-start-end-radius: 50%;
+  border-end-end-radius: 50%;
+  border-end-start-radius: 50%;
 }
 
 .dot {
   inline-size: 50%;
   block-size: 50%;
-  border-radius: 50%;
-  background: currentColor;
+  border-start-start-radius: 50%;
+  border-start-end-radius: 50%;
+  border-end-end-radius: 50%;
+  border-end-start-radius: 50%;
+  background-color: currentColor;
+  background-image: none;
   scale: 0;
-  transition: scale var(--shy-duration-fast) var(--shy-ease-standard);
+  transition-property: scale;
+  transition-duration: var(--shy-duration-fast);
+  transition-timing-function: var(--shy-ease-standard);
+  transition-delay: 0s;
 }
 
 // Borda em primary-text: no tema escuro o fundo primary tem 2,6:1 sobre bg, e o contorno marcado precisa de 3:1 (WCAG 1.4.11).
 :host([data-checked]) .mark {
   border-color: var(--shy-radio-checked-border, var(--shy-color-primary-text));
-  background: var(--shy-radio-checked-bg, var(--shy-color-primary));
+  background-color: var(--shy-radio-checked-bg, var(--shy-color-primary));
+  background-image: none;
 }
 
 :host([data-checked]) .dot {
@@ -35,16 +46,19 @@
 @media (forced-colors: active) {
   :host([data-checked]) .mark {
     border-color: ButtonText;
-    background: Canvas;
+    background-color: Canvas;
+    background-image: none;
   }
 
   // Sem isso o forced-colors troca o fundo do ponto por Canvas e o radio marcado some.
   .dot {
     forced-color-adjust: none;
-    background: CanvasText;
+    background-color: CanvasText;
+    background-image: none;
   }
 
   :host([data-disabled]) .dot {
-    background: GrayText;
+    background-color: GrayText;
+    background-image: none;
   }
 }

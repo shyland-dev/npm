@@ -2,11 +2,18 @@
 
 :host {
   display: block;
-  border: var(--shy-border-width) solid var(--shy-table-border-color, var(--shy-color-border));
-  border-radius: var(--shy-table-radius, var(--shy-radius-lg));
-  background: var(--shy-table-bg, var(--shy-color-surface));
+  border-width: var(--shy-border-width);
+  border-style: solid;
+  border-color: var(--shy-table-border-color, var(--shy-color-border));
+  border-start-start-radius: var(--shy-table-radius, var(--shy-radius-lg));
+  border-start-end-radius: var(--shy-table-radius, var(--shy-radius-lg));
+  border-end-end-radius: var(--shy-table-radius, var(--shy-radius-lg));
+  border-end-start-radius: var(--shy-table-radius, var(--shy-radius-lg));
+  background-color: var(--shy-table-bg, var(--shy-color-surface));
+  background-image: none;
   color: var(--shy-color-text);
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: hidden;
 }
 
 .scroll {
@@ -26,7 +33,10 @@
 }
 
 :host ::ng-deep caption {
-  padding: var(--shy-table-cell-pad-y, var(--shy-space-4)) var(--shy-table-cell-pad-x, var(--shy-space-6));
+  padding-block-start: var(--shy-table-cell-pad-y, var(--shy-space-4));
+  padding-inline-end: var(--shy-table-cell-pad-x, var(--shy-space-6));
+  padding-block-end: var(--shy-table-cell-pad-y, var(--shy-space-4));
+  padding-inline-start: var(--shy-table-cell-pad-x, var(--shy-space-6));
   color: var(--shy-color-text-muted);
   font-size: var(--shy-text-sm);
   text-align: start;
@@ -34,8 +44,10 @@
 
 :host ::ng-deep th,
 :host ::ng-deep td {
-  padding-block: var(--shy-table-cell-pad-y, var(--shy-space-4));
-  padding-inline: var(--shy-table-cell-pad-x, var(--shy-space-6));
+  padding-block-start: var(--shy-table-cell-pad-y, var(--shy-space-4));
+  padding-block-end: var(--shy-table-cell-pad-y, var(--shy-space-4));
+  padding-inline-start: var(--shy-table-cell-pad-x, var(--shy-space-6));
+  padding-inline-end: var(--shy-table-cell-pad-x, var(--shy-space-6));
   border-block-end: var(--shy-border-width) solid var(--shy-table-divider-color, var(--shy-color-line));
   text-align: start;
   vertical-align: middle;
@@ -43,15 +55,20 @@
 
 :host([data-dense]) ::ng-deep th,
 :host([data-dense]) ::ng-deep td {
-  padding-block: var(--shy-table-cell-pad-y-dense, var(--shy-space-2));
+  padding-block-start: var(--shy-table-cell-pad-y-dense, var(--shy-space-2));
+  padding-block-end: var(--shy-table-cell-pad-y-dense, var(--shy-space-2));
 }
 
 :host ::ng-deep th[shySort] {
-  padding: 0;
+  padding-block-start: 0;
+  padding-inline-end: 0;
+  padding-block-end: 0;
+  padding-inline-start: 0;
 }
 
 :host ::ng-deep thead th {
-  background: var(--shy-table-header-bg, var(--shy-color-surface-sunken));
+  background-color: var(--shy-table-header-bg, var(--shy-color-surface-sunken));
+  background-image: none;
   color: var(--shy-table-header-fg, var(--shy-color-text-muted));
   font-size: var(--shy-text-sm);
   font-weight: var(--shy-weight-semibold);
@@ -67,17 +84,20 @@
 }
 
 :host([data-striped]) ::ng-deep tbody tr:nth-child(even) {
-  background: var(--shy-table-stripe-bg, var(--shy-color-surface-sunken));
+  background-color: var(--shy-table-stripe-bg, var(--shy-color-surface-sunken));
+  background-image: none;
 }
 
 @media (hover: hover) {
   :host ::ng-deep tbody tr:hover {
-    background: var(--shy-table-row-bg-hover, var(--shy-color-neutral-soft));
+    background-color: var(--shy-table-row-bg-hover, var(--shy-color-neutral-soft));
+    background-image: none;
   }
 }
 
 :host ::ng-deep tbody tr[data-selected] {
-  background: var(--shy-table-row-bg-selected, var(--shy-color-primary-soft));
+  background-color: var(--shy-table-row-bg-selected, var(--shy-color-primary-soft));
+  background-image: none;
   color: var(--shy-table-row-fg-selected, var(--shy-color-on-primary-soft));
 }
 
@@ -97,7 +117,9 @@
   }
 
   :host ::ng-deep tbody tr[data-selected] {
-    outline: var(--shy-border-width-strong) solid Highlight;
+    outline-width: var(--shy-border-width-strong);
+    outline-style: solid;
+    outline-color: Highlight;
     outline-offset: ru(-1);
   }
 }
@@ -105,6 +127,9 @@
 .footer {
   display: flex;
   justify-content: center;
-  padding: var(--shy-space-4);
+  padding-block-start: var(--shy-space-4);
+  padding-inline-end: var(--shy-space-4);
+  padding-block-end: var(--shy-space-4);
+  padding-inline-start: var(--shy-space-4);
   border-block-start: var(--shy-border-width) solid var(--shy-table-divider-color, var(--shy-color-line));
 }
