@@ -46,7 +46,10 @@
   inset-block-end: ru(1);
   inset-inline-end: ru(1);
   inline-size: var(--shy-scrollbar-thumb-size, ru(2));
-  border-radius: var(--shy-radius-full);
+  border-start-start-radius: var(--shy-radius-full);
+  border-start-end-radius: var(--shy-radius-full);
+  border-end-end-radius: var(--shy-radius-full);
+  border-end-start-radius: var(--shy-radius-full);
   background-color: var(--shy-scrollbar-thumb-bg, var(--shy-color-border-strong));
   opacity: 0.45;
   transition-property: opacity, inline-size;

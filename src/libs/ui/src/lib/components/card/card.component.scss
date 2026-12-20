@@ -7,14 +7,31 @@
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  border: var(--shy-border-width) solid var(--shy-card-border-color, var(--shy-color-border));
-  border-radius: var(--shy-card-radius, var(--shy-radius-lg));
-  background: var(--shy-card-bg, var(--shy-color-surface));
+  margin-block-start: 0;
+  margin-inline-end: 0;
+  margin-block-end: 0;
+  margin-inline-start: 0;
+  padding-block-start: 0;
+  padding-inline-end: 0;
+  padding-block-end: 0;
+  padding-inline-start: 0;
+  border-width: var(--shy-border-width);
+  border-style: solid;
+  border-color: var(--shy-card-border-color, var(--shy-color-border));
+  border-start-start-radius: var(--shy-card-radius, var(--shy-radius-lg));
+  border-start-end-radius: var(--shy-card-radius, var(--shy-radius-lg));
+  border-end-end-radius: var(--shy-card-radius, var(--shy-radius-lg));
+  border-end-start-radius: var(--shy-card-radius, var(--shy-radius-lg));
+  background-color: var(--shy-card-bg, var(--shy-color-surface));
+  background-image: none;
   box-shadow: var(--shy-card-shadow, var(--_shadow));
   color: var(--shy-card-fg, var(--shy-color-text));
-  font: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  font-style: inherit;
+  font-stretch: inherit;
+  line-height: inherit;
   text-align: start;
   text-decoration: none;
   @include transition(color background-color border-color box-shadow);
@@ -30,8 +47,10 @@
 .body,
 .footer {
   display: block;
-  padding-block: var(--shy-card-pad-y, var(--shy-space-6));
-  padding-inline: var(--shy-card-pad-x, var(--shy-space-8));
+  padding-block-start: var(--shy-card-pad-y, var(--shy-space-6));
+  padding-block-end: var(--shy-card-pad-y, var(--shy-space-6));
+  padding-inline-start: var(--shy-card-pad-x, var(--shy-space-8));
+  padding-inline-end: var(--shy-card-pad-x, var(--shy-space-8));
 
   &:empty {
     display: none;
@@ -44,7 +63,9 @@
 }
 
 .body {
-  flex: 1;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0%;
 }
 
 .footer {

@@ -4,7 +4,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--shy-empty-state-gap, var(--shy-space-4));
+  row-gap: var(--shy-empty-state-gap, var(--shy-space-4));
+  column-gap: var(--shy-empty-state-gap, var(--shy-space-4));
   box-sizing: border-box;
   padding: var(--shy-empty-state-pad, var(--shy-space-12) var(--shy-space-8));
   color: var(--shy-empty-state-fg, var(--shy-color-text-muted));

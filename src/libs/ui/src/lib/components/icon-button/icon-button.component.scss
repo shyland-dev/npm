@@ -11,7 +11,10 @@
 
   inline-size: var(--shy-icon-button-size, var(--_side));
   block-size: var(--shy-icon-button-size, var(--_side));
-  padding: 0;
+  padding-block-start: 0;
+  padding-inline-end: 0;
+  padding-block-end: 0;
+  padding-inline-start: 0;
   @include touch-target;
 }
 

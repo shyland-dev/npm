@@ -8,7 +8,8 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: var(--shy-form-field-gap, var(--shy-space-2));
+  row-gap: var(--shy-form-field-gap, var(--shy-space-2));
+  column-gap: var(--shy-form-field-gap, var(--shy-space-2));
 }
 
 .label {
@@ -41,9 +42,11 @@
 .prefix,
 .suffix {
   position: absolute;
-  inset-block: 0;
+  inset-block-start: 0;
+  inset-block-end: 0;
   display: inline-grid;
-  place-items: center;
+  align-items: center;
+  justify-items: center;
   inline-size: var(--_height);
   color: var(--shy-color-text-muted);
 
@@ -73,7 +76,8 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: var(--shy-space-4);
+  row-gap: var(--shy-space-4);
+  column-gap: var(--shy-space-4);
   font-size: var(--shy-text-sm);
   line-height: var(--shy-leading-snug);
 }
@@ -81,7 +85,8 @@
 .messages {
   display: flex;
   flex-direction: column;
-  gap: var(--shy-space-1);
+  row-gap: var(--shy-space-1);
+  column-gap: var(--shy-space-1);
   min-inline-size: 0;
 }
 
@@ -92,7 +97,8 @@
 .error {
   display: flex;
   align-items: flex-start;
-  gap: var(--shy-space-2);
+  row-gap: var(--shy-space-2);
+  column-gap: var(--shy-space-2);
   color: var(--shy-form-field-error-color, var(--shy-color-danger-text));
 
   // A região live precisa existir antes do texto para ser anunciada: vazia, fica oculta mas presente.

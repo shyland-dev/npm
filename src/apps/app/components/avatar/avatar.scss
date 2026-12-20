@@ -2,5 +2,6 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--shy-space-6);
+  row-gap: var(--shy-space-6);
+  column-gap: var(--shy-space-6);
 }

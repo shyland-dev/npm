@@ -6,11 +6,16 @@
 
   position: relative;
   display: block;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: hidden;
   inline-size: 100%;
   block-size: var(--shy-progress-height, var(--_thickness));
-  border-radius: var(--shy-progress-radius, var(--shy-radius-full));
-  background: var(--shy-progress-track, var(--shy-color-track));
+  border-start-start-radius: var(--shy-progress-radius, var(--shy-radius-full));
+  border-start-end-radius: var(--shy-progress-radius, var(--shy-radius-full));
+  border-end-end-radius: var(--shy-progress-radius, var(--shy-radius-full));
+  border-end-start-radius: var(--shy-progress-radius, var(--shy-radius-full));
+  background-color: var(--shy-progress-track, var(--shy-color-track));
+  background-image: none;
 }
 
 :host([data-size='sm']) {
@@ -24,11 +29,21 @@
 // Determinado: a barra inteira desliza (translate em %, sem animar width); a ponta arredondada não deforma.
 .bar {
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--shy-progress-bar, var(--shy-color-primary-text));
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  border-end-end-radius: inherit;
+  border-end-start-radius: inherit;
+  background-color: var(--shy-progress-bar, var(--shy-color-primary-text));
+  background-image: none;
   transform: translateX(calc((var(--_value) - 1) * 100%));
-  transition: transform var(--shy-duration-slow) var(--shy-ease-standard);
+  transition-property: transform;
+  transition-duration: var(--shy-duration-slow);
+  transition-timing-function: var(--shy-ease-standard);
+  transition-delay: 0s;
 }
 
 :host(:dir(rtl)) .bar {
@@ -39,8 +54,15 @@
   inset-inline-end: auto;
   inline-size: 40%;
   transform: none;
-  transition: none;
-  animation: shy-progress-indeterminate var(--shy-duration-loop-slow) var(--shy-ease-standard) infinite;
+  transition-property: none;
+  animation-name: shy-progress-indeterminate;
+  animation-duration: var(--shy-duration-loop-slow);
+  animation-timing-function: var(--shy-ease-standard);
+  animation-delay: 0s;
+  animation-iteration-count: infinite;
+  animation-direction: normal;
+  animation-fill-mode: none;
+  animation-play-state: running;
 }
 
 :host(:dir(rtl)) .bar.is-indeterminate {
@@ -51,17 +73,27 @@
 .bar.is-indeterminate {
   @include reduced-motion {
     inline-size: 100%;
-    animation: shy-pulse var(--shy-duration-breathe) var(--shy-ease-standard) infinite;
+    animation-name: shy-pulse;
+    animation-duration: var(--shy-duration-breathe);
+    animation-timing-function: var(--shy-ease-standard);
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: normal;
+    animation-fill-mode: none;
+    animation-play-state: running;
   }
 }
 
 @media (forced-colors: active) {
   :host {
-    border: var(--shy-border-width) solid CanvasText;
+    border-width: var(--shy-border-width);
+    border-style: solid;
+    border-color: CanvasText;
   }
 
   .bar {
     forced-color-adjust: none;
-    background: Highlight;
+    background-color: Highlight;
+    background-image: none;
   }
 }

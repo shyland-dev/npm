@@ -15,7 +15,8 @@
   .box {
     display: inline-flex;
     align-items: center;
-    gap: var(--shy-#{$prefix}-gap, var(--shy-space-4));
+    row-gap: var(--shy-#{$prefix}-gap, var(--shy-space-4));
+    column-gap: var(--shy-#{$prefix}-gap, var(--shy-space-4));
     min-block-size: var(--shy-size-control-sm);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
@@ -29,10 +30,14 @@
     position: relative;
     display: inline-grid;
     flex-shrink: 0;
-    place-items: center;
+    align-items: center;
+    justify-items: center;
     box-sizing: border-box;
-    border: var(--shy-border-width) solid var(--shy-#{$prefix}-border-color, var(--shy-color-border-strong));
-    background: var(--shy-#{$prefix}-bg, var(--shy-color-surface-sunken));
+    border-width: var(--shy-border-width);
+    border-style: solid;
+    border-color: var(--shy-#{$prefix}-border-color, var(--shy-color-border-strong));
+    background-color: var(--shy-#{$prefix}-bg, var(--shy-color-surface-sunken));
+    background-image: none;
     color: var(--shy-#{$prefix}-mark-color, var(--shy-color-on-primary));
     @include transition;
   }
@@ -75,7 +80,8 @@
   @media (forced-colors: active) {
     .mark {
       border-color: ButtonText;
-      background: Canvas;
+      background-color: Canvas;
+      background-image: none;
       color: CanvasText;
     }
 

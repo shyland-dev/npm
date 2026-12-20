@@ -1,6 +1,7 @@
 :host {
   display: block;
-  padding-block: var(--shy-tabs-panel-pad-y, var(--shy-space-6));
+  padding-block-start: var(--shy-tabs-panel-pad-y, var(--shy-space-6));
+  padding-block-end: var(--shy-tabs-panel-pad-y, var(--shy-space-6));
   color: var(--shy-color-text);
 }
 

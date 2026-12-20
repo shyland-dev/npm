@@ -3,14 +3,16 @@
 .grid-demo {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(#{ru(80)}, 1fr));
-  gap: var(--shy-space-8);
+  row-gap: var(--shy-space-8);
+  column-gap: var(--shy-space-8);
   align-items: start;
 }
 
 .profile {
   display: flex;
   align-items: flex-start;
-  gap: var(--shy-space-6);
+  row-gap: var(--shy-space-6);
+  column-gap: var(--shy-space-6);
   max-inline-size: var(--shy-measure);
 }
 
@@ -22,21 +24,31 @@
 
 .initials {
   display: grid;
-  place-items: center;
+  align-items: center;
+  justify-items: center;
   inline-size: var(--shy-size-control-lg);
   block-size: var(--shy-size-control-lg);
-  border-radius: 50%;
-  background: var(--shy-color-primary-soft);
+  border-start-start-radius: 50%;
+  border-start-end-radius: 50%;
+  border-end-end-radius: 50%;
+  border-end-start-radius: 50%;
+  background-color: var(--shy-color-primary-soft);
+  background-image: none;
   color: var(--shy-color-on-primary-soft);
   font-weight: var(--shy-weight-semibold);
 }
 
 .body {
-  flex: 1;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0%;
   min-inline-size: 0;
 
   p {
-    margin: 0;
+    margin-block-start: 0;
+    margin-inline-end: 0;
+    margin-block-end: 0;
+    margin-inline-start: 0;
     color: var(--shy-color-text-muted);
   }
 }

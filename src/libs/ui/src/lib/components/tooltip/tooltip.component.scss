@@ -5,9 +5,15 @@
   box-sizing: border-box;
   max-inline-size: min(var(--shy-tooltip-max-width, #{ru(90)}), calc(var(--shy-dynamic-width) - var(--shy-space-8)));
   padding: var(--shy-tooltip-padding, var(--shy-space-2) var(--shy-space-3));
-  border: var(--shy-border-width) solid var(--shy-tooltip-border-color, var(--shy-color-scrim-panel-border));
-  border-radius: var(--shy-tooltip-radius, var(--shy-radius-md));
-  background: var(--shy-tooltip-bg, var(--shy-color-scrim-panel));
+  border-width: var(--shy-border-width);
+  border-style: solid;
+  border-color: var(--shy-tooltip-border-color, var(--shy-color-scrim-panel-border));
+  border-start-start-radius: var(--shy-tooltip-radius, var(--shy-radius-md));
+  border-start-end-radius: var(--shy-tooltip-radius, var(--shy-radius-md));
+  border-end-end-radius: var(--shy-tooltip-radius, var(--shy-radius-md));
+  border-end-start-radius: var(--shy-tooltip-radius, var(--shy-radius-md));
+  background-color: var(--shy-tooltip-bg, var(--shy-color-scrim-panel));
+  background-image: none;
   color: var(--shy-tooltip-fg, var(--shy-color-on-scrim));
   font-size: var(--shy-text-sm);
   line-height: var(--shy-leading-normal);

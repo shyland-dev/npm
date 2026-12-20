@@ -3,32 +3,51 @@
 :host {
   display: flex;
   align-items: center;
-  gap: var(--shy-space-4);
+  row-gap: var(--shy-space-4);
+  column-gap: var(--shy-space-4);
   box-sizing: border-box;
   inline-size: 100%;
   min-block-size: var(--shy-menu-item-height, var(--shy-size-control-md));
-  padding: var(--shy-space-2) var(--shy-menu-item-pad-x, var(--shy-space-5));
-  border: 0;
-  border-radius: var(--shy-menu-item-radius, var(--shy-radius-sm));
-  background: transparent;
+  padding-block-start: var(--shy-space-2);
+  padding-inline-end: var(--shy-menu-item-pad-x, var(--shy-space-5));
+  padding-block-end: var(--shy-space-2);
+  padding-inline-start: var(--shy-menu-item-pad-x, var(--shy-space-5));
+  border-width: 0;
+  border-style: none;
+  border-color: currentcolor;
+  border-start-start-radius: var(--shy-menu-item-radius, var(--shy-radius-sm));
+  border-start-end-radius: var(--shy-menu-item-radius, var(--shy-radius-sm));
+  border-end-end-radius: var(--shy-menu-item-radius, var(--shy-radius-sm));
+  border-end-start-radius: var(--shy-menu-item-radius, var(--shy-radius-sm));
+  background-color: transparent;
+  background-image: none;
   color: var(--shy-menu-item-fg, var(--shy-color-text));
-  font: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  font-style: inherit;
+  font-stretch: inherit;
+  line-height: inherit;
   font-size: var(--shy-text-md);
   line-height: var(--shy-leading-normal);
   text-align: start;
   text-decoration: none;
   cursor: pointer;
-  transition: var(--shy-transition-colors);
+  // Mesmo valor de --shy-transition-colors, em longhands.
+  @include transition;
 }
 
 .label {
-  flex: 1;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0%;
   min-inline-size: 0;
 }
 
 @media (hover: hover) {
   :host(:hover:not([aria-disabled='true'])) {
-    background: var(--shy-menu-item-hover-bg, var(--shy-color-primary-soft));
+    background-color: var(--shy-menu-item-hover-bg, var(--shy-color-primary-soft));
+    background-image: none;
     color: var(--shy-menu-item-hover-fg, var(--shy-color-on-primary-soft));
   }
 }
@@ -36,14 +55,18 @@
 // Foco por setas: o mesmo destaque do hover, mais o anel (nunca só a cor).
 :host(:focus-visible),
 :host(:focus) {
-  outline: var(--shy-focus-ring-width) solid var(--shy-color-focus);
+  outline-width: var(--shy-focus-ring-width);
+  outline-style: solid;
+  outline-color: var(--shy-color-focus);
   outline-offset: calc(var(--shy-focus-ring-width) * -1);
-  background: var(--shy-menu-item-hover-bg, var(--shy-color-primary-soft));
+  background-color: var(--shy-menu-item-hover-bg, var(--shy-color-primary-soft));
+  background-image: none;
   color: var(--shy-menu-item-hover-fg, var(--shy-color-on-primary-soft));
 }
 
 :host(:active:not([aria-disabled='true'])) {
-  background: var(--shy-menu-item-active-bg, var(--shy-color-primary-soft));
+  background-color: var(--shy-menu-item-active-bg, var(--shy-color-primary-soft));
+  background-image: none;
 }
 
 :host([aria-disabled='true']) {
@@ -55,7 +78,8 @@
   :host(:focus-visible),
   :host(:focus) {
     outline-color: Highlight;
-    background: Highlight;
+    background-color: Highlight;
+    background-image: none;
     color: HighlightText;
   }
 }

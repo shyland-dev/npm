@@ -2,13 +2,26 @@
 
 :host {
   display: block;
-  margin: 0;
-  padding: 0;
-  border: var(--shy-border-width) solid var(--shy-list-border-color, var(--shy-color-border));
-  border-radius: var(--shy-list-radius, var(--shy-radius-lg));
-  background: var(--shy-list-bg, var(--shy-color-surface));
+  margin-block-start: 0;
+  margin-inline-end: 0;
+  margin-block-end: 0;
+  margin-inline-start: 0;
+  padding-block-start: 0;
+  padding-inline-end: 0;
+  padding-block-end: 0;
+  padding-inline-start: 0;
+  border-width: var(--shy-border-width);
+  border-style: solid;
+  border-color: var(--shy-list-border-color, var(--shy-color-border));
+  border-start-start-radius: var(--shy-list-radius, var(--shy-radius-lg));
+  border-start-end-radius: var(--shy-list-radius, var(--shy-radius-lg));
+  border-end-end-radius: var(--shy-list-radius, var(--shy-radius-lg));
+  border-end-start-radius: var(--shy-list-radius, var(--shy-radius-lg));
+  background-color: var(--shy-list-bg, var(--shy-color-surface));
+  background-image: none;
   color: var(--shy-color-text);
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: hidden;
 }
 
 @media (forced-colors: active) {

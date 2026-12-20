@@ -5,10 +5,12 @@ import { ROOT, isMain, lineOf, loadJson, read, rel, report, sourceFiles, stripCo
 const RULES = [
   ['cor literal', /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|hwb|lab|lch)\(/g],
   ['paleta antiga $color-*', /\$color-[\w-]+/g],
-  ['tempo literal', /(?<![\w.$#-])\d*\.?\d+m?s\b/g],
+  // Tempo zero (`0s`) é o reset das longhands de transition/animation, não uma duração escolhida.
+  ['tempo literal', /(?<![\w.$#-])(?!0+(?:\.0+)?m?s\b)\d*\.?\d+m?s\b/g],
   ['easing literal', /\bcubic-bezier\(|(?<![\w-])ease(?:-in|-out|-in-out)?(?![\w-])/g],
   ['z-index fora de z()', /z-index:[ \t]*(?!z\(|var\(|calc\(|-?[01]\s*;)\S[^;]*;/g],
-  ['font-family fixa', /font-family:[ \t]*(?!var\(--shy-)\S[^;]*;/g],
+  // `inherit` (longhand de `font: inherit`) herda a fonte do contexto: não fixa nenhuma família.
+  ['font-family fixa', /font-family:[ \t]*(?!var\(--shy-|inherit\s*;)\S[^;]*;/g],
 ];
 const EXCLUDE = (path) => path.includes('/styles/') || path.includes('/assets/');
 

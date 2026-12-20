@@ -10,10 +10,19 @@ import { ButtonComponent, DialogComponent, DialogService, FormFieldComponent, In
   styles: `
     .note {
       max-inline-size: calc(var(--shy-space-32) * 2);
-      padding: var(--shy-space-4);
-      border: var(--shy-border-width) solid var(--shy-color-border-strong);
-      border-radius: var(--shy-radius-md);
-      background: var(--shy-color-surface-raised);
+      padding-block-start: var(--shy-space-4);
+      padding-inline-end: var(--shy-space-4);
+      padding-block-end: var(--shy-space-4);
+      padding-inline-start: var(--shy-space-4);
+      border-width: var(--shy-border-width);
+      border-style: solid;
+      border-color: var(--shy-color-border-strong);
+      border-start-start-radius: var(--shy-radius-md);
+      border-start-end-radius: var(--shy-radius-md);
+      border-end-end-radius: var(--shy-radius-md);
+      border-end-start-radius: var(--shy-radius-md);
+      background-color: var(--shy-color-surface-raised);
+      background-image: none;
       box-shadow: var(--shy-shadow-3);
       font-size: var(--shy-text-sm);
     }

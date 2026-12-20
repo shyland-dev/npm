@@ -10,9 +10,15 @@
   align-items: center;
   min-block-size: var(--shy-combobox-height, var(--shy-size-control-lg));
   min-inline-size: var(--shy-combobox-width, #{ru(90)});
-  border: var(--shy-border-width) solid var(--shy-combobox-border, var(--shy-color-border-strong));
-  border-radius: var(--shy-combobox-radius, var(--shy-radius-md));
-  background: var(--shy-combobox-bg, var(--shy-color-surface-sunken));
+  border-width: var(--shy-border-width);
+  border-style: solid;
+  border-color: var(--shy-combobox-border, var(--shy-color-border-strong));
+  border-start-start-radius: var(--shy-combobox-radius, var(--shy-radius-md));
+  border-start-end-radius: var(--shy-combobox-radius, var(--shy-radius-md));
+  border-end-end-radius: var(--shy-combobox-radius, var(--shy-radius-md));
+  border-end-start-radius: var(--shy-combobox-radius, var(--shy-radius-md));
+  background-color: var(--shy-combobox-bg, var(--shy-color-surface-sunken));
+  background-image: none;
   color: var(--shy-combobox-fg, var(--shy-color-text));
   font-family: var(--shy-combobox-font-family, var(--shy-font-family-base));
   font-size: var(--shy-combobox-font-size, var(--shy-text-md));
@@ -30,16 +36,32 @@
 
 .combobox {
   &__input {
-    flex: 1;
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0%;
     min-inline-size: 0;
     align-self: stretch;
-    padding-inline: var(--shy-space-5) var(--shy-space-3);
-    border: 0;
-    border-radius: inherit;
-    background: transparent;
+    padding-inline-start: var(--shy-space-5);
+    padding-inline-end: var(--shy-space-3);
+    border-width: 0;
+    border-style: none;
+    border-color: currentcolor;
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+    border-end-end-radius: inherit;
+    border-end-start-radius: inherit;
+    background-color: transparent;
+    background-image: none;
     color: inherit;
-    font: inherit;
-    outline: none; // o anel está no host (:focus-within)
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    font-style: inherit;
+    font-stretch: inherit;
+    line-height: inherit;
+    outline-width: initial;
+    outline-style: none;
+    outline-color: initial; // o anel está no host (:focus-within)
 
     &::placeholder {
       color: var(--shy-combobox-placeholder-fg, var(--shy-color-text-subtle));
@@ -67,9 +89,15 @@
     max-block-size: min(var(--shy-combobox-panel-max-height, #{ru(100)}), calc(var(--shy-dynamic-height) - var(--shy-space-8)));
     overflow-y: auto;
     overscroll-behavior: contain;
-    border: var(--shy-border-width) solid var(--shy-color-border);
-    border-radius: var(--shy-combobox-radius, var(--shy-radius-md));
-    background: var(--shy-combobox-panel-bg, var(--shy-color-surface-raised));
+    border-width: var(--shy-border-width);
+    border-style: solid;
+    border-color: var(--shy-color-border);
+    border-start-start-radius: var(--shy-combobox-radius, var(--shy-radius-md));
+    border-start-end-radius: var(--shy-combobox-radius, var(--shy-radius-md));
+    border-end-end-radius: var(--shy-combobox-radius, var(--shy-radius-md));
+    border-end-start-radius: var(--shy-combobox-radius, var(--shy-radius-md));
+    background-color: var(--shy-combobox-panel-bg, var(--shy-color-surface-raised));
+    background-image: none;
     box-shadow: var(--shy-combobox-panel-shadow, var(--shy-shadow-3));
     font-family: var(--shy-combobox-font-family, var(--shy-font-family-base));
     font-size: var(--shy-combobox-font-size, var(--shy-text-md));
@@ -78,30 +106,44 @@
   }
 
   &__list {
-    margin: 0;
-    padding: var(--shy-space-2) 0;
+    margin-block-start: 0;
+    margin-inline-end: 0;
+    margin-block-end: 0;
+    margin-inline-start: 0;
+    padding-block-start: var(--shy-space-2);
+    padding-inline-end: 0;
+    padding-block-end: var(--shy-space-2);
+    padding-inline-start: 0;
     list-style: none;
   }
 
   &__option {
     display: flex;
     align-items: center;
-    gap: var(--shy-space-3);
-    padding: var(--shy-space-3) var(--shy-space-5);
+    row-gap: var(--shy-space-3);
+    column-gap: var(--shy-space-3);
+    padding-block-start: var(--shy-space-3);
+    padding-inline-end: var(--shy-space-5);
+    padding-block-end: var(--shy-space-3);
+    padding-inline-start: var(--shy-space-5);
     cursor: pointer;
     @include transition(background-color color);
 
     @include shy-state(hover) {
-      background: var(--shy-combobox-option-hover-bg, var(--shy-color-primary-soft));
+      background-color: var(--shy-combobox-option-hover-bg, var(--shy-color-primary-soft));
+      background-image: none;
       color: var(--shy-combobox-option-hover-fg, var(--shy-color-on-primary-soft));
     }
 
     // Opção ativa (aria-activedescendant): o foco real fica no campo.
     &--active {
-      background: var(--shy-combobox-option-hover-bg, var(--shy-color-primary-soft));
+      background-color: var(--shy-combobox-option-hover-bg, var(--shy-color-primary-soft));
+      background-image: none;
       color: var(--shy-combobox-option-hover-fg, var(--shy-color-on-primary-soft));
       box-shadow: inset 0 0 0 var(--shy-focus-ring-width) var(--shy-color-focus);
-      outline: var(--shy-focus-ring-width) solid transparent; // vira visível em forced-colors
+      outline-width: var(--shy-focus-ring-width);
+      outline-style: solid;
+      outline-color: transparent; // vira visível em forced-colors
       outline-offset: calc(var(--shy-focus-ring-width) * -1);
     }
 
@@ -125,15 +167,24 @@
   }
 
   &__option-label {
-    flex: 1;
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0%;
     white-space: nowrap;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: hidden;
     text-overflow: ellipsis;
   }
 
   &__empty {
-    margin: 0;
-    padding: var(--shy-space-4) var(--shy-space-5);
+    margin-block-start: 0;
+    margin-inline-end: 0;
+    margin-block-end: 0;
+    margin-inline-start: 0;
+    padding-block-start: var(--shy-space-4);
+    padding-inline-end: var(--shy-space-5);
+    padding-block-end: var(--shy-space-4);
+    padding-inline-start: var(--shy-space-5);
     color: var(--shy-combobox-empty-fg, var(--shy-color-text-muted));
   }
 }

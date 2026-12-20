@@ -50,7 +50,10 @@
     &::after {
       content: '';
       position: absolute;
-      inset: 50% auto auto 50%;
+      inset-block-start: 50%;
+      inset-inline-end: auto;
+      inset-block-end: auto;
+      inset-inline-start: 50%;
       inline-size: max(100%, var(--shy-size-touch-target));
       block-size: max(100%, var(--shy-size-touch-target));
       translate: -50% -50%;
@@ -72,7 +75,9 @@
 
 /// Anel de foco do contrato de estados (plano 8.1). Funciona em forced-colors via base.css.
 @mixin focus-ring($offset: var(--shy-focus-ring-offset)) {
-  outline: var(--shy-focus-ring-width) solid var(--shy-color-focus);
+  outline-width: var(--shy-focus-ring-width);
+  outline-style: solid;
+  outline-color: var(--shy-color-focus);
   outline-offset: $offset;
 }
 
@@ -108,12 +113,22 @@
   &::after {
     content: '';
     position: absolute;
-    inset: 0;
-    border-radius: inherit;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+    border-end-end-radius: inherit;
+    border-end-start-radius: inherit;
     pointer-events: none;
-    background: $color;
+    background-color: $color;
+    background-image: none;
     opacity: 0;
-    transition: opacity var(--shy-duration-fast) var(--shy-ease-standard);
+    transition-property: opacity;
+    transition-duration: var(--shy-duration-fast);
+    transition-timing-function: var(--shy-ease-standard);
+    transition-delay: 0s;
   }
 
   @include shy-state(hover) {
@@ -139,23 +154,40 @@
 }
 
 @mixin transition($properties: color background-color border-color box-shadow, $duration: fast, $ease: standard) {
-  $list: ();
+  // Longhands: uma lista por subpropriedade, na mesma ordem das propriedades.
+  $names: ();
+  $durations: ();
+  $eases: ();
   @each $p in $properties {
-    $list: list.append($list, #{$p} var(--shy-duration-#{$duration}) var(--shy-ease-#{$ease}), comma);
+    $names: list.append($names, $p, comma);
+    $durations: list.append($durations, var(--shy-duration-#{$duration}), comma);
+    $eases: list.append($eases, var(--shy-ease-#{$ease}), comma);
   }
-  transition: $list;
+  transition-property: $names;
+  transition-duration: $durations;
+  transition-timing-function: $eases;
+  transition-delay: 0s;
 }
 
 @mixin visually-hidden {
   position: absolute;
   inline-size: ru(0.5);
   block-size: ru(0.5);
-  margin: ru(-0.5);
-  padding: 0;
-  overflow: hidden;
+  margin-block-start: ru(-0.5);
+  margin-inline-end: ru(-0.5);
+  margin-block-end: ru(-0.5);
+  margin-inline-start: ru(-0.5);
+  padding-block-start: 0;
+  padding-inline-end: 0;
+  padding-block-end: 0;
+  padding-inline-start: 0;
+  overflow-x: hidden;
+  overflow-y: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-  border: 0;
+  border-width: 0;
+  border-style: none;
+  border-color: currentcolor;
 }
 
 /// Regras para reduced motion: preferência do sistema ou `data-motion="reduced"` no `:root` (plano 9.2).

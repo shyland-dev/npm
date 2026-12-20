@@ -1,7 +1,14 @@
 :host {
   display: block;
-  border: var(--shy-border-width) solid var(--shy-accordion-border-color, var(--shy-color-border));
-  border-radius: var(--shy-accordion-radius, var(--shy-radius-lg));
-  background: var(--shy-accordion-bg, var(--shy-color-surface));
-  overflow: hidden;
+  border-width: var(--shy-border-width);
+  border-style: solid;
+  border-color: var(--shy-accordion-border-color, var(--shy-color-border));
+  border-start-start-radius: var(--shy-accordion-radius, var(--shy-radius-lg));
+  border-start-end-radius: var(--shy-accordion-radius, var(--shy-radius-lg));
+  border-end-end-radius: var(--shy-accordion-radius, var(--shy-radius-lg));
+  border-end-start-radius: var(--shy-accordion-radius, var(--shy-radius-lg));
+  background-color: var(--shy-accordion-bg, var(--shy-color-surface));
+  background-image: none;
+  overflow-x: hidden;
+  overflow-y: hidden;
 }

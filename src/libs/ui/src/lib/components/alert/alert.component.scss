@@ -13,12 +13,19 @@
   display: grid;
   grid-template-columns: auto 1fr auto auto;
   align-items: start;
-  gap: var(--shy-alert-gap, var(--shy-space-5));
+  row-gap: var(--shy-alert-gap, var(--shy-space-5));
+  column-gap: var(--shy-alert-gap, var(--shy-space-5));
   box-sizing: border-box;
   padding: var(--shy-alert-pad, var(--shy-space-6) var(--shy-space-7));
-  border: var(--shy-border-width) solid var(--shy-alert-border-color, var(--_text));
-  border-radius: var(--shy-alert-radius, var(--shy-radius-md));
-  background: var(--shy-alert-bg, var(--_soft));
+  border-width: var(--shy-border-width);
+  border-style: solid;
+  border-color: var(--shy-alert-border-color, var(--_text));
+  border-start-start-radius: var(--shy-alert-radius, var(--shy-radius-md));
+  border-start-end-radius: var(--shy-alert-radius, var(--shy-radius-md));
+  border-end-end-radius: var(--shy-alert-radius, var(--shy-radius-md));
+  border-end-start-radius: var(--shy-alert-radius, var(--shy-radius-md));
+  background-color: var(--shy-alert-bg, var(--_soft));
+  background-image: none;
   color: var(--shy-alert-fg, var(--_on-soft));
   font-size: var(--shy-text-md);
   line-height: var(--shy-leading-normal);
@@ -46,7 +53,8 @@
 }
 
 .close {
-  margin-block: calc(var(--shy-space-2) * -1);
+  margin-block-start: calc(var(--shy-space-2) * -1);
+  margin-block-end: calc(var(--shy-space-2) * -1);
   margin-inline-end: calc(var(--shy-space-3) * -1);
   color: inherit;
 }

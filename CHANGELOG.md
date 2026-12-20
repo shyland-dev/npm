@@ -3,6 +3,21 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 Pacotes: `@shyland-dev/ui` (este changelog) e `@shyland-dev/utils` (ver a seção `utils` abaixo). O passo a passo de migração, com busca e substituição, está em [docs/design-system/migration-0.0-to-1.0.md](docs/design-system/migration-0.0-to-1.0.md).
 
+## [Não publicado]
+
+Sem versão ainda: o bump e a publicação dependem do ok do dono.
+
+### Alterado
+
+- **CSS só com longhands.** Todo o SCSS e o CSS da lib e do showcase escrevem cada propriedade por extenso, com propriedades lógicas: 675 shorthands expandidos, incluindo os estilos inline do showcase. A conferência foi regra a regra no CSSOM do Chromium, antes e depois: nenhuma propriedade mudou de valor. A expansão mantém os resets que o shorthand fazia: `background` escreve `background-color` e `background-image`, e `animation`/`transition` escrevem todas as subpropriedades.
+- **Tokens de fundo de componente (`--shy-*-bg`) aceitam só cor**, como diz a camada de componente. Antes iam para `background` e um gradiente passava por acaso; agora vão para `background-color`.
+- **Mixin `transition()`** gera `transition-property`, `transition-duration` e `transition-timing-function` em listas, no lugar do shorthand. O `shy-menu-item` usa o mixin no lugar de `--shy-transition-colors`, com o mesmo valor.
+- **`check:ds`** aceita `0s` (reset das longhands) e `font-family: inherit` (longhand de `font: inherit`).
+
+### Mantido
+
+- `--shy-alert-pad`, `--shy-empty-state-pad`, `--shy-tooltip-padding` e `--shy-accordion-content-pad-y` seguem aceitando dois valores: são API pública, e uma custom property com dois valores não se divide em longhands sem quebrar quem já a usa.
+
 ## [1.6.0] - 2026-12-16
 
 Só adições retrocompatíveis (minor).
