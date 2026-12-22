@@ -106,3 +106,7 @@ TestBed.configureTestingModule({ providers: [provideShyLogger({ sink }), provide
 ## Repository
 
 [github.com/shyland-dev/npm](https://github.com/shyland-dev/npm)
+
+## Licença
+
+[MIT](https://github.com/shyland-dev/npm/blob/prod/LICENSE).

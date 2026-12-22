@@ -617,3 +617,7 @@ npm/
 ├── CLAUDE.md                       # Regras do repo e comando /build
 └── angular.json
 ```
+
+## Licença
+
+[MIT](LICENSE). Os ícones (Bootstrap Icons, MIT) e a fonte (JetBrains Mono, SIL OFL 1.1) mantêm as licenças próprias: ver [THIRD-PARTY-NOTICES.md](src/libs/ui/THIRD-PARTY-NOTICES.md).

@@ -7,6 +7,10 @@ Pacotes: `@shyland-dev/ui` (este changelog) e `@shyland-dev/utils` (ver a seçã
 
 Sem versão ainda: o bump e a publicação dependem do ok do dono.
 
+### Adicionado
+
+- **Licença MIT** nos dois pacotes (`ui` e `utils`): arquivo `LICENSE` e campo `license` no `package.json`. O `ui` também leva o `THIRD-PARTY-NOTICES.md`, com o aviso dos ícones (Bootstrap Icons, MIT) e da fonte (JetBrains Mono, SIL OFL 1.1).
+
 ### Alterado
 
 - **CSS só com longhands.** Todo o SCSS e o CSS da lib e do showcase escrevem cada propriedade por extenso, com propriedades lógicas: 675 shorthands expandidos, incluindo os estilos inline do showcase. A conferência foi regra a regra no CSSOM do Chromium, antes e depois: nenhuma propriedade mudou de valor. A expansão mantém os resets que o shorthand fazia: `background` escreve `background-color` e `background-image`, e `animation`/`transition` escrevem todas as subpropriedades.
