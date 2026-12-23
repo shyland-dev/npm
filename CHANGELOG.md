@@ -3,13 +3,17 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 Pacotes: `@shyland-dev/ui` (este changelog) e `@shyland-dev/utils` (ver a seção `utils` abaixo). O passo a passo de migração, com busca e substituição, está em [docs/design-system/migration-0.0-to-1.0.md](docs/design-system/migration-0.0-to-1.0.md).
 
-## [Não publicado]
-
-Sem versão ainda: o bump e a publicação dependem do ok do dono.
+## utils 0.1.2 - 2026-12-22
 
 ### Adicionado
 
-- **Licença MIT** nos dois pacotes (`ui` e `utils`): arquivo `LICENSE` e campo `license` no `package.json`. O `ui` também leva o `THIRD-PARTY-NOTICES.md`, com o aviso dos ícones (Bootstrap Icons, MIT) e da fonte (JetBrains Mono, SIL OFL 1.1).
+- **Licença MIT**: arquivo `LICENSE` e campo `license` no `package.json`. Sem mudança de código.
+
+## [1.6.1] - 2026-12-22
+
+### Adicionado
+
+- **Licença MIT**: arquivo `LICENSE` e campo `license` no `package.json`. O pacote também leva o `THIRD-PARTY-NOTICES.md`, com o aviso dos ícones (Bootstrap Icons, MIT) e da fonte (JetBrains Mono, SIL OFL 1.1).
 
 ### Alterado
 
