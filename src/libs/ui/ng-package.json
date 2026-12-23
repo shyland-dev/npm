@@ -4,6 +4,7 @@
     "entryFile": "src/public-api.ts"
   },
   "assets": [
+    "THIRD-PARTY-NOTICES.md",
     {
       "glob": "**/*.scss",
       "input": "src/lib/styles",

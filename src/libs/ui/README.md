@@ -1185,3 +1185,7 @@ export { ShyIcon, ICONS, iconHouse, iconHouseFill /* ...one export per icon */ }
 ## Repository
 
 [github.com/shyland-dev/npm](https://github.com/shyland-dev/npm)
+
+## License
+
+[MIT](https://github.com/shyland-dev/npm/blob/prod/LICENSE). Bundled icons (Bootstrap Icons, MIT) and font (JetBrains Mono, SIL OFL 1.1) keep their own licenses: see `THIRD-PARTY-NOTICES.md` in the package.
