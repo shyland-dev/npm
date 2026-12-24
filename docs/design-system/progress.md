@@ -9,10 +9,10 @@ Arquivo de estado lido pelo comando `/build` (ver CLAUDE.md). Atualizado a cada 
 - Estado do `/build`: `concluido`. Não há fase nem sessão aberta. Um `/build` sem pedido novo só mostra este estado e pergunta o próximo passo. Uma fase nova precisa de plano aprovado pelo dono.
 - Versões publicadas (referência: `CHANGELOG.md` e `npm view`):
 
-| Pacote               | Versão | Data       | O que trouxe                  |
-| -------------------- | ------ | ---------- | ----------------------------- |
-| `@shyland-dev/ui`    | 1.6.0  | 2026-12-16 | `shy-scrollbar`               |
-| `@shyland-dev/utils` | 0.1.1  | 2026-12-12 | Peers aceitam Angular 21 e 22 |
+| Pacote               | Versão | Data       | O que trouxe                                                 |
+| -------------------- | ------ | ---------- | ------------------------------------------------------------ |
+| `@shyland-dev/ui`    | 1.8.0  | 2026-12-24 | `shy-virtual-list`, `shy-splitter` e `CommandPaletteService` |
+| `@shyland-dev/utils` | 0.1.2  | 2026-12-22 | Licença MIT                                                  |
 
 - O workspace ainda compila com Angular 21 (modo parcial). Passar a compilar com 22 exige peer `^22`, portanto major.
 
@@ -31,6 +31,9 @@ Arquivo de estado lido pelo comando `/build` (ver CLAUDE.md). Atualizado a cada 
 | #13     | —                                | Testes passam no Node 25+ (Storage do happy-dom no `test-setup.ts` de ui e utils); este arquivo atualizado                                                                     |
 | #14     | ui 1.5.0                         | `shy-segmented` (seletor segmentado); `shyTooltip` abre com foco num filho                                                                                                     |
 | #15     | ui 1.6.0                         | `shy-scrollbar` (barra de rolagem da página por cima do conteúdo)                                                                                                              |
+| #17     | ui 1.6.1, utils 0.1.2            | Licença MIT; CSS só com longhands                                                                                                                                              |
+| #18     | ui 1.7.0                         | `closeLabel` no `shy-app-shell`                                                                                                                                                |
+| #19     | ui 1.8.0                         | `shy-virtual-list`, `shy-splitter` e `CommandPaletteService`                                                                                                                   |
 
 ## Pendências conhecidas
 

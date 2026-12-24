@@ -1,0 +1,3 @@
+<div class="pane" [id]="paneId" [hidden]="only() === 'end'"><ng-content select="[slot=start]" /></div>
+<div #separator class="separator" role="separator" tabindex="0" [hidden]="only() !== undefined" [attr.aria-label]="label()" [attr.aria-controls]="paneId" [attr.aria-orientation]="orientation() === 'horizontal' ? 'vertical' : 'horizontal'" [attr.aria-valuenow]="rounded()" [attr.aria-valuemin]="min()" [attr.aria-valuemax]="max()" (pointerdown)="onDown($event)" (pointermove)="onMove($event)" (pointerup)="onUp()" (pointercancel)="onUp()" (dblclick)="reset()" (keydown)="onKeydown($event)"></div>
+<div class="pane" [hidden]="only() === 'start'"><ng-content select="[slot=end]" /></div>

@@ -179,6 +179,54 @@ Boolean controls over a native `<input type="checkbox">` (the switch adds `role=
 
 The error of a `shy-form-field` shows after the focus leaves the group or the form is submitted.
 
+### `<shy-virtual-list>`, `ng-template[shyVirtualItem]`
+
+Long list that keeps only the visible rows in the DOM. Every row has the same height (`itemSize`, in responsive units) and the element itself is the scroll area, so give it a limited height.
+
+```html
+<shy-virtual-list label="Messages" [items]="messages()" [itemSize]="36" [itemKey]="keyOf" [isSelected]="isSelected" (activated)="open($event.item)" (toggled)="toggle($event.item)" (endReached)="loadMore()">
+    <ng-template [shyVirtualItem]="messages()" let-message let-active="active"> <button [tabindex]="active ? 0 : -1" (click)="star(message)">★</button> {{ message.subject }} </ng-template>
+    <shy-spinner slot="footer" />
+</shy-virtual-list>
+```
+
+- It is a one-column `grid`: Tab enters the active row; ↑/↓, Page Up/Down, Home and End move; Enter or click emits `activated`; Space emits `toggled`. The event carries the modifiers (Ctrl, Shift).
+- Controls inside a row keep their own keys and clicks. Use `active` to leave the controls of the other rows out of the Tab order.
+- When items enter or leave, the active row, the focus and the scroll position follow the same items (`itemKey`).
+- `endReached` fires near the end, once per last item. `total` is the full count when not everything is loaded (`-1` if unknown).
+- `scrollToIndex(index)` and `focusIndex(index)` are public. Call `scrollToIndex(0)` when the list is replaced by another one.
+- Browsers limit the height of an element: up to about 100,000 rows is safe.
+
+### `<shy-splitter>`
+
+Two panes and a divider the user can drag (APG window splitter). Nest them for three columns. It fills the parent, and each pane scrolls on its own.
+
+```html
+<shy-splitter label="List width" [(size)]="width" [min]="25" [max]="60" [only]="isNarrow() ? pane() : undefined" (resized)="save($event)">
+    <section slot="start">…</section>
+    <section slot="end">…</section>
+</shy-splitter>
+```
+
+- `size` is the first pane's share, in %. Arrows move by `step`, Home and End go to the limits, Enter or double click restores the initial size.
+- `resized` fires when a drag or a key ends: the moment to save it.
+- `only="start" | "end"` shows a single pane without destroying the other. Use it on narrow screens.
+
+### `CommandPaletteService`
+
+Command palette in a modal dialog: a field that finds actions by name, ignoring accents, case and word order.
+
+```ts
+const stop = inject(CommandPaletteService).listen(() => ({
+    label: 'Commands',
+    commands: [{ id: 'archive', label: 'Archive', group: 'Message', icon: 'archive', shortcut: ['E'], keywords: ['done'], run: () => this.archive() }],
+}));
+```
+
+- `listen()` opens and closes it with Ctrl+K (⌘K on a Mac) and returns the function that stops listening. `open(options)` opens it directly and resolves with the chosen command.
+- `run` is called after the palette closes and gives the focus back. `shortcut` is only shown: the app registers it.
+- `label`, `placeholder` and `emptyText` are in English by default; pass your own to translate.
+
 ### `<shy-scrollbar>`
 
 Page scrollbar drawn over the content, so the native bar no longer reserves an empty strip beside the header and the footer. Use it once, at the root of the app. Scrolling stays native (wheel, touch, keyboard, assistive technology); the bar shows the position, can be dragged, and a click on the track moves one screen. It is decorative (`aria-hidden`) and shows up only with a mouse or touchpad: on touch screens and with forced colors, the native scrollbar stays.
@@ -923,6 +971,18 @@ New foundation tokens: `--shy-color-track` (both themes), `--shy-opacity-track`,
 
 The touch target is at least `--shy-size-control-sm` tall (it grows with a coarse pointer), even with a smaller mark.
 
+### Virtual List, Splitter and Command Palette Tokens
+
+| Token                                            | Default                                   | Description                          |
+| ------------------------------------------------ | ----------------------------------------- | ------------------------------------ |
+| `--shy-virtual-list-divider`, `-hover-bg`        | `border`, `surface-raised`                | Row divider and hover                |
+| `--shy-virtual-list-selected-bg`, `-selected-fg` | `primary-soft`, `on-primary-soft`         | Selected row                         |
+| `--shy-splitter-line`, `-line-active`            | `border-strong`, `primary-text`           | Divider, at rest and in use          |
+| `--shy-splitter-hit-size`                        | 6 units (12 on touch)                     | Drag area                            |
+| `--shy-command-palette-width`, `-height`         | 240 and 180 units                         | Size, limited to the viewport        |
+| `--shy-command-palette-bg`, `-radius`, `-shadow` | `surface-raised`, `radius-xl`, `shadow-4` | Surface (set them on `:root`)        |
+| `--shy-command-palette-active-bg`, `-active-fg`  | `primary-soft`, `on-primary-soft`         | Active command (set them on `:root`) |
+
 ### Scrollbar Tokens
 
 | Token                                             | Default                     | Use                         |
@@ -1109,6 +1169,13 @@ export { RadioGroupComponent } from './lib/components/radio/radio-group.componen
 export { RadioComponent } from './lib/components/radio/radio.component';
 export { SHY_RADIO_GROUP, ShyRadioGroupContext } from './lib/components/radio/radio.token';
 export { ScrollbarComponent } from './lib/components/scrollbar/scrollbar.component';
+export { SplitterComponent } from './lib/components/splitter/splitter.component';
+export { VirtualItemDirective } from './lib/components/virtual-list/virtual-item.directive';
+export { VirtualListComponent } from './lib/components/virtual-list/virtual-list.component';
+export { CommandPaletteService } from './lib/services/command-palette/command-palette.service';
+export { ShyCommand, ShyCommandPaletteOptions } from './lib/interfaces/command-palette/command-palette.interface';
+export { ShyVirtualItemContext, ShyVirtualListEvent } from './lib/interfaces/virtual-list/virtual-list.interface';
+export { ShySplitterOrientation, ShySplitterPane } from './lib/types/splitter/splitter.type';
 export { SegmentedComponent } from './lib/components/segmented/segmented.component';
 export { SegmentedItemComponent } from './lib/components/segmented/segmented-item.component';
 export { SelectComponent } from './lib/components/select/select.component';

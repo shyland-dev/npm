@@ -11,7 +11,7 @@ const INTERNAL = join(__dirname, '../src/libs/ui/src/lib/components/icon/interna
 
 // Ícones usados pelos próprios componentes (e o fallback): sempre registrados, sem precisar de provideShyIcons.
 // Ao usar um ícone novo dentro de um componente da lib, acrescente o nome aqui.
-const INTERNAL_NAMES = ['arrow-down-short', 'arrow-down-up', 'arrow-up-short', 'check', 'check-circle', 'check-lg', 'chevron-down', 'chevron-left', 'chevron-right', 'exclamation-circle', 'exclamation-lg', 'exclamation-triangle', 'info-circle', 'list', 'person-fill', 'question-circle', 'upload', 'x', 'x-lg'];
+const INTERNAL_NAMES = ['arrow-down-short', 'arrow-down-up', 'arrow-up-short', 'check', 'check-circle', 'check-lg', 'chevron-down', 'chevron-left', 'chevron-right', 'exclamation-circle', 'exclamation-lg', 'exclamation-triangle', 'info-circle', 'list', 'person-fill', 'question-circle', 'search', 'upload', 'x', 'x-lg'];
 
 const HEADER = `// Arquivo gerado automaticamente por scripts/generate-icons.mjs
 // Para adicionar/editar ícones, modifique os arquivos em src/libs/ui/src/assets/svg/

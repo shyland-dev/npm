@@ -1,0 +1,57 @@
+@use '../../styles' as *;
+
+// Tokens do componente: --shy-virtual-list-divider, -hover-bg, -selected-bg, -selected-fg
+:host {
+  display: block;
+  min-block-size: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  // Quem mantém a posição quando a lista muda é o componente.
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+}
+
+.canvas {
+  position: relative;
+}
+
+.row {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  box-sizing: border-box;
+  border-block-end-width: var(--shy-border-width);
+  border-block-end-style: solid;
+  border-block-end-color: var(--shy-virtual-list-divider, var(--shy-color-border));
+  cursor: pointer;
+  @include transition(background-color);
+
+  @include shy-state(hover) {
+    background-color: var(--shy-virtual-list-hover-bg, var(--shy-color-surface-raised));
+  }
+
+  // Para dentro: a borda da área rolável cortaria um anel externo.
+  @include shy-state(focus) {
+    @include focus-ring(calc(var(--shy-focus-ring-width) * -1));
+  }
+
+  &[aria-selected='true'] {
+    background-color: var(--shy-virtual-list-selected-bg, var(--shy-color-primary-soft));
+    color: var(--shy-virtual-list-selected-fg, var(--shy-color-on-primary-soft));
+  }
+}
+
+.cell {
+  box-sizing: border-box;
+  block-size: 100%;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+@media (forced-colors: active) {
+  .row[aria-selected='true'] {
+    background-color: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}

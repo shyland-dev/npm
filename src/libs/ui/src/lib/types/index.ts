@@ -18,3 +18,4 @@ export * from './avatar/avatar.type';
 export * from './table/table.type';
 export * from './stepper/stepper.type';
 export * from './app-shell/app-shell.type';
+export * from './splitter/splitter.type';
