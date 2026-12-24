@@ -3,11 +3,9 @@ import { ShyOverlayContext } from '../../interfaces/overlay/overlay.interface';
 import { ShySelectOption } from '../../interfaces/select/select.interface';
 import { ShyOverlayRef } from '../../overlay/overlay-ref';
 import { OverlayService } from '../../overlay/overlay.service';
+import { fold } from '../../utils/fold';
 import { IconComponent } from '../icon/icon.component';
 import { ControlBase } from '../toggle/control-base';
-
-/** Texto sem acento nem caixa, para o filtro padrão. */
-const fold = (text: string): string => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 /**
  * Campo de texto com lista de sugestões (APG "combobox with list autocomplete"): o foco fica no `<input role="combobox">` e a opção

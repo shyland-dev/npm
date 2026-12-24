@@ -1,0 +1,8 @@
+<div #canvas class="canvas" role="grid" [attr.aria-label]="label()" [attr.aria-rowcount]="total() ?? items().length" [attr.aria-multiselectable]="isSelected() ? 'true' : null" [style.block-size]="canvasSize()">
+  @for (row of rows(); track row.key) {
+    <div class="row" role="row" [attr.data-index]="row.index" [attr.aria-rowindex]="row.index + 1" [attr.aria-selected]="row.selected" [attr.data-active]="row.active ? '' : null" [tabindex]="row.active ? 0 : -1" [style.block-size]="rowSize()" [style.inset-block-start]="row.offset" (click)="onClick($event, row.index)" (focusin)="activeIndex.set(row.index)" (keydown)="onKeydown($event, row.index)">
+      <div class="cell" role="gridcell"><ng-container [ngTemplateOutlet]="itemTemplate().template" [ngTemplateOutletContext]="{ $implicit: row.item, index: row.index, active: row.active }" /></div>
+    </div>
+  }
+</div>
+<ng-content select="[slot=footer]" />

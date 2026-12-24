@@ -3,6 +3,16 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 Pacotes: `@shyland-dev/ui` (este changelog) e `@shyland-dev/utils` (ver a seção `utils` abaixo). O passo a passo de migração, com busca e substituição, está em [docs/design-system/migration-0.0-to-1.0.md](docs/design-system/migration-0.0-to-1.0.md).
 
+## [1.8.0] - 2026-12-24
+
+Só adições retrocompatíveis (minor).
+
+### Adicionado
+
+- **`<shy-virtual-list>`** e `ng-template[shyVirtualItem]`: lista longa que só mantém no DOM as linhas visíveis, todas com a mesma altura. É um `grid` com teclado completo. A linha ativa, o foco e a rolagem seguem os mesmos itens quando a lista muda. `endReached` serve para carregar mais.
+- **`<shy-splitter>`**: dois painéis com uma divisória ajustável por mouse, toque e teclado (APG "window splitter"), na horizontal ou na vertical. `only` mostra um painel só, sem recriar o outro.
+- **`CommandPaletteService`**: paleta de comandos em diálogo modal, com busca sem acento, grupos, ícones e atalhos. `listen()` abre com Ctrl+K ou ⌘K.
+
 ## [1.7.0] - 2026-12-24
 
 Só adição retrocompatível (minor).

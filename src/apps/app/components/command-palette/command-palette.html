@@ -1,0 +1,12 @@
+<div class="page">
+  <h1 class="page-title">Command palette</h1>
+  <p class="page-lead"><code>CommandPaletteService</code> finds actions by name, ignoring accents, case and word order. On this page, Ctrl+K (⌘K on a Mac) opens and closes it.</p>
+
+  <section class="section">
+    <h2>Open</h2>
+    <div class="card shy-cluster">
+      <button shyButton type="button" (click)="palette.open(options())">Open palette</button>
+      <span class="token-name">last command: {{ last() }}</span>
+    </div>
+  </section>
+</div>

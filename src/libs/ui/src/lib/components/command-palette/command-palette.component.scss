@@ -1,0 +1,199 @@
+@use '../../styles' as *;
+
+// Tokens do componente (em :root, porque a paleta mora no contêiner de overlays):
+//   --shy-command-palette-width, -height, -radius, -bg, -shadow, -active-bg, -active-fg
+:host {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: min(var(--shy-command-palette-width, #{ru(240)}), calc(var(--shy-dynamic-width) - var(--shy-space-8)));
+  // Altura fixa: a paleta não pula enquanto a pessoa digita.
+  block-size: min(var(--shy-command-palette-height, #{ru(180)}), calc(var(--shy-dynamic-height) - var(--shy-space-8)));
+  overflow-x: hidden;
+  overflow-y: hidden;
+  border-width: var(--shy-border-width);
+  border-style: solid;
+  border-color: var(--shy-color-border-strong);
+  border-start-start-radius: var(--shy-command-palette-radius, var(--shy-radius-xl));
+  border-start-end-radius: var(--shy-command-palette-radius, var(--shy-radius-xl));
+  border-end-end-radius: var(--shy-command-palette-radius, var(--shy-radius-xl));
+  border-end-start-radius: var(--shy-command-palette-radius, var(--shy-radius-xl));
+  background-color: var(--shy-command-palette-bg, var(--shy-color-surface-raised));
+  box-shadow: var(--shy-command-palette-shadow, var(--shy-shadow-4));
+  color: var(--shy-color-text);
+  font-size: var(--shy-text-md);
+  line-height: var(--shy-leading-normal);
+}
+
+.field {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  column-gap: var(--shy-space-4);
+  padding-inline-start: var(--shy-space-6);
+  padding-inline-end: var(--shy-space-6);
+  border-block-end-width: var(--shy-border-width);
+  border-block-end-style: solid;
+  border-block-end-color: var(--shy-color-border);
+}
+
+// O campo não tem borda própria: a linha de baixo mostra o foco.
+.field:focus-within {
+  border-block-end-color: var(--shy-color-focus);
+}
+
+.field-icon,
+.option-icon {
+  flex-shrink: 0;
+  color: var(--shy-color-text-muted);
+}
+
+.input {
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0%;
+  min-inline-size: 0;
+  min-block-size: var(--shy-size-touch-target);
+  padding-block-start: 0;
+  padding-block-end: 0;
+  padding-inline-start: 0;
+  padding-inline-end: 0;
+  border-width: 0;
+  border-style: none;
+  border-color: currentcolor;
+  background-color: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--shy-text-lg);
+  line-height: inherit;
+  outline-width: 0;
+  outline-style: none;
+
+  &::placeholder {
+    color: var(--shy-color-text-subtle);
+    opacity: 1;
+  }
+}
+
+.list {
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: auto;
+  min-block-size: 0;
+  padding-block-start: var(--shy-space-3);
+  padding-block-end: var(--shy-space-3);
+  padding-inline-start: var(--shy-space-3);
+  padding-inline-end: var(--shy-space-3);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.list:not(:has(.option)) {
+  display: none;
+}
+
+.heading {
+  padding-block-start: var(--shy-space-3);
+  padding-block-end: var(--shy-space-2);
+  padding-inline-start: var(--shy-space-4);
+  padding-inline-end: var(--shy-space-4);
+  color: var(--shy-color-text-muted);
+  font-size: var(--shy-text-sm);
+  font-weight: var(--shy-weight-medium);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  column-gap: var(--shy-space-4);
+  box-sizing: border-box;
+  min-block-size: var(--shy-size-control-lg);
+  padding-block-start: var(--shy-space-2);
+  padding-block-end: var(--shy-space-2);
+  padding-inline-start: var(--shy-space-4);
+  padding-inline-end: var(--shy-space-4);
+  border-start-start-radius: var(--shy-radius-md);
+  border-start-end-radius: var(--shy-radius-md);
+  border-end-end-radius: var(--shy-radius-md);
+  border-end-start-radius: var(--shy-radius-md);
+  cursor: pointer;
+
+  @media (pointer: coarse) {
+    min-block-size: var(--shy-size-touch-target);
+  }
+
+  // O foco real fica no campo; o contorno marca o comando ativo sem depender só do fundo.
+  &[aria-selected='true'] {
+    background-color: var(--shy-command-palette-active-bg, var(--shy-color-primary-soft));
+    color: var(--shy-command-palette-active-fg, var(--shy-color-on-primary-soft));
+    outline-width: var(--shy-focus-ring-width);
+    outline-style: solid;
+    outline-color: var(--shy-color-focus);
+    outline-offset: calc(var(--shy-focus-ring-width) * -1);
+  }
+
+  &[aria-selected='true'] .option-icon {
+    color: inherit;
+  }
+
+  &[aria-disabled='true'] {
+    opacity: var(--shy-opacity-disabled);
+    cursor: not-allowed;
+  }
+}
+
+.option-label {
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0%;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.keys {
+  display: flex;
+  flex-shrink: 0;
+  column-gap: var(--shy-space-2);
+}
+
+.key {
+  padding-inline-start: var(--shy-space-3);
+  padding-inline-end: var(--shy-space-3);
+  border-width: var(--shy-border-width);
+  border-style: solid;
+  border-color: var(--shy-color-border-strong);
+  border-start-start-radius: var(--shy-radius-sm);
+  border-start-end-radius: var(--shy-radius-sm);
+  border-end-end-radius: var(--shy-radius-sm);
+  border-end-start-radius: var(--shy-radius-sm);
+  font-family: inherit;
+  font-size: var(--shy-text-sm);
+}
+
+.empty {
+  margin-block-start: 0;
+  margin-block-end: 0;
+  margin-inline-start: 0;
+  margin-inline-end: 0;
+  padding-block-start: var(--shy-space-6);
+  padding-block-end: var(--shy-space-6);
+  padding-inline-start: var(--shy-space-6);
+  padding-inline-end: var(--shy-space-6);
+  color: var(--shy-color-text-muted);
+}
+
+.empty:empty {
+  padding-block-start: 0;
+  padding-block-end: 0;
+}
+
+@media (forced-colors: active) {
+  :host {
+    border-color: CanvasText;
+  }
+
+  .option[aria-selected='true'] {
+    outline-color: Highlight;
+  }
+}

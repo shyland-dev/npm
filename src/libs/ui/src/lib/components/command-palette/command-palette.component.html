@@ -1,0 +1,31 @@
+<div class="field">
+  <shy-icon class="field-icon" name="search" />
+  <input class="input" type="text" role="combobox" autocomplete="off" autocapitalize="off" spellcheck="false" aria-autocomplete="list" aria-expanded="true" autofocus [attr.aria-controls]="listId" [attr.aria-activedescendant]="visible().length ? optionId(active()) : null" [attr.aria-label]="data.label ?? 'Commands'" [placeholder]="data.placeholder ?? 'Search commands'" [value]="query()" (input)="onInput($any($event.target).value)" (keydown)="onKeydown($event)" />
+</div>
+<!-- O foco fica no campo: o mousedown não pode tirá-lo dele. -->
+<div class="list" role="listbox" [id]="listId" [attr.aria-label]="data.label ?? 'Commands'" (mousedown)="$event.preventDefault()">
+  @for (group of groups(); track group.name) {
+    <div class="group" role="group" [attr.aria-labelledby]="group.name ? listId + '-group-' + $index : null">
+      @if (group.name) {
+        <div class="heading" [id]="listId + '-group-' + $index" role="presentation">{{ group.name }}</div>
+      }
+      @for (option of group.options; track option.command.id) {
+        <div class="option" role="option" [id]="optionId(option.index)" [attr.aria-selected]="option.index === active()" [attr.aria-disabled]="option.command.disabled ? 'true' : null" (click)="choose(option.index)" (mousemove)="hover(option.index)">
+          @if (option.command.icon; as icon) {
+            <shy-icon class="option-icon" [name]="icon" />
+          }
+          <span class="option-label">{{ option.command.label }}</span>
+          @if (option.command.shortcut; as keys) {
+            <span class="keys">
+              @for (key of keys; track $index) {
+                <kbd class="key">{{ key }}</kbd>
+              }
+            </span>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>
+<!-- Sempre no DOM: uma região criada já com texto não é anunciada. -->
+<p class="empty" role="status">{{ visible().length ? '' : (data.emptyText ?? 'No results') }}</p>

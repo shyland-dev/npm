@@ -75,3 +75,6 @@ export * from './stepper/stepper.component';
 export * from './stepper/stepper.token';
 export * from './app-shell/app-shell.component';
 export * from './scrollbar/scrollbar.component';
+export * from './splitter/splitter.component';
+export * from './virtual-list/virtual-item.directive';
+export * from './virtual-list/virtual-list.component';

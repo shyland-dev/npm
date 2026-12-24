@@ -1,0 +1,124 @@
+@use '../../styles' as *;
+
+// Tokens do componente: --shy-splitter-line, -line-active, -hit-size
+:host {
+  --_hit: #{ru(6)};
+  --_track: minmax(0, calc(var(--_size) * 1%)) auto minmax(0, 1fr);
+
+  display: grid;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 0;
+  grid-template-columns: var(--_track);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+:host([data-orientation='vertical']) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--_track);
+}
+
+:host([data-only]) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+// O texto não deve ser selecionado enquanto a divisória é arrastada.
+:host([data-dragging]) {
+  user-select: none;
+}
+
+.pane {
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.pane[hidden],
+.separator[hidden] {
+  display: none;
+}
+
+.separator {
+  position: relative;
+  z-index: 1;
+  inline-size: var(--shy-border-width);
+  background-color: var(--shy-splitter-line, var(--shy-color-border-strong));
+  cursor: col-resize;
+  touch-action: none;
+  @include transition(background-color);
+
+  // Área de clique maior que a linha.
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-block-end: 0;
+    inset-inline-start: calc(var(--shy-splitter-hit-size, var(--_hit)) / -2);
+    inline-size: var(--shy-splitter-hit-size, var(--_hit));
+  }
+
+  // Marca que dá para arrastar.
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: ru(2);
+    block-size: ru(16);
+    border-start-start-radius: var(--shy-radius-full);
+    border-start-end-radius: var(--shy-radius-full);
+    border-end-end-radius: var(--shy-radius-full);
+    border-end-start-radius: var(--shy-radius-full);
+    background-color: inherit;
+    translate: -50% -50%;
+  }
+
+  @include shy-state(hover) {
+    background-color: var(--shy-splitter-line-active, var(--shy-color-primary-text));
+  }
+
+  @include shy-state(focus) {
+    background-color: var(--shy-splitter-line-active, var(--shy-color-primary-text));
+    @include focus-ring;
+  }
+}
+
+:host([data-dragging]) .separator {
+  background-color: var(--shy-splitter-line-active, var(--shy-color-primary-text));
+}
+
+:host([data-orientation='vertical']) .separator {
+  inline-size: auto;
+  block-size: var(--shy-border-width);
+  cursor: row-resize;
+
+  &::before {
+    inset-block-start: calc(var(--shy-splitter-hit-size, var(--_hit)) / -2);
+    inset-block-end: auto;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    block-size: var(--shy-splitter-hit-size, var(--_hit));
+  }
+
+  &::after {
+    inline-size: ru(16);
+    block-size: ru(2);
+  }
+}
+
+@media (pointer: coarse) {
+  :host {
+    --_hit: #{ru(12)};
+  }
+}
+
+@media (forced-colors: active) {
+  .separator {
+    background-color: CanvasText;
+    forced-color-adjust: none;
+  }
+}
