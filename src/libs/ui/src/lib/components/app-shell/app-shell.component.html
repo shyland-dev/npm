@@ -17,7 +17,7 @@
 
 <ng-template #sidebarTpl><ng-content select="[slot=sidebar]" /></ng-template>
 <ng-template #drawerTpl let-ref="overlayRef">
-  <shy-drawer [heading]="sidebarLabel()" (dismissed)="ref.close()">
+  <shy-drawer [heading]="sidebarLabel()" [closeLabel]="closeLabel()" (dismissed)="ref.close()">
     <nav [attr.aria-label]="sidebarLabel()" (click)="onSidebarClick($event)"><ng-container [ngTemplateOutlet]="sidebarTpl" /></nav>
   </shy-drawer>
 </ng-template>

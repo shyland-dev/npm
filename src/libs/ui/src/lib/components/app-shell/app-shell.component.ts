@@ -41,6 +41,8 @@ export class AppShellComponent {
   readonly sidebarLabel = input('Navigation');
   readonly menuLabel = input('Open navigation');
   readonly skipLabel = input('Skip to content');
+  /** Nome acessível do botão que fecha o Drawer da sidebar. */
+  readonly closeLabel = input('Close');
 
   protected readonly mainId = `shy-app-shell-main-${nextId++}`;
   private readonly measured = signal(false);

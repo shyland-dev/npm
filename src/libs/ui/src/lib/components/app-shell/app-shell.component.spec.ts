@@ -6,7 +6,7 @@ import { AppShellComponent } from './app-shell.component';
 @Component({
   imports: [AppShellComponent],
   template: `
-    <shy-app-shell [sidebarMode]="mode()" sidebarLabel="Menu">
+    <shy-app-shell [sidebarMode]="mode()" sidebarLabel="Menu" [closeLabel]="closeLabel()">
       <div slot="header" id="head">Logo</div>
       <ul slot="sidebar" id="side">
         <li><a id="link" href="/a">A</a></li>
@@ -17,6 +17,7 @@ import { AppShellComponent } from './app-shell.component';
   `,
 })
 class Host {
+  readonly closeLabel = signal('Close');
   readonly mode = signal<ShyAppShellSidebarMode>('inline');
 }
 
@@ -84,6 +85,18 @@ describe('AppShellComponent', () => {
     const pane = document.querySelector('dialog.shy-drawer-pane--start');
     expect(pane?.querySelector('nav[aria-label="Menu"] #side')).not.toBeNull();
     expect(pane?.querySelectorAll('#side').length).toBe(1);
+  });
+
+  it('closeLabel dá nome ao botão que fecha o Drawer, e o padrão continua "Close"', async () => {
+    const { fixture, root } = setup('drawer');
+    root.querySelector<HTMLButtonElement>('.menu')!.click();
+    await flush(fixture);
+    const closeButton = () => document.querySelector('dialog.shy-drawer-pane--start button[aria-label]');
+    expect(closeButton()?.getAttribute('aria-label')).toBe('Close');
+
+    fixture.componentInstance.closeLabel.set('Fechar menu');
+    await flush(fixture);
+    expect(closeButton()?.getAttribute('aria-label')).toBe('Fechar menu');
   });
 
   it('clicar num link dentro do Drawer fecha o painel', async () => {

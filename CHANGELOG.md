@@ -3,6 +3,14 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 Pacotes: `@shyland-dev/ui` (este changelog) e `@shyland-dev/utils` (ver a seção `utils` abaixo). O passo a passo de migração, com busca e substituição, está em [docs/design-system/migration-0.0-to-1.0.md](docs/design-system/migration-0.0-to-1.0.md).
 
+## [1.7.0] - 2026-12-24
+
+Só adição retrocompatível (minor).
+
+### Adicionado
+
+- **`<shy-app-shell>`**: input `closeLabel`, com o nome acessível do botão que fecha o Drawer da sidebar. Antes era sempre "Close", sem como traduzir. O padrão não muda.
+
 ## utils 0.1.2 - 2026-12-22
 
 ### Adicionado
