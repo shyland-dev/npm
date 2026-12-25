@@ -3,6 +3,15 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 Pacotes: `@shyland-dev/ui` (este changelog) e `@shyland-dev/utils` (ver a seção `utils` abaixo). O passo a passo de migração, com busca e substituição, está em [docs/design-system/migration-0.0-to-1.0.md](docs/design-system/migration-0.0-to-1.0.md).
 
+## [1.9.0] - 2026-12-24
+
+Só adições retrocompatíveis (minor).
+
+### Adicionado
+
+- **`<shy-chip-input>`**: campo com vários itens em chips, como os destinatários de um e-mail. Aceita digitar, colar uma lista e escolher sugestões. `parse` valida cada item, e o inválido fica à vista para corrigir. Teclado completo nos chips e avisos para leitor de tela. Tipos `ShyChip` e `ShyChipSuggestion`.
+- **`<shy-date-time-picker>`**: calendário de um mês com campo de hora nativo (APG "date grid"), com `min`, `max`, `locale`, `firstDay` e `dateOnly`.
+
 ## [1.8.0] - 2026-12-24
 
 Só adições retrocompatíveis (minor).

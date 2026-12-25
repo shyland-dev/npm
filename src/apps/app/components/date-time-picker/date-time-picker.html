@@ -1,0 +1,28 @@
+<div class="page">
+  <h1 class="page-title">Date time picker</h1>
+  <p class="page-lead">One-month calendar (APG date grid) with a native time field. Place it on the page, in a dialog or in a popover. Arrows move by day and week, <kbd>Home</kbd>/<kbd>End</kbd> in the week, <kbd>Page Up</kbd>/<kbd>Page Down</kbd> by month (with <kbd>Shift</kbd>, by year), <kbd>Enter</kbd> chooses.</p>
+
+  <section class="section">
+    <h2>From now to two months ahead</h2>
+    <div class="card">
+      <shy-form-field label="Send at" hint="Past days are blocked; choosing today moves the time forward.">
+        <shy-date-time-picker [(value)]="sendAt" [min]="now" [max]="limit" />
+      </shy-form-field>
+      <p class="token-name">value: {{ (sendAt() | date: 'medium') ?? 'null' }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Date only, in Portuguese, week starting on Monday</h2>
+    <div class="card">
+      <shy-date-time-picker label="Data" locale="pt-BR" [firstDay]="1" previousLabel="Mês anterior" nextLabel="Próximo mês" dateOnly [(value)]="date" />
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Disabled</h2>
+    <div class="card">
+      <shy-date-time-picker label="Disabled" [value]="date()" disabled />
+    </div>
+  </section>
+</div>

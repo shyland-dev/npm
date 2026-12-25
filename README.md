@@ -45,36 +45,38 @@ Para avançar com o Claude (CLI ou thread do projeto), mande só `/build`: ele l
 
 ## Componentes (`@shyland-dev/ui`)
 
-| Componente          | Selector                                          | Descrição                                                                                                          |
-| ------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| **Button**          | `button[shyButton]`, `a[shyButton]`               | Botão de ação: `variant`, `intent`, `size`, `loading` (`aria-busy`, foco mantido), `block`                         |
-| **IconButton**      | `button[shyIconButton]`                           | Botão só com ícone; `label` obrigatório vira `aria-label`                                                          |
-| **Spinner**         | `shy-spinner`                                     | 8 variantes, `size` xs a lg, `label` opcional (`role="status"`), cor por `currentColor`                            |
-| **Skeleton**        | `shy-skeleton`                                    | Placeholder `text`/`circle`/`rect`, `lines`, `shimmer`/`still`; decorativo (`aria-hidden`)                         |
-| **Progress**        | `shy-progress`, `shy-progress-circular`           | `role="progressbar"`, `value`/`max`, indeterminado sem `value`                                                     |
-| **Badge**           | `shy-badge`                                       | Etiqueta `soft`/`solid`/`outline`, `count`, `dot`, `removable`; o texto diz o estado                               |
-| **Dialog**          | `shy-dialog` + `DialogService`                    | Modal nativo (`<dialog>`): `open()`, `confirm()`, `alert()`; título liga `aria-labelledby`; tamanhos `sm` a `full` |
-| **Drawer**          | `shy-drawer` + `DrawerService`                    | Painel lateral modal (`start`/`end`/`top`/`bottom`); clique no fundo fecha; `dragToClose` e `showHandle` (1.3.0)   |
-| **Divider**         | `shy-divider`                                     | `role="separator"`, horizontal ou vertical, texto opcional                                                         |
-| **Card**            | `shy-card`, `a[shyCard]`, `button[shyCard]`       | Slots header/body/footer, `elevation` 0 a 3; interativo pelo elemento nativo                                       |
-| **Alert**           | `shy-alert`                                       | Ícone por intenção + título; `role="status"` (ou `alert` com `urgent` em warning/danger), `dismissible`            |
-| **Checkbox**        | `shy-checkbox`                                    | Sobre o checkbox nativo: `[(checked)]`, `indeterminate`, CVA, `invalid` do `NgControl`                             |
-| **Radio**           | `shy-radio-group`, `shy-radio`                    | `role="radiogroup"` com radios nativos (setas e roving tabindex do navegador), CVA                                 |
-| **Splitter**        | `shy-splitter`                                    | Dois painéis com divisória ajustável por mouse, toque e teclado; `only` mostra um só                               |
-| **Virtual list**    | `shy-virtual-list`, `ng-template[shyVirtualItem]` | Lista longa que só mantém no DOM as linhas visíveis; `grid` com teclado, seleção e carregar mais                   |
-| **Command palette** | `CommandPaletteService`                           | Paleta de comandos (Ctrl+K) com busca, grupos e atalhos                                                            |
-| **Scrollbar**       | `shy-scrollbar`                                   | Barra de rolagem da página por cima do conteúdo, sem faixa vazia ao lado; rolagem nativa, só com mouse ou touchpad |
-| **Segmented**       | `shy-segmented`, `shy-segmented-item`             | Seletor segmentado: opções lado a lado, uma marcada; radios nativos, `size` sm/md, `block`, CVA                    |
-| **Switch**          | `shy-switch`                                      | Checkbox nativo com `role="switch"`; mesma API do Checkbox                                                         |
-| **Input**           | `input[shyInput]`, `textarea[shyInput]`           | Campo sobre o nativo (`ngModel`/`formControl`), tamanhos, `invalid` do `NgControl`                                 |
-| **FormField**       | `shy-form-field`                                  | Label, dica, erro (ícone + texto) e contador; liga `for`/`id` e `aria-*`; slots `prefix`/`suffix`                  |
-| **Icon**            | `<shy-icon>`                                      | Ícones SVG inline com suporte a hover fill e tamanho customizável                                                  |
-| **Select**          | `<shy-select>`                                    | Combobox (CVA): `ngModel`/`formControl`, `multiple`, typeahead, painel em overlay                                  |
-| **Snackbar**        | `SnackbarService.show()`                          | Toasts com fila, intent, ação, pausa, swipe, `undo()` e `promise()`                                                |
-| **ThemeToggle**     | `<shy-theme-toggle>`                              | Controle segmentado claro / sistema / escuro (usa o `ThemeService`)                                                |
-| **Menu**            | `[shyMenu]` + `shy-menu` + `shyMenuItem`          | Menu button (APG): setas, Home/End, typeahead; fecha ao ativar o item; sem submenus                                |
-| **Popover**         | `[shyPopover]` + `shy-popover`                    | Painel não modal ancorado; foco, Esc, clique fora e Tab devolvem o foco ao gatilho                                 |
-| **Tooltip**         | `[shyTooltip]`                                    | Dica no hover (mouse) e no foco por teclado; complementa o nome; Esc, pairável                                     |
+| Componente           | Selector                                          | Descrição                                                                                                          |
+| -------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Button**           | `button[shyButton]`, `a[shyButton]`               | Botão de ação: `variant`, `intent`, `size`, `loading` (`aria-busy`, foco mantido), `block`                         |
+| **IconButton**       | `button[shyIconButton]`                           | Botão só com ícone; `label` obrigatório vira `aria-label`                                                          |
+| **Spinner**          | `shy-spinner`                                     | 8 variantes, `size` xs a lg, `label` opcional (`role="status"`), cor por `currentColor`                            |
+| **Skeleton**         | `shy-skeleton`                                    | Placeholder `text`/`circle`/`rect`, `lines`, `shimmer`/`still`; decorativo (`aria-hidden`)                         |
+| **Progress**         | `shy-progress`, `shy-progress-circular`           | `role="progressbar"`, `value`/`max`, indeterminado sem `value`                                                     |
+| **Badge**            | `shy-badge`                                       | Etiqueta `soft`/`solid`/`outline`, `count`, `dot`, `removable`; o texto diz o estado                               |
+| **Dialog**           | `shy-dialog` + `DialogService`                    | Modal nativo (`<dialog>`): `open()`, `confirm()`, `alert()`; título liga `aria-labelledby`; tamanhos `sm` a `full` |
+| **Drawer**           | `shy-drawer` + `DrawerService`                    | Painel lateral modal (`start`/`end`/`top`/`bottom`); clique no fundo fecha; `dragToClose` e `showHandle` (1.3.0)   |
+| **Divider**          | `shy-divider`                                     | `role="separator"`, horizontal ou vertical, texto opcional                                                         |
+| **Card**             | `shy-card`, `a[shyCard]`, `button[shyCard]`       | Slots header/body/footer, `elevation` 0 a 3; interativo pelo elemento nativo                                       |
+| **Alert**            | `shy-alert`                                       | Ícone por intenção + título; `role="status"` (ou `alert` com `urgent` em warning/danger), `dismissible`            |
+| **Checkbox**         | `shy-checkbox`                                    | Sobre o checkbox nativo: `[(checked)]`, `indeterminate`, CVA, `invalid` do `NgControl`                             |
+| **Radio**            | `shy-radio-group`, `shy-radio`                    | `role="radiogroup"` com radios nativos (setas e roving tabindex do navegador), CVA                                 |
+| **Chip input**       | `shy-chip-input`                                  | Campo com vários itens (ex.: destinatários): digitar, colar lista, sugestões, validação por item, teclado, CVA     |
+| **Date time picker** | `shy-date-time-picker`                            | Calendário de um mês com hora, `min`/`max`, idioma e teclado (APG date grid), CVA                                  |
+| **Splitter**         | `shy-splitter`                                    | Dois painéis com divisória ajustável por mouse, toque e teclado; `only` mostra um só                               |
+| **Virtual list**     | `shy-virtual-list`, `ng-template[shyVirtualItem]` | Lista longa que só mantém no DOM as linhas visíveis; `grid` com teclado, seleção e carregar mais                   |
+| **Command palette**  | `CommandPaletteService`                           | Paleta de comandos (Ctrl+K) com busca, grupos e atalhos                                                            |
+| **Scrollbar**        | `shy-scrollbar`                                   | Barra de rolagem da página por cima do conteúdo, sem faixa vazia ao lado; rolagem nativa, só com mouse ou touchpad |
+| **Segmented**        | `shy-segmented`, `shy-segmented-item`             | Seletor segmentado: opções lado a lado, uma marcada; radios nativos, `size` sm/md, `block`, CVA                    |
+| **Switch**           | `shy-switch`                                      | Checkbox nativo com `role="switch"`; mesma API do Checkbox                                                         |
+| **Input**            | `input[shyInput]`, `textarea[shyInput]`           | Campo sobre o nativo (`ngModel`/`formControl`), tamanhos, `invalid` do `NgControl`                                 |
+| **FormField**        | `shy-form-field`                                  | Label, dica, erro (ícone + texto) e contador; liga `for`/`id` e `aria-*`; slots `prefix`/`suffix`                  |
+| **Icon**             | `<shy-icon>`                                      | Ícones SVG inline com suporte a hover fill e tamanho customizável                                                  |
+| **Select**           | `<shy-select>`                                    | Combobox (CVA): `ngModel`/`formControl`, `multiple`, typeahead, painel em overlay                                  |
+| **Snackbar**         | `SnackbarService.show()`                          | Toasts com fila, intent, ação, pausa, swipe, `undo()` e `promise()`                                                |
+| **ThemeToggle**      | `<shy-theme-toggle>`                              | Controle segmentado claro / sistema / escuro (usa o `ThemeService`)                                                |
+| **Menu**             | `[shyMenu]` + `shy-menu` + `shyMenuItem`          | Menu button (APG): setas, Home/End, typeahead; fecha ao ativar o item; sem submenus                                |
+| **Popover**          | `[shyPopover]` + `shy-popover`                    | Painel não modal ancorado; foco, Esc, clique fora e Tab devolvem o foco ao gatilho                                 |
+| **Tooltip**          | `[shyTooltip]`                                    | Dica no hover (mouse) e no foco por teclado; complementa o nome; Esc, pairável                                     |
 
 ---
 
@@ -528,6 +530,9 @@ export { RadioGroupComponent } from './lib/components/radio/radio-group.componen
 export { RadioComponent } from './lib/components/radio/radio.component';
 export { SHY_RADIO_GROUP, ShyRadioGroupContext } from './lib/components/radio/radio.token';
 export { ScrollbarComponent } from './lib/components/scrollbar/scrollbar.component';
+export { ChipInputComponent } from './lib/components/chip-input/chip-input.component';
+export { DateTimePickerComponent } from './lib/components/date-time-picker/date-time-picker.component';
+export { ShyChip, ShyChipSuggestion } from './lib/interfaces/chip-input/chip-input.interface';
 export { SplitterComponent } from './lib/components/splitter/splitter.component';
 export { VirtualItemDirective } from './lib/components/virtual-list/virtual-item.directive';
 export { VirtualListComponent } from './lib/components/virtual-list/virtual-list.component';

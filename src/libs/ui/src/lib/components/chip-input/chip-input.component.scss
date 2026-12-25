@@ -1,0 +1,298 @@
+@use '../../styles' as *;
+
+// Tokens do componente (no elemento: shy-chip-input { --shy-chip-input-bg: ... }):
+//   --shy-chip-input-height, -max-height, -radius, -bg, -fg, -border, -border-color-invalid, -placeholder-fg, -font-size,
+//   -chip-bg, -chip-fg, -chip-radius, -chip-invalid-bg, -chip-invalid-fg
+// Os do painel (-panel-max-height, -panel-bg, -panel-shadow, -option-active-bg, -option-active-fg) valem em :root.
+:host {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: safe center; // `safe`: com rolagem, a primeira linha não fica cortada
+  row-gap: var(--shy-space-2);
+  column-gap: var(--shy-space-2);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--shy-chip-input-height, var(--shy-size-control-lg));
+  max-block-size: var(--shy-chip-input-max-height, #{ru(70)});
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-block-start: var(--shy-space-2);
+  padding-inline-end: var(--shy-space-3);
+  padding-block-end: var(--shy-space-2);
+  padding-inline-start: var(--shy-space-3);
+  border-width: var(--shy-border-width);
+  border-style: solid;
+  border-color: var(--shy-chip-input-border, var(--shy-color-border-strong));
+  border-start-start-radius: var(--shy-chip-input-radius, var(--shy-radius-md));
+  border-start-end-radius: var(--shy-chip-input-radius, var(--shy-radius-md));
+  border-end-end-radius: var(--shy-chip-input-radius, var(--shy-radius-md));
+  border-end-start-radius: var(--shy-chip-input-radius, var(--shy-radius-md));
+  background-color: var(--shy-chip-input-bg, var(--shy-color-surface-sunken));
+  background-image: none;
+  color: var(--shy-chip-input-fg, var(--shy-color-text));
+  font-size: var(--shy-chip-input-font-size, var(--shy-text-md));
+  line-height: var(--shy-leading-normal);
+  cursor: text;
+}
+
+// Com o foco num chip, o anel é dele.
+:host(:focus-within) {
+  border-color: var(--shy-color-focus);
+}
+
+:host(:has(.chip-input__input:focus)) {
+  @include focus-ring(0);
+}
+
+.chip-input {
+  &__list {
+    display: contents;
+    margin-block-start: 0;
+    margin-inline-end: 0;
+    margin-block-end: 0;
+    margin-inline-start: 0;
+    padding-block-start: 0;
+    padding-inline-end: 0;
+    padding-block-end: 0;
+    padding-inline-start: 0;
+    list-style: none;
+  }
+
+  &__chip {
+    display: inline-flex;
+    align-items: center;
+    column-gap: var(--shy-space-2);
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    min-block-size: var(--shy-size-control-sm);
+    padding-inline-start: var(--shy-space-4);
+    border-width: var(--shy-border-width);
+    border-style: solid;
+    border-color: transparent;
+    border-start-start-radius: var(--shy-chip-input-chip-radius, var(--shy-radius-sm));
+    border-start-end-radius: var(--shy-chip-input-chip-radius, var(--shy-radius-sm));
+    border-end-end-radius: var(--shy-chip-input-chip-radius, var(--shy-radius-sm));
+    border-end-start-radius: var(--shy-chip-input-chip-radius, var(--shy-radius-sm));
+    background-color: var(--shy-chip-input-chip-bg, var(--shy-color-neutral-soft));
+    background-image: none;
+    color: var(--shy-chip-input-chip-fg, var(--shy-color-on-neutral-soft));
+    cursor: default;
+    --shy-icon-size: var(--shy-size-icon-sm);
+
+    &--invalid {
+      border-color: var(--shy-chip-input-chip-invalid-fg, var(--shy-color-on-danger-soft));
+      border-style: dashed;
+      background-color: var(--shy-chip-input-chip-invalid-bg, var(--shy-color-danger-soft));
+      background-image: none;
+      color: var(--shy-chip-input-chip-invalid-fg, var(--shy-color-on-danger-soft));
+    }
+
+    &:focus-within {
+      @include focus-ring(0);
+    }
+  }
+
+  &__chip-icon {
+    flex-shrink: 0;
+  }
+
+  &__chip-label {
+    min-inline-size: 0;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__remove {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    min-inline-size: #{ru(12)};
+    margin-block-start: 0;
+    margin-inline-end: 0;
+    margin-block-end: 0;
+    margin-inline-start: 0;
+    padding-block-start: 0;
+    padding-inline-end: 0;
+    padding-block-end: 0;
+    padding-inline-start: 0;
+    border-width: 0;
+    border-style: none;
+    border-color: currentcolor;
+    border-start-start-radius: var(--shy-chip-input-chip-radius, var(--shy-radius-sm));
+    border-start-end-radius: var(--shy-chip-input-chip-radius, var(--shy-radius-sm));
+    border-end-end-radius: var(--shy-chip-input-chip-radius, var(--shy-radius-sm));
+    border-end-start-radius: var(--shy-chip-input-chip-radius, var(--shy-radius-sm));
+    background-color: transparent;
+    background-image: none;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    font-style: inherit;
+    font-stretch: inherit;
+    line-height: inherit;
+    cursor: pointer;
+    @include state-layer;
+
+    &:focus-visible {
+      outline-width: 0;
+      outline-style: none;
+      outline-color: currentcolor; // o anel está no chip (:focus-within)
+    }
+
+    @media (pointer: coarse) {
+      min-inline-size: var(--shy-size-control-sm);
+    }
+  }
+
+  &__input {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: #{ru(50)};
+    min-inline-size: #{ru(30)};
+    min-block-size: var(--shy-size-control-sm);
+    margin-block-start: 0;
+    margin-inline-end: 0;
+    margin-block-end: 0;
+    margin-inline-start: 0;
+    padding-block-start: 0;
+    padding-inline-end: var(--shy-space-2);
+    padding-block-end: 0;
+    padding-inline-start: var(--shy-space-2);
+    border-width: 0;
+    border-style: none;
+    border-color: currentcolor;
+    background-color: transparent;
+    background-image: none;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    font-style: inherit;
+    font-stretch: inherit;
+    line-height: inherit;
+    outline-width: initial;
+    outline-style: none;
+    outline-color: initial; // o anel está no host
+
+    &::placeholder {
+      color: var(--shy-chip-input-placeholder-fg, var(--shy-color-text-subtle));
+      opacity: 1;
+    }
+  }
+
+  &__sr {
+    @include visually-hidden;
+  }
+
+  &__panel {
+    box-sizing: border-box;
+    max-block-size: min(var(--shy-chip-input-panel-max-height, #{ru(100)}), calc(var(--shy-dynamic-height) - var(--shy-space-8)));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-width: var(--shy-border-width);
+    border-style: solid;
+    border-color: var(--shy-color-border);
+    border-start-start-radius: var(--shy-chip-input-radius, var(--shy-radius-md));
+    border-start-end-radius: var(--shy-chip-input-radius, var(--shy-radius-md));
+    border-end-end-radius: var(--shy-chip-input-radius, var(--shy-radius-md));
+    border-end-start-radius: var(--shy-chip-input-radius, var(--shy-radius-md));
+    background-color: var(--shy-chip-input-panel-bg, var(--shy-color-surface-raised));
+    background-image: none;
+    box-shadow: var(--shy-chip-input-panel-shadow, var(--shy-shadow-3));
+    color: var(--shy-color-text);
+    font-size: var(--shy-text-md);
+    line-height: var(--shy-leading-snug);
+  }
+
+  &__options {
+    margin-block-start: 0;
+    margin-inline-end: 0;
+    margin-block-end: 0;
+    margin-inline-start: 0;
+    padding-block-start: var(--shy-space-2);
+    padding-inline-end: 0;
+    padding-block-end: var(--shy-space-2);
+    padding-inline-start: 0;
+    list-style: none;
+  }
+
+  &__option {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    min-block-size: var(--shy-size-control-md);
+    padding-block-start: var(--shy-space-2);
+    padding-inline-end: var(--shy-space-5);
+    padding-block-end: var(--shy-space-2);
+    padding-inline-start: var(--shy-space-5);
+    cursor: pointer;
+    @include transition(background-color color);
+
+    // Opção ativa (aria-activedescendant): o ponteiro também a move, então não há hover à parte.
+    &--active {
+      background-color: var(--shy-chip-input-option-active-bg, var(--shy-color-primary-soft));
+      background-image: none;
+      color: var(--shy-chip-input-option-active-fg, var(--shy-color-on-primary-soft));
+      box-shadow: inset 0 0 0 var(--shy-focus-ring-width) var(--shy-color-focus);
+      outline-width: var(--shy-focus-ring-width);
+      outline-style: solid;
+      outline-color: transparent; // vira visível em forced-colors
+      outline-offset: calc(var(--shy-focus-ring-width) * -1);
+    }
+  }
+
+  &__option-label,
+  &__option-description {
+    overflow-x: hidden;
+    overflow-y: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__option-description {
+    font-size: var(--shy-text-sm);
+    color: var(--shy-color-text-muted);
+
+    .chip-input__option--active & {
+      color: inherit;
+    }
+  }
+}
+
+// `data-disabled` e `data-invalid` vêm do host (ControlBase).
+:host([data-disabled]) {
+  opacity: var(--shy-opacity-disabled);
+  cursor: not-allowed;
+
+  .chip-input__input,
+  .chip-input__remove {
+    cursor: not-allowed;
+  }
+}
+
+:host([data-invalid]) {
+  border-color: var(--shy-chip-input-border-color-invalid, var(--shy-color-danger-text));
+}
+
+@media (forced-colors: active) {
+  :host([data-invalid]) {
+    border-style: dashed;
+  }
+
+  :host([data-disabled]) {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .chip-input__chip {
+    border-color: CanvasText;
+  }
+}

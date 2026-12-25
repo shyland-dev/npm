@@ -179,6 +179,40 @@ Boolean controls over a native `<input type="checkbox">` (the switch adds `role=
 
 The error of a `shy-form-field` shows after the focus leaves the group or the form is submitted.
 
+### `<shy-chip-input>`
+
+Field that holds several items as chips, such as the recipients of an e-mail, with optional suggestions.
+
+```html
+<shy-form-field label="To">
+    <shy-chip-input [(value)]="recipients" [parse]="parseAddresses" [suggestions]="contacts()" (queryChange)="search($event)" placeholder="Name or address" />
+</shy-form-field>
+```
+
+```ts
+parseAddresses = (text: string): ShyChip[] => split(text).map((value) => (isAddress(value) ? { value } : { value, error: 'This is not an e-mail address' }));
+```
+
+- The value is a list of `ShyChip` (`value`, `label`, `error`), through `[(value)]`, `ngModel` or `formControl`. Repeated values are ignored, regardless of case.
+- Enter, one of the `separators` (comma and semicolon) or leaving the field turns the text into chips. Pasting a list creates them all. A separator inside quotes does not count.
+- `parse` turns the text into chips. An item with `error` stays in the field, marked, so the user can fix it. The field itself is only invalid if you say so (`invalid` or the validator of the control).
+- `suggestions` are filtered by the text (`filterFn` replaces the filter). For a remote search, load them on `queryChange`. The first one becomes active by itself only while the typed text is not valid on its own (`parse` returns an `error`), so Enter never replaces a complete address by a similar one.
+- Keyboard: ← or Backspace at the start goes to the chips; ←/→, Home and End move; Delete or Backspace removes; F2 (or a double click) puts the item back in the field. The remove buttons are out of the Tab order.
+- `removeLabel`, `addedText` and `removedText` are functions with the screen reader texts, in English by default.
+
+### `<shy-date-time-picker>`
+
+One-month calendar (APG date grid) with a native time field. Place it on the page, in a dialog or in a popover. The value is a `Date` in the browser's time zone, or `null`.
+
+```html
+<shy-date-time-picker label="Send at" [(value)]="sendAt" [min]="now" [max]="limit" timeLabel="Time" />
+```
+
+- `min` and `max` apply to the day and to the time. Choosing a day moves the time to the limit when needed; a time typed outside the range stays in the value, with a warning (`outOfRangeText`). Check `outOfRange()` before using the value.
+- `locale` (default `LOCALE_ID`) sets the names and the first day of the week; `firstDay` (0 = Sunday) overrides it. The time format is the one of the system.
+- `dateOnly` hides the time and keeps the value at midnight. `defaultTime` (`09:00`) is used when the first day is chosen.
+- Keyboard: arrows move by day and week, Home/End in the week, Page Up/Down by month (with Shift, by year), Enter or Space chooses.
+
 ### `<shy-virtual-list>`, `ng-template[shyVirtualItem]`
 
 Long list that keeps only the visible rows in the DOM. Every row has the same height (`itemSize`, in responsive units) and the element itself is the scroll area, so give it a limited height.
@@ -971,6 +1005,18 @@ New foundation tokens: `--shy-color-track` (both themes), `--shy-opacity-track`,
 
 The touch target is at least `--shy-size-control-sm` tall (it grows with a coarse pointer), even with a smaller mark.
 
+### Chip Input and Date Time Picker Tokens
+
+| Token                                                                                                        | Default                                                                    | Description                                |
+| ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- | ------------------------------------------ |
+| `--shy-chip-input-height`, `-max-height`                                                                     | `size-control-lg`, 70 units                                                | Field height; above the maximum it scrolls |
+| `--shy-chip-input-bg`, `-fg`, `-border`, `-border-color-invalid`, `-placeholder-fg`, `-radius`, `-font-size` | as `--shy-combobox-*`                                                      | Field                                      |
+| `--shy-chip-input-chip-bg`, `-chip-fg`, `-chip-radius`                                                       | `neutral-soft`, `on-neutral-soft`, `radius-sm`                             | Chip                                       |
+| `--shy-chip-input-chip-invalid-bg`, `-chip-invalid-fg`                                                       | `danger-soft`, `on-danger-soft`                                            | Chip with `error`                          |
+| `--shy-chip-input-panel-max-height`, `-panel-bg`, `-panel-shadow`, `-option-active-bg`, `-option-active-fg`  | 100 units, `surface-raised`, `shadow-3`, `primary-soft`, `on-primary-soft` | Suggestions (set them on `:root`)          |
+| `--shy-date-time-picker-width`, `-day-size`, `-day-radius`                                                   | 7 days, `size-control-md`, `radius-md`                                     | Size                                       |
+| `--shy-date-time-picker-selected-bg`, `-selected-fg`, `-today-border`, `-weekday-fg`                         | `primary`, `on-primary`, `primary-text`, `text-muted`                      | Days                                       |
+
 ### Virtual List, Splitter and Command Palette Tokens
 
 | Token                                            | Default                                   | Description                          |
@@ -1169,6 +1215,9 @@ export { RadioGroupComponent } from './lib/components/radio/radio-group.componen
 export { RadioComponent } from './lib/components/radio/radio.component';
 export { SHY_RADIO_GROUP, ShyRadioGroupContext } from './lib/components/radio/radio.token';
 export { ScrollbarComponent } from './lib/components/scrollbar/scrollbar.component';
+export { ChipInputComponent } from './lib/components/chip-input/chip-input.component';
+export { DateTimePickerComponent } from './lib/components/date-time-picker/date-time-picker.component';
+export { ShyChip, ShyChipSuggestion } from './lib/interfaces/chip-input/chip-input.interface';
 export { SplitterComponent } from './lib/components/splitter/splitter.component';
 export { VirtualItemDirective } from './lib/components/virtual-list/virtual-item.directive';
 export { VirtualListComponent } from './lib/components/virtual-list/virtual-list.component';

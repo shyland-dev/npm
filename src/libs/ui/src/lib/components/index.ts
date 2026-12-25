@@ -78,3 +78,5 @@ export * from './scrollbar/scrollbar.component';
 export * from './splitter/splitter.component';
 export * from './virtual-list/virtual-item.directive';
 export * from './virtual-list/virtual-list.component';
+export * from './chip-input/chip-input.component';
+export * from './date-time-picker/date-time-picker.component';
