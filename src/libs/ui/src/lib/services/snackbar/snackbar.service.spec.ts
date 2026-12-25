@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { OverlayService } from '../../overlay/overlay.service';
 import { provideShySnackbar } from './snackbar.config';
@@ -402,6 +402,29 @@ describe('provideShySnackbar', () => {
     await flush();
     expect(texts()).toEqual(['A']);
     expect(toasts()[0].querySelector('.toast__dismiss')!.getAttribute('aria-label')).toBe('Fechar');
+
+    snackbar.dismissAll();
+    await vi.runAllTimersAsync();
+    await TestBed.inject(OverlayService).closeAll(false);
+    vi.useRealTimers();
+  });
+
+  it('dismissLabel e undoLabel em função acompanham a troca de idioma', async () => {
+    vi.useFakeTimers();
+    const isPortuguese = signal(false);
+    const pick = (pt: string, en: string) => () => (isPortuguese() ? pt : en);
+    TestBed.configureTestingModule({ providers: [provideShySnackbar({ dismissLabel: pick('Fechar', 'Close'), undoLabel: pick('Desfazer', 'Undo') })] });
+    const snackbar = TestBed.inject(SnackbarService);
+    const nameOfDismiss = () => toasts()[0].querySelector('.toast__dismiss')!.getAttribute('aria-label');
+    snackbar.show('A', { duration: 0 });
+    await flush();
+    expect(nameOfDismiss()).toBe('Close');
+    isPortuguese.set(true);
+    await flush();
+    expect(nameOfDismiss()).toBe('Fechar');
+    void snackbar.undo('B');
+    await flush();
+    expect(document.body.textContent).toContain('Desfazer');
 
     snackbar.dismissAll();
     await vi.runAllTimersAsync();

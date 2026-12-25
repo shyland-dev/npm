@@ -36,8 +36,8 @@ export class PaginationComponent {
   readonly label = input('Pagination');
   readonly previousLabel = input('Previous page');
   readonly nextLabel = input('Next page');
-  /** Prefixo do nome de cada botão de página: "Page 3". */
-  readonly pageLabel = input('Page');
+  /** Nome de cada botão de página. Um texto vai antes do número ("Page 3"); uma função monta o nome inteiro. */
+  readonly pageLabel = input<string | ((page: number) => string)>('Page');
 
   protected readonly count = computed(() => Math.max(0, Math.floor(this.pageCount())));
   protected readonly current = computed(() => Math.min(Math.max(this.page(), 1), this.count()));
@@ -66,6 +66,11 @@ export class PaginationComponent {
     }
     return entries;
   });
+
+  protected nameOf(page: number): string {
+    const label = this.pageLabel();
+    return typeof label === 'string' ? `${label} ${page}` : label(page);
+  }
 
   protected go(page: number): void {
     if (this.disabled()) return;

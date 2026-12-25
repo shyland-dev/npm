@@ -3,6 +3,17 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 Pacotes: `@shyland-dev/ui` (este changelog) e `@shyland-dev/utils` (ver a seção `utils` abaixo). O passo a passo de migração, com busca e substituição, está em [docs/design-system/migration-0.0-to-1.0.md](docs/design-system/migration-0.0-to-1.0.md).
 
+## [1.10.0] - 2026-12-25
+
+Só adições retrocompatíveis (minor). Nenhum texto da lib fica mais preso ao inglês. Os padrões não mudam.
+
+### Adicionado
+
+- **`<shy-file-dropzone>`**: `addedText`, `removedText`, `rejectedText` e `formatSize`, funções com os avisos para leitor de tela e o tamanho dos arquivos. `removeLabel` também aceita uma função, para idiomas em que o nome do arquivo não vem no fim.
+- **`<shy-table>`**: `previousPageLabel`, `nextPageLabel` e `pageLabel`, com os textos da paginação interna. `selectRowLabel` também aceita uma função, para cada caixa dizer qual é a linha.
+- **`<shy-pagination>`**: `pageLabel` também aceita uma função.
+- **`provideShySnackbar`**: `dismissLabel` e `undoLabel` também aceitam uma função, que acompanha a troca de idioma sem recarregar a página.
+
 ## [1.9.0] - 2026-12-24
 
 Só adições retrocompatíveis (minor).

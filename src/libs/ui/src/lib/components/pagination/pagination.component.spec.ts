@@ -85,3 +85,20 @@ describe('PaginationComponent', () => {
     expect(el.querySelector('nav')).toBeNull();
   });
 });
+
+@Component({
+  imports: [PaginationComponent],
+  template: `<shy-pagination [pageCount]="3" [pageLabel]="name" />`,
+})
+class Translated {
+  name = (page: number) => `${page}ª página`;
+}
+
+describe('PaginationComponent traduzido', () => {
+  it('pageLabel em função monta o nome inteiro', () => {
+    const fixture = TestBed.createComponent(Translated);
+    fixture.detectChanges();
+    const current = (fixture.nativeElement as HTMLElement).querySelector('[aria-current]');
+    expect(current?.getAttribute('aria-label')).toBe('1ª página');
+  });
+});

@@ -428,7 +428,7 @@ if ((await ref.closed) === 'action') restore();
 - **Swipe to dismiss** (`swipeToDismiss`, default `true`): on touch and pen, dragging a toast sideways past 40% of its width, or with a quick flick, closes it (`closed` resolves `'dismiss'`, any direction, so RTL needs nothing). The mouse does not drag (it would fight text selection). The timer pauses while dragging. The X button stays as the alternative without a gesture (WCAG 2.5.1 and 2.5.7), and the vertical scroll keeps working (`touch-action: pan-y`).
 - `haptics` (default `false`): a 10 ms vibration (Vibration API) when the person closes a toast by swipe, X or action (not on timeout). No effect on Safari/iOS or desktop, and it never vibrates with reduced motion or before the first interaction.
 - `focusHotkey` (e.g. `'Alt+T'`, off by default): a global shortcut that moves focus to the latest toast's action (or X), so keyboard users can reach it before it closes; `Esc` on a toast closes it and returns focus to where it was.
-- Queue: up to `maxVisible` (3) on screen, the rest wait. Defaults: `provideShySnackbar({ maxVisible, duration, durationWithAction, dismissLabel, swipeToDismiss, undoLabel, focusHotkey, haptics })` (optional, in `providers`).
+- Queue: up to `maxVisible` (3) on screen, the rest wait. Defaults: `provideShySnackbar({ maxVisible, duration, durationWithAction, dismissLabel, swipeToDismiss, undoLabel, focusHotkey, haptics })` (optional, in `providers`). `dismissLabel` and `undoLabel` also take `() => string`: read a signal there and they follow a language change.
 - The timer pauses while the pointer or focus is on the toast, while it is being dragged and while the tab is hidden, and resumes with what was left (WCAG 2.2.1).
 - The toast container respects the safe area (`--shy-safe-area-*`): see [Safe areas](#safe-areas-notch-and-home-indicator).
 - A modal makes everything outside it `inert`, the toast included: with a modal open the action button is hidden (the text is still announced; the X is not clickable until the modal closes, the timer keeps running). Esc and outside clicks are not captured by the toast container.
@@ -540,16 +540,17 @@ Area to choose or drop files. A native `<input type="file">` covers the area, so
 <shy-file-dropzone [(files)]="avatar" label="Avatar" accept="image/*">Drag your avatar here</shy-file-dropzone>
 ```
 
-| Input / Output                                  | Type                  | Default                                        | Description                                                                    |
-| ----------------------------------------------- | --------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------ |
-| `files` (`model`)                               | `File[]`              | `[]`                                           | Chosen files; also written by `ngModel`/`formControl`                          |
-| `accept`                                        | `string`              | `''`                                           | Extensions (`.pdf`), types (`image/png`) and wildcards (`image/*`)             |
-| `multiple`                                      | `boolean`             | `false`                                        | Adds to the list; without it a new choice replaces the previous one            |
-| `maxSize`                                       | `number` (bytes)      | none                                           | Per-file limit                                                                 |
-| `prompt`, `removeLabel`                         | `string`              | `Drop files here or click to choose`, `Remove` | Interface texts (set them to translate); projected content replaces the prompt |
-| `(rejected)`                                    | `ShyFileRejection[]`  | —                                              | `{ file, reason: 'type' \| 'size' }` for each refused file                     |
-| `disabled`, `invalid`, `required`, `name`, `id` | as the other controls | —                                              | `invalid` forces the state; otherwise it comes from the control                |
-| `label`                                         | `string`              | none                                           | `aria-label` when there is no `shy-form-field` label                           |
+| Input / Output                                           | Type                  | Default                                        | Description                                                                                                                 |
+| -------------------------------------------------------- | --------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `files` (`model`)                                        | `File[]`              | `[]`                                           | Chosen files; also written by `ngModel`/`formControl`                                                                       |
+| `accept`                                                 | `string`              | `''`                                           | Extensions (`.pdf`), types (`image/png`) and wildcards (`image/*`)                                                          |
+| `multiple`                                               | `boolean`             | `false`                                        | Adds to the list; without it a new choice replaces the previous one                                                         |
+| `maxSize`                                                | `number` (bytes)      | none                                           | Per-file limit                                                                                                              |
+| `prompt`, `removeLabel`                                  | `string`              | `Drop files here or click to choose`, `Remove` | Interface texts (set them to translate); projected content replaces the prompt. `removeLabel` also takes `(file) => string` |
+| `addedText`, `removedText`, `rejectedText`, `formatSize` | functions             | English                                        | Screen reader texts and file sizes: `(count)`, `(file)`, `(rejection, maxSize)` and `(bytes)`, all returning `string`       |
+| `(rejected)`                                             | `ShyFileRejection[]`  | —                                              | `{ file, reason: 'type' \| 'size' }` for each refused file                                                                  |
+| `disabled`, `invalid`, `required`, `name`, `id`          | as the other controls | —                                              | `invalid` forces the state; otherwise it comes from the control                                                             |
+| `label`                                                  | `string`              | none                                           | `aria-label` when there is no `shy-form-field` label                                                                        |
 
 - The same validation runs for the picker and for drag and drop. A `role="status"` region announces "N files added" and each rejection; removed files are announced too.
 - Each listed file has a remove button named "Remove <file name>".
@@ -750,12 +751,12 @@ APG Accordion. Each item: a `role="heading"` (`level`, default 3) with a button 
 <shy-pagination label="Results" [pageCount]="20" [(page)]="page" />
 ```
 
-| Input                                              | Default                                            | Notes                                                                      |
-| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------------------------------- |
-| `[(page)]`, `pageCount`                            | `1`, required                                      | 1-based; `pageCount` of `0` renders nothing                                |
-| `siblings`, `boundaries`                           | `1`, `1`                                           | Pages around the current one and fixed at each end; the rest become "…"    |
-| `disabled`                                         | `false`                                            |                                                                            |
-| `label`, `previousLabel`, `nextLabel`, `pageLabel` | `Pagination`, `Previous page`, `Next page`, `Page` | Accessible texts (the lib does not translate); each page is named "Page 3" |
+| Input                                              | Default                                            | Notes                                                                                                                 |
+| -------------------------------------------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `[(page)]`, `pageCount`                            | `1`, required                                      | 1-based; `pageCount` of `0` renders nothing                                                                           |
+| `siblings`, `boundaries`                           | `1`, `1`                                           | Pages around the current one and fixed at each end; the rest become "…"                                               |
+| `disabled`                                         | `false`                                            |                                                                                                                       |
+| `label`, `previousLabel`, `nextLabel`, `pageLabel` | `Pagination`, `Previous page`, `Next page`, `Page` | Accessible texts (the lib does not translate); each page is named "Page 3". `pageLabel` also takes `(page) => string` |
 
 A gap of a single page shows that page instead of "…". Arrows mirror in RTL.
 
@@ -806,16 +807,16 @@ Two modes. **Declarative** (`[rows]`): describe the columns and the lib builds t
 </shy-table>
 ```
 
-| `shy-table` input                                     | Default                  | Notes                                                                                              |
-| ----------------------------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------- |
-| `rows`, `rowKey`                                      | -                        | `rowKey` = property name or function identifying a row (used by `selection`); default: the row     |
-| `[(selection)]`, `selectable`                         | `[]`, `false`            | Array of row keys; the header checkbox selects the rows of the current page (`indeterminate`)      |
-| `[(sort)]`                                            | `null`                   | `{ key, direction: 'asc' \| 'desc' }`; header click cycles asc → desc → none                       |
-| `pageSize`, `[(page)]`                                | `0`, `1`                 | `pageSize` `0` = no pagination; page is 1-based                                                    |
-| `serverSide`, `totalRows`                             | `false`                  | The lib neither sorts nor slices: react to `sortChange`/`pageChange`, pass only the page in `rows` |
-| `label`, `caption`, `striped`, `dense`                | -                        | `label` makes the scroll area a named, focusable region                                            |
-| `emptyHeading`, `emptyDescription`, `emptyIcon`       | `No results`, -, `inbox` | Empty state row                                                                                    |
-| `selectAllLabel`, `selectRowLabel`, `paginationLabel` | English                  | Accessible texts (translate them)                                                                  |
+| `shy-table` input                                                                                        | Default                  | Notes                                                                                                                |
+| -------------------------------------------------------------------------------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| `rows`, `rowKey`                                                                                         | -                        | `rowKey` = property name or function identifying a row (used by `selection`); default: the row                       |
+| `[(selection)]`, `selectable`                                                                            | `[]`, `false`            | Array of row keys; the header checkbox selects the rows of the current page (`indeterminate`)                        |
+| `[(sort)]`                                                                                               | `null`                   | `{ key, direction: 'asc' \| 'desc' }`; header click cycles asc → desc → none                                         |
+| `pageSize`, `[(page)]`                                                                                   | `0`, `1`                 | `pageSize` `0` = no pagination; page is 1-based                                                                      |
+| `serverSide`, `totalRows`                                                                                | `false`                  | The lib neither sorts nor slices: react to `sortChange`/`pageChange`, pass only the page in `rows`                   |
+| `label`, `caption`, `striped`, `dense`                                                                   | -                        | `label` makes the scroll area a named, focusable region                                                              |
+| `emptyHeading`, `emptyDescription`, `emptyIcon`                                                          | `No results`, -, `inbox` | Empty state row                                                                                                      |
+| `selectAllLabel`, `selectRowLabel`, `paginationLabel`, `previousPageLabel`, `nextPageLabel`, `pageLabel` | English                  | Accessible texts (translate them). `selectRowLabel` also takes `(row) => string`, and `pageLabel` `(page) => string` |
 
 `shy-column`: `key` (required), `header` (default `key`), `sortable`, `numeric` (end-aligned, tabular figures), `rowHeader` (cell becomes `th scope="row"`), `compare` (custom comparator; default is natural order, empty values last). Without `<ng-template shyCell>` the cell shows `row[key]`; the template receives `$implicit` (row), `value` and `index`. No virtualization: paginate large data.
 
