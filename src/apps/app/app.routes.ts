@@ -32,6 +32,8 @@ export const routes: Routes = [
   { path: 'components/progress', loadComponent: () => import('./components/progress/progress').then((m) => m.ProgressPage) },
   { path: 'components/radio', loadComponent: () => import('./components/radio/radio').then((m) => m.RadioPage) },
   { path: 'components/scrollbar', loadComponent: () => import('./components/scrollbar/scrollbar').then((m) => m.ScrollbarPage) },
+  { path: 'components/chip-input', loadComponent: () => import('./components/chip-input/chip-input').then((m) => m.ChipInputPage) },
+  { path: 'components/date-time-picker', loadComponent: () => import('./components/date-time-picker/date-time-picker').then((m) => m.DateTimePickerPage) },
   { path: 'components/command-palette', loadComponent: () => import('./components/command-palette/command-palette').then((m) => m.CommandPalettePage) },
   { path: 'components/splitter', loadComponent: () => import('./components/splitter/splitter').then((m) => m.SplitterPage) },
   { path: 'components/virtual-list', loadComponent: () => import('./components/virtual-list/virtual-list').then((m) => m.VirtualListPage) },

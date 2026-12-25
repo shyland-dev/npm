@@ -1,0 +1,37 @@
+<div class="page">
+  <h1 class="page-title">Chip input</h1>
+  <p class="page-lead">Field that holds several items, such as the recipients of an e-mail. <kbd>Enter</kbd>, a comma or leaving the field turns the text into a chip; pasting a list creates them all. <kbd>←</kbd> or <kbd>Backspace</kbd> at the start goes to the chips, <kbd>Delete</kbd> removes, <kbd>F2</kbd> or a double click edits.</p>
+
+  <section class="section">
+    <h2>Recipients, with suggestions and validation</h2>
+    <div class="card">
+      <shy-form-field label="To" hint="Try “an”, or paste: bia@example.com; caio@example.com">
+        <shy-chip-input [(value)]="recipients" [suggestions]="people" [parse]="parseAddresses" placeholder="Name or address" />
+      </shy-form-field>
+      <p class="token-name">{{ recipients().length }} items</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Free text, required</h2>
+    <div class="card">
+      <shy-form-field label="Tags" error="Add at least one tag.">
+        <shy-chip-input [formControl]="tags" placeholder="Add a tag" required />
+      </shy-form-field>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Many items, disabled and invalid</h2>
+    <div class="card shy-stack">
+      <shy-chip-input label="Many recipients" [value]="many" />
+      <shy-chip-input label="Disabled" [value]="people" disabled />
+      <shy-chip-input label="Invalid" placeholder="Invalid" invalid />
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Tokens</h2>
+    <p>Field tokens go on the element (<code>--shy-chip-input-max-height</code>, <code>--shy-chip-input-chip-bg</code>); panel tokens (<code>--shy-chip-input-panel-bg</code>, <code>--shy-chip-input-option-active-bg</code>) go on <code>:root</code>, because the panel lives in the overlay container.</p>
+  </section>
+</div>

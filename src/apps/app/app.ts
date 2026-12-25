@@ -21,7 +21,7 @@ export class App implements OnInit {
   readonly nav: NavGroup[] = [
     {
       label: 'Components',
-      items: ['accordion', 'alert', 'app-shell', 'avatar', 'badge', 'breadcrumb', 'button', 'card', 'checkbox', 'combobox', 'command-palette', 'dialog', 'divider', 'drawer', 'empty-state', 'file-dropzone', 'form-field', 'icon', 'icon-button', 'input', 'list', 'menu', 'pagination', 'popover', 'progress', 'radio', 'scrollbar', 'segmented', 'select', 'skeleton', 'slider', 'snackbar', 'spinner', 'splitter', 'stepper', 'switch', 'table', 'tabs', 'textarea', 'tooltip', 'virtual-list'].map((name) => ({ path: `components/${name}`, label: name })),
+      items: ['accordion', 'alert', 'app-shell', 'avatar', 'badge', 'breadcrumb', 'button', 'card', 'checkbox', 'chip-input', 'combobox', 'command-palette', 'date-time-picker', 'dialog', 'divider', 'drawer', 'empty-state', 'file-dropzone', 'form-field', 'icon', 'icon-button', 'input', 'list', 'menu', 'pagination', 'popover', 'progress', 'radio', 'scrollbar', 'segmented', 'select', 'skeleton', 'slider', 'snackbar', 'spinner', 'splitter', 'stepper', 'switch', 'table', 'tabs', 'textarea', 'tooltip', 'virtual-list'].map((name) => ({ path: `components/${name}`, label: name })),
     },
     {
       label: 'Examples',

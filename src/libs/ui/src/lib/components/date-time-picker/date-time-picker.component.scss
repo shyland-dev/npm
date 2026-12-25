@@ -1,0 +1,170 @@
+@use '../../styles' as *;
+
+// Tokens do componente (no elemento: shy-date-time-picker { --shy-date-time-picker-width: ... }):
+//   --shy-date-time-picker-width, -day-size, -day-radius, -selected-bg, -selected-fg, -today-border, -weekday-fg
+:host {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--shy-space-5);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--shy-date-time-picker-width, calc(var(--shy-date-time-picker-day-size, var(--shy-size-control-md)) * 7));
+  color: var(--shy-color-text);
+  font-size: var(--shy-text-md);
+  line-height: var(--shy-leading-normal);
+}
+
+.date-time {
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: var(--shy-space-3);
+  }
+
+  &__title {
+    font-weight: var(--shy-weight-semibold);
+    text-align: center;
+
+    // Só a primeira letra: "dezembro de 2026" vira "Dezembro de 2026".
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+
+  &__grid {
+    inline-size: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  &__weekday,
+  &__cell {
+    padding-block-start: 0;
+    padding-inline-end: 0;
+    padding-block-end: 0;
+    padding-inline-start: 0;
+    text-align: center;
+  }
+
+  &__weekday {
+    block-size: var(--shy-size-control-sm);
+    color: var(--shy-date-time-picker-weekday-fg, var(--shy-color-text-muted));
+    font-size: var(--shy-text-sm);
+    font-weight: var(--shy-weight-medium);
+  }
+
+  // Altura fixa também nas semanas vazias: o calendário não pula ao trocar de mês.
+  &__cell {
+    block-size: var(--shy-date-time-picker-day-size, var(--shy-size-control-md));
+  }
+
+  &__day {
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    border-width: var(--shy-border-width);
+    border-style: solid;
+    border-color: transparent;
+    border-start-start-radius: var(--shy-date-time-picker-day-radius, var(--shy-radius-md));
+    border-start-end-radius: var(--shy-date-time-picker-day-radius, var(--shy-radius-md));
+    border-end-end-radius: var(--shy-date-time-picker-day-radius, var(--shy-radius-md));
+    border-end-start-radius: var(--shy-date-time-picker-day-radius, var(--shy-radius-md));
+    margin-block-start: 0;
+    margin-inline-end: 0;
+    margin-block-end: 0;
+    margin-inline-start: 0;
+    padding-block-start: 0;
+    padding-inline-end: 0;
+    padding-block-end: 0;
+    padding-inline-start: 0;
+    background-color: transparent;
+    background-image: none;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    font-style: inherit;
+    font-stretch: inherit;
+    line-height: inherit;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    @include state-layer;
+
+    &[aria-current='date'] {
+      border-color: var(--shy-date-time-picker-today-border, var(--shy-color-primary-text));
+      font-weight: var(--shy-weight-bold);
+    }
+
+    &--selected {
+      background-color: var(--shy-date-time-picker-selected-bg, var(--shy-color-primary));
+      background-image: none;
+      color: var(--shy-date-time-picker-selected-fg, var(--shy-color-on-primary));
+      font-weight: var(--shy-weight-bold);
+    }
+
+    &[aria-disabled='true'] {
+      opacity: var(--shy-opacity-disabled);
+      cursor: not-allowed;
+      text-decoration-line: line-through;
+    }
+
+    &:focus-visible {
+      @include focus-ring(0);
+    }
+  }
+
+  &__time {
+    display: flex;
+    align-items: center;
+    column-gap: var(--shy-space-4);
+  }
+
+  &__time-input {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0%;
+    min-inline-size: 0;
+  }
+
+  &__error {
+    display: flex;
+    align-items: center;
+    column-gap: var(--shy-space-2);
+    margin-block-start: 0;
+    margin-inline-end: 0;
+    margin-block-end: 0;
+    margin-inline-start: 0;
+    color: var(--shy-color-danger-text);
+    font-size: var(--shy-text-sm);
+    --shy-icon-size: var(--shy-size-icon-sm);
+  }
+}
+
+:host([data-disabled]) {
+  opacity: var(--shy-opacity-disabled);
+  cursor: not-allowed;
+
+  .date-time__day {
+    cursor: not-allowed;
+  }
+}
+
+@media (forced-colors: active) {
+  .date-time__day[aria-current='date'] {
+    border-color: CanvasText;
+  }
+
+  .date-time__day--selected {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    background-image: none;
+    color: HighlightText;
+  }
+
+  .date-time__day[aria-disabled='true'] {
+    color: GrayText;
+    opacity: 1;
+  }
+}
