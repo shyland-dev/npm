@@ -69,8 +69,13 @@ export class TableComponent<T = unknown> {
   readonly emptyDescription = input<string>();
   readonly emptyIcon = input<string>('inbox');
   readonly selectAllLabel = input('Select all rows on this page');
-  readonly selectRowLabel = input('Select row');
+  /** Nome da caixa de cada linha. Uma função diz qual é a linha. */
+  readonly selectRowLabel = input<string | ((row: T) => string)>('Select row');
   readonly paginationLabel = input('Pagination');
+  readonly previousPageLabel = input('Previous page');
+  readonly nextPageLabel = input('Next page');
+  /** Como o `pageLabel` do `shy-pagination`. */
+  readonly pageLabel = input<string | ((page: number) => string)>('Page');
 
   /** Emitido quando a seleção muda por ação do usuário. */
   readonly selectionChange = output<readonly unknown[]>();
@@ -113,6 +118,11 @@ export class TableComponent<T = unknown> {
     const key = this.rowKey();
     if (typeof key === 'function') return key(row);
     return key ? this.cellValue(row, key) : row;
+  }
+
+  protected nameOfRow(row: T): string {
+    const label = this.selectRowLabel();
+    return typeof label === 'string' ? label : label(row);
   }
 
   protected cellValue(row: T, key: string): unknown {

@@ -34,7 +34,7 @@
         @for (row of visibleRows(); track keyOf(row); let index = $index) {
           <tr [attr.data-selected]="isSelected(row) ? '' : null">
             @if (selectable()) {
-              <td data-narrow><shy-checkbox [label]="selectRowLabel()" [checked]="isSelected(row)" (checkedChange)="toggleRow(row, $event)" /></td>
+              <td data-narrow><shy-checkbox [label]="nameOfRow(row)" [checked]="isSelected(row)" (checkedChange)="toggleRow(row, $event)" /></td>
             }
             @for (column of columns(); track column) {
               @if (column.rowHeader()) {
@@ -58,5 +58,5 @@
   }
 </div>
 @if (declarative() && pageSize() > 0 && pageCount() > 1) {
-  <div class="footer"><shy-pagination [label]="paginationLabel()" [pageCount]="pageCount()" [page]="currentPage()" (pageChange)="page.set($event)" /></div>
+  <div class="footer"><shy-pagination [label]="paginationLabel()" [previousLabel]="previousPageLabel()" [nextLabel]="nextPageLabel()" [pageLabel]="pageLabel()" [pageCount]="pageCount()" [page]="currentPage()" (pageChange)="page.set($event)" /></div>
 }

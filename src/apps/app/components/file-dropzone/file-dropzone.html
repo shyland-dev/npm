@@ -23,6 +23,13 @@
   </section>
 
   <section class="section">
+    <h2>Translated texts</h2>
+    <div class="card">
+      <shy-file-dropzone label="Anexos" multiple prompt="Solte os arquivos aqui ou clique para escolher" removeLabel="Remover" [maxSize]="1048576" [addedText]="added" [removedText]="removed" [rejectedText]="rejected" [formatSize]="size" />
+    </div>
+  </section>
+
+  <section class="section">
     <h2>Disabled and invalid</h2>
     <div class="card shy-stack">
       <shy-file-dropzone disabled label="Disabled dropzone" />

@@ -12,7 +12,7 @@
       <li class="files__item">
         <span class="files__name">{{ item.file.name }}</span>
         <span class="files__size">{{ item.size }}</span>
-        <button shyIconButton type="button" class="files__remove" size="sm" [label]="removeLabel() + ' ' + item.file.name" [disabled]="isDisabled()" (click)="remove(item.file)"><shy-icon>x-lg</shy-icon></button>
+        <button shyIconButton type="button" class="files__remove" size="sm" [label]="item.removeLabel" [disabled]="isDisabled()" (click)="remove(item.file)"><shy-icon>x-lg</shy-icon></button>
       </li>
     }
   </ul>

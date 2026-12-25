@@ -56,13 +56,25 @@ export class FileDropzoneComponent extends ControlBase<File[]> {
   readonly maxSize = input<number | undefined, number | string | null | undefined>(undefined, { transform: (v) => (v == null || v === '' ? undefined : numberAttribute(v)) });
   /** Textos da interface (troque para traduzir). */
   readonly prompt = input('Drop files here or click to choose');
-  readonly removeLabel = input('Remove');
+  /** Nome do botão de remover. Um texto vai antes do nome do arquivo; uma função monta o nome inteiro. */
+  readonly removeLabel = input<string | ((file: File) => string)>('Remove');
+  /** Avisos para leitor de tela e tamanho dos arquivos; em inglês por padrão. */
+  readonly addedText = input<(count: number) => string>((count) => `${count} ${count === 1 ? 'file' : 'files'} added`);
+  readonly removedText = input<(file: File) => string>((file) => `${file.name} removed`);
+  /** `maxSize` já vem escrito por `formatSize`; vazio sem limite. */
+  readonly rejectedText = input<(rejection: ShyFileRejection, maxSize: string) => string>(({ file, reason }, maxSize) => `${file.name} rejected: ${reason === 'type' ? 'file type not allowed' : `larger than ${maxSize}`}`);
+  readonly formatSize = input<(bytes: number) => string>(formatSize);
   /** Emite os arquivos recusados de uma escolha. */
   readonly rejected = output<ShyFileRejection[]>();
 
   protected readonly dragging = signal(false);
   protected readonly status = signal('');
-  protected readonly items = computed(() => this.files().map((file) => ({ file, size: formatSize(file.size) })));
+  protected readonly items = computed(() => this.files().map((file) => ({ file, size: this.formatSize()(file.size), removeLabel: this.nameOfRemove(file) })));
+
+  private nameOfRemove(file: File): string {
+    const label = this.removeLabel();
+    return typeof label === 'string' ? `${label} ${file.name}` : label(file);
+  }
 
   override writeValue(value: unknown): void {
     this.files.set(Array.isArray(value) ? (value as File[]) : []);
@@ -111,7 +123,7 @@ export class FileDropzoneComponent extends ControlBase<File[]> {
 
   protected remove(file: File): void {
     this.commit(this.files().filter((f) => f !== file));
-    this.status.set(`${file.name} removed`);
+    this.status.set(this.removedText()(file));
   }
 
   private commit(files: File[]): void {
@@ -120,9 +132,9 @@ export class FileDropzoneComponent extends ControlBase<File[]> {
   }
 
   private summary(added: number, rejections: ShyFileRejection[]): string {
-    const parts: string[] = [];
-    if (added) parts.push(`${added} ${added === 1 ? 'file' : 'files'} added`);
-    for (const { file, reason } of rejections) parts.push(`${file.name} rejected: ${reason === 'type' ? 'file type not allowed' : `larger than ${formatSize(this.maxSize() ?? 0)}`}`);
-    return parts.join('. ');
+    const max = this.maxSize();
+    const maxSize = max === undefined ? '' : this.formatSize()(max);
+    const refused = rejections.map((rejection) => this.rejectedText()(rejection, maxSize));
+    return [...(added ? [this.addedText()(added)] : []), ...refused].join('. ');
   }
 }

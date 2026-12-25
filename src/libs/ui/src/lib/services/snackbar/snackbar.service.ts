@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { inject, Injectable, PLATFORM_ID, signal, WritableSignal } from '@angular/core';
+import { computed, inject, Injectable, PLATFORM_ID, signal, WritableSignal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { SnackbarOutletComponent, SnackbarOutletData, SnackbarToast } from '../../components/snackbar/snackbar-outlet.component';
 import { ShySnackbarOptions, ShySnackbarPromiseMessages, ShySnackbarRef, ShySnackbarUndoOptions, ShySnackbarUpdate } from '../../interfaces/snackbar/snackbar.interface';
@@ -57,6 +57,8 @@ class Toast implements SnackbarToast {
  * - `role="status"` (educado) e `role="alert"` só em `intent: 'danger'`. Com um modal aberto o toast fica `inert` atrás dele:
  *   a ação some enquanto o modal durar (o texto continua anunciado).
  */
+const textOf = (text: string | (() => string)): string => (typeof text === 'string' ? text : text());
+
 @Injectable({ providedIn: 'root' })
 export class SnackbarService {
   private readonly overlay = inject(OverlayService);
@@ -66,7 +68,7 @@ export class SnackbarService {
 
   private readonly visible = signal<readonly Toast[]>([]);
   private readonly queue: Toast[] = [];
-  private readonly dismissLabel = signal(this.config.dismissLabel);
+  private readonly dismissLabel = computed(() => textOf(this.config.dismissLabel));
   private readonly keyed = new Map<string, Toast>();
   private outlet: ShyOverlayRef | null = null;
   private listening = false;
@@ -117,7 +119,7 @@ export class SnackbarService {
       position: options.position,
       align: options.align,
       duration: options.duration,
-      action: { label: options.label ?? this.config.undoLabel ?? 'Undo' },
+      action: { label: options.label ?? textOf(this.config.undoLabel ?? 'Undo') },
     });
     return (await ref.closed) === 'action' ? 'undo' : 'commit';
   }

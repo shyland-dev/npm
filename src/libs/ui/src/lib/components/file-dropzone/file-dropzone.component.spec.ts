@@ -102,3 +102,35 @@ describe('FileDropzoneComponent', () => {
     expect(host.control.value).toEqual([]);
   });
 });
+
+@Component({
+  imports: [FileDropzoneComponent],
+  template: `<shy-file-dropzone accept="image/*" [maxSize]="2048" multiple [removeLabel]="remove" [addedText]="added" [removedText]="removed" [rejectedText]="rejected" [formatSize]="size" />`,
+})
+class Translated {
+  remove = (f: File) => `Tirar ${f.name} da lista`;
+  added = (count: number) => (count === 1 ? '1 arquivo adicionado' : `${count} arquivos adicionados`);
+  removed = (f: File) => `${f.name} removido`;
+  rejected = ({ file: f, reason }: ShyFileRejection, maxSize: string) => `${f.name} recusado: ${reason === 'type' ? 'tipo não aceito' : `maior que ${maxSize}`}`;
+  size = (bytes: number) => `${(bytes / 1024).toLocaleString('pt-BR', { minimumFractionDigits: 1 })} KB`;
+}
+
+describe('FileDropzoneComponent traduzido', () => {
+  it('usa os textos de quem consome em tudo o que mostra e anuncia', () => {
+    const fixture = TestBed.createComponent(Translated);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const status = () => root.querySelector('[role="status"]')!.textContent;
+    const event = new Event('drop', { bubbles: true, cancelable: true });
+    Object.defineProperty(event, 'dataTransfer', { value: { files: [file('a.png', 'image/png', 1536), file('b.txt', 'text/plain'), file('c.png', 'image/png', 4096)] } });
+    root.querySelector('.dropzone')!.dispatchEvent(event);
+    fixture.detectChanges();
+    expect(status()).toBe('1 arquivo adicionado. b.txt recusado: tipo não aceito. c.png recusado: maior que 2,0 KB');
+    expect(root.querySelector('.files__size')!.textContent).toBe('1,5 KB');
+    const button = root.querySelector('.files__remove') as HTMLButtonElement;
+    expect(button.getAttribute('aria-label')).toBe('Tirar a.png da lista');
+    button.click();
+    fixture.detectChanges();
+    expect(status()).toBe('a.png removido');
+  });
+});

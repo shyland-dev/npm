@@ -53,14 +53,14 @@ export interface ShySnackbarConfig {
   duration: number;
   /** Duração padrão com ação, em ms. Padrão: 8000. */
   durationWithAction: number;
-  /** Nome acessível do botão de fechar. Padrão: "Dismiss". */
-  dismissLabel: string;
+  /** Nome acessível do botão de fechar. Uma função acompanha a troca de idioma. Padrão: "Dismiss". */
+  dismissLabel: string | (() => string);
   /** Arrastar o toast para o lado o fecha, em toque e caneta. Padrão: `true`. */
   swipeToDismiss?: boolean;
   /** Vibração curta (Vibration API) quando a pessoa fecha um toast (swipe, X ou ação). Sem efeito sem suporte (iOS) ou com reduced motion. Padrão: `false`. */
   haptics?: boolean;
-  /** Rótulo da ação de `undo()`. Padrão: "Undo". */
-  undoLabel?: string;
+  /** Rótulo da ação de `undo()`. Uma função é lida a cada aviso. Padrão: "Undo". */
+  undoLabel?: string | (() => string);
   /**
    * Atalho global (ex.: `'Alt+T'`) que leva o foco ao toast mais recente, para quem usa teclado alcançar a ação antes de ele
    * fechar (o tempo pausa com o foco; `Esc` fecha o toast e devolve o foco). Padrão: sem atalho.

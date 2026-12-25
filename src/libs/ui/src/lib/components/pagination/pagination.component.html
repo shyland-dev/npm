@@ -9,7 +9,7 @@
       @for (entry of entries(); track entry.key) {
         <li>
           @if (entry.page; as n) {
-            <button type="button" class="item" [disabled]="disabled()" [attr.aria-label]="pageLabel() + ' ' + n" [attr.aria-current]="n === current() ? 'page' : null" (click)="go(n)">{{ n }}</button>
+            <button type="button" class="item" [disabled]="disabled()" [attr.aria-label]="nameOf(n)" [attr.aria-current]="n === current() ? 'page' : null" (click)="go(n)">{{ n }}</button>
           } @else {
             <span class="gap" aria-hidden="true">…</span>
           }

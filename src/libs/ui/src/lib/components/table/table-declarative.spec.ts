@@ -129,3 +129,31 @@ describe('TableComponent (declarativo)', () => {
     expect(names()).toEqual(['Bia', 'Ana', 'Caio', 'Dani']);
   });
 });
+
+@Component({
+  imports: [TableComponent, TableColumnComponent],
+  template: `
+    <shy-table [rows]="rows" rowKey="id" selectable [pageSize]="1" [selectRowLabel]="nameOfRow" paginationLabel="Páginas" previousPageLabel="Página anterior" nextPageLabel="Próxima página" [pageLabel]="nameOfPage">
+      <shy-column key="name" />
+    </shy-table>
+  `,
+})
+class Translated {
+  rows = [
+    { id: 1, name: 'Ana' },
+    { id: 2, name: 'Bia' },
+  ];
+  nameOfRow = ({ name }: { name: string }) => `Selecionar ${name}`;
+  nameOfPage = (page: number) => `Página ${page}`;
+}
+
+describe('Tabela traduzida', () => {
+  it('leva os textos à paginação interna e diz qual é cada linha', () => {
+    const fixture = TestBed.createComponent(Translated);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const names = [...el.querySelectorAll('nav button')].map((button) => button.getAttribute('aria-label'));
+    expect(names).toEqual(['Página anterior', 'Página 1', 'Página 2', 'Próxima página']);
+    expect(el.querySelector('tbody input')?.getAttribute('aria-label')).toBe('Selecionar Ana');
+  });
+});
